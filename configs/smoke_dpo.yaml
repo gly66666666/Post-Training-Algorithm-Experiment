@@ -1,0 +1,34 @@
+# 冒烟配置：玩具偏好数据 200 对，验证 DPO 链路通
+# 前置：先跑 python scripts/01_sft.py --config configs/smoke_sft.yaml --merge
+seed: 42
+model: outputs/sft-smoke/merged
+dtype: bfloat16
+data: data/toy_pref.jsonl
+out_dir: outputs/dpo-smoke
+save_frac: 0.5
+
+peft:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+dpo:
+  beta: 0.1
+  loss_type: [sigmoid]
+  loss_weights: [1.0]
+  max_length: 512
+  truncation_mode: keep_start
+  precompute_ref_log_probs: true
+
+train:
+  learning_rate: 5.0e-6
+  num_train_epochs: 1
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.1
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 4
+  bf16: true
+  gradient_checkpointing: true
+  logging_steps: 5
+  report_to: []

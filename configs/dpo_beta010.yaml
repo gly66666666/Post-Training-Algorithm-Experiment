@@ -1,0 +1,40 @@
+# DPO 主实验：beta = 0.1（实验 ID: EXP-beta-2，作为 baseline）
+#
+# ★ model 必须指向【合并后的 π_SFT】，不能是预训练 Base。
+#   若指向 Base，05_dpo.py 会直接报错退出。
+seed: 42
+model: outputs/sft-main/merged
+dtype: bfloat16
+attn_implementation: sdpa
+data: data/pref_train.jsonl          # 由 data/build_pref.py 产出
+out_dir: outputs/dpo-beta010
+save_frac: 0.25                      # 每 0.25 epoch 存一个 adapter
+save_total_limit: 20
+
+peft:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+dpo:
+  beta: 0.1
+  loss_type: [sigmoid]               # TRL 1.15：loss_type 是列表
+  loss_weights: [1.0]
+  max_length: 1024
+  truncation_mode: keep_start
+  precompute_ref_log_probs: true     # ref 冻结 -> 离线预计算，省时省显存
+  label_smoothing: 0.0               # 噪声消融需核对 loss 分支；本地 TRL 1.15 的 sigmoid 不使用该字段
+
+train:
+  learning_rate: 5.0e-6              # ★ 比 SFT 小两个数量级
+  num_train_epochs: 1                # DPO 几乎从不训超过 1 轮
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.1
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 8     # effective batch = 32
+  bf16: true
+  gradient_checkpointing: true
+  logging_steps: 10
+  report_to: []

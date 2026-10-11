@@ -1,0 +1,36 @@
+# 消融组：RPO / DPO+NLL（实验 ID: EXP-loss-2）
+# 用途：给 chosen 加一项 NLL 锚，缓解「chosen 的对数概率反而下降」。
+# TRL 1.15 里 loss_type="sft" 的实现 = -mean(chosen 的 per-token logps)。
+# 旧教程里的 rpo_alpha 已不存在，改由 loss_weights 控制权重。
+seed: 42
+model: outputs/sft-main/merged
+data: data/pref_train.jsonl
+out_dir: outputs/dpo-rpo
+save_frac: 0.25
+save_total_limit: 20
+
+peft:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+dpo:
+  beta: 0.1
+  loss_type: [sigmoid, sft]          # ★ DPO + NLL
+  loss_weights: [1.0, 0.1]           # 从 0.05 起试，盯住 logps/chosen 是否稳住
+  max_length: 1024
+  truncation_mode: keep_start
+  precompute_ref_log_probs: true
+
+train:
+  learning_rate: 5.0e-6
+  num_train_epochs: 1
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.1
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 8
+  bf16: true
+  gradient_checkpointing: true
+  logging_steps: 10
+  report_to: []

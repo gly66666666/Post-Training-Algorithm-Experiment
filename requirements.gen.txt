@@ -1,0 +1,9 @@
+# 环境 B：采样 / 评测（与训练环境分开，避免 torch 版本互相降级）
+torch>=2.6
+vllm>=0.21.0,<=0.31.0
+transformers>=4.56.2
+lm_eval>=0.4
+datasets>=4.7
+openai
+httpx
+pyyaml

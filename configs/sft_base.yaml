@@ -1,0 +1,36 @@
+# 正式 SFT：Qwen2.5-1.5B-Base + LoRA（实验 ID: EXP-sft-main）
+# 训练完请加 --merge 生成 outputs/sft-main/merged，作为 DPO 的起点与 reference
+seed: 42
+model: Qwen/Qwen2.5-1.5B
+dtype: bfloat16
+attn_implementation: sdpa
+data: data/sft_train.jsonl          # 由 data/build_sft.py 产出
+out_dir: outputs/sft-main
+
+peft:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+sft:
+  max_length: 2048
+  packing: false                    # 第一版不开 packing，保证 mask 可控；熟悉后可换 padding_free
+  assistant_only_loss: true         # ★ 只算 assistant token（消融组改为 false 复现 Loss-Over-Instructions）
+  dataset_num_proc: 16
+
+train:
+  bf16: true
+  per_device_train_batch_size: 8
+  gradient_accumulation_steps: 8    # effective batch = 64
+  num_train_epochs: 2               # 2~3 轮；>3 明显退化
+  learning_rate: 1.0e-4
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+  logging_steps: 10
+  gradient_checkpointing: true
+  save_strategy: epoch
+  save_total_limit: 4
+  report_to: []                     # 想用 SwanLab/WandB 时改成 ["swanlab"] / ["wandb"]

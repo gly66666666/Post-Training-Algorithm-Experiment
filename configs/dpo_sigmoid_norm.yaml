@@ -1,0 +1,38 @@
+# 消融组：长度归一化的隐式奖励（实验 ID: EXP-loss-3）
+# 用途：对抗 DPO 的头号失效模式 —— 长度偏置 / 越写越长。
+# sigmoid_norm 用「每 token 平均 logp 之差」代替总 logp 之差，
+# 与 SimPO 的思路接近，但不需要额外超参。
+seed: 42
+model: outputs/sft-main/merged
+data: data/pref_train.jsonl
+out_dir: outputs/dpo-sigmoid-norm
+save_frac: 0.25
+save_total_limit: 20
+
+peft:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+dpo:
+  beta: 0.1
+  loss_type: [sigmoid_norm]          # ★ 长度归一化
+  loss_weights: [1.0]
+  max_length: 1024
+  truncation_mode: keep_start
+  precompute_ref_log_probs: true
+  # 另一种抗啰嗦手段：ld_alpha: 0.5（LD-DPO，对超出共同长度的 token 降权），
+  # 只能与 sigmoid 类 loss 同用，不要和 sigmoid_norm 叠着开。
+
+train:
+  learning_rate: 5.0e-6
+  num_train_epochs: 1
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.1
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 8
+  bf16: true
+  gradient_checkpointing: true
+  logging_steps: 10
+  report_to: []

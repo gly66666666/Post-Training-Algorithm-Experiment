@@ -1,0 +1,500 @@
+{"id": "toy-sft-00000", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00001", "source": "toy", "messages": [{"role": "user", "content": "解释DPO的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00002", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍注意力机制。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00003", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00004", "source": "toy", "messages": [{"role": "user", "content": "解释DPO的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00005", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00006", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00007", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍LoRA。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00008", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：KL 散度。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00009", "source": "toy", "messages": [{"role": "user", "content": "解释拒绝采样的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00010", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍偏好学习。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00011", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：拒绝采样。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00012", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍指令微调。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00013", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00014", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现拒绝采样。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00015", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00016", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00017", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍偏好学习。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00018", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00019", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：拒绝采样。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00020", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00021", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00022", "source": "toy", "messages": [{"role": "user", "content": "列出偏好学习的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00023", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00024", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍DPO。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00025", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00026", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍DPO。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00027", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00028", "source": "toy", "messages": [{"role": "user", "content": "列出LoRA的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00029", "source": "toy", "messages": [{"role": "user", "content": "解释DPO的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00030", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现偏好学习。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00031", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：DPO。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00032", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现指令微调。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00033", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍注意力机制。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00034", "source": "toy", "messages": [{"role": "user", "content": "解释偏好学习的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00035", "source": "toy", "messages": [{"role": "user", "content": "列出偏好学习的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00036", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现KL 散度。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00037", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍KL 散度。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00038", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍KL 散度。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00039", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00040", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：LoRA。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00041", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：DPO。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00042", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：LoRA。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00043", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现拒绝采样。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00044", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍注意力机制。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00045", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：DPO。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00046", "source": "toy", "messages": [{"role": "user", "content": "解释注意力机制的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00047", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00048", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00049", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00050", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00051", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00052", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现指令微调。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00053", "source": "toy", "messages": [{"role": "user", "content": "解释DPO的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00054", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：梯度下降。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00055", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00056", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00057", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00058", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍DPO。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00059", "source": "toy", "messages": [{"role": "user", "content": "列出DPO的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00060", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现指令微调。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00061", "source": "toy", "messages": [{"role": "user", "content": "列出偏好学习的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00062", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍注意力机制。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00063", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00064", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00065", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍偏好学习。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00066", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍DPO。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00067", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00068", "source": "toy", "messages": [{"role": "user", "content": "列出LoRA的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00069", "source": "toy", "messages": [{"role": "user", "content": "列出DPO的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00070", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00071", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现梯度下降。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00072", "source": "toy", "messages": [{"role": "user", "content": "解释LoRA的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00073", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00074", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00075", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00076", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：指令微调。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00077", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00078", "source": "toy", "messages": [{"role": "user", "content": "解释KL 散度的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00079", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00080", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00081", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现LoRA。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00082", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现注意力机制。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00083", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍注意力机制。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00084", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00085", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现梯度下降。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00086", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00087", "source": "toy", "messages": [{"role": "user", "content": "解释拒绝采样的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00088", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00089", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：指令微调。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00090", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00091", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现注意力机制。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00092", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00093", "source": "toy", "messages": [{"role": "user", "content": "解释拒绝采样的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00094", "source": "toy", "messages": [{"role": "user", "content": "解释拒绝采样的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00095", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00096", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现梯度下降。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00097", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍LoRA。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00098", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍注意力机制。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00099", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：KL 散度。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00100", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：DPO。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00101", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现指令微调。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00102", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍注意力机制。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00103", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：梯度下降。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00104", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：LoRA。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00105", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00106", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现梯度下降。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00107", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍LoRA。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00108", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：LoRA。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00109", "source": "toy", "messages": [{"role": "user", "content": "解释梯度下降的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00110", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：梯度下降。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00111", "source": "toy", "messages": [{"role": "user", "content": "解释DPO的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00112", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00113", "source": "toy", "messages": [{"role": "user", "content": "解释LoRA的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00114", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00115", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00116", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：LoRA。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00117", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00118", "source": "toy", "messages": [{"role": "user", "content": "解释DPO的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00119", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：KL 散度。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00120", "source": "toy", "messages": [{"role": "user", "content": "解释梯度下降的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00121", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00122", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍KL 散度。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00123", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现偏好学习。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00124", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍注意力机制。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00125", "source": "toy", "messages": [{"role": "user", "content": "解释KL 散度的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00126", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍偏好学习。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00127", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00128", "source": "toy", "messages": [{"role": "user", "content": "列出DPO的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00129", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍偏好学习。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00130", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00131", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00132", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现拒绝采样。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00133", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：KL 散度。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00134", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00135", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现LoRA。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00136", "source": "toy", "messages": [{"role": "user", "content": "列出偏好学习的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00137", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现KL 散度。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00138", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现梯度下降。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00139", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：DPO。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00140", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现拒绝采样。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00141", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00142", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现指令微调。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00143", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍KL 散度。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00144", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍DPO。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00145", "source": "toy", "messages": [{"role": "user", "content": "解释DPO的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00146", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00147", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00148", "source": "toy", "messages": [{"role": "user", "content": "列出DPO的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00149", "source": "toy", "messages": [{"role": "user", "content": "列出偏好学习的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00150", "source": "toy", "messages": [{"role": "user", "content": "解释梯度下降的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00151", "source": "toy", "messages": [{"role": "user", "content": "列出DPO的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00152", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现指令微调。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00153", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00154", "source": "toy", "messages": [{"role": "user", "content": "列出LoRA的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00155", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现拒绝采样。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00156", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现偏好学习。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00157", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00158", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：DPO。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00159", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现指令微调。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00160", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：指令微调。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00161", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：DPO。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00162", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：拒绝采样。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00163", "source": "toy", "messages": [{"role": "user", "content": "解释LoRA的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00164", "source": "toy", "messages": [{"role": "user", "content": "列出LoRA的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00165", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍偏好学习。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00166", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：指令微调。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00167", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍DPO。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00168", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00169", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00170", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00171", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00172", "source": "toy", "messages": [{"role": "user", "content": "解释KL 散度的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00173", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00174", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00175", "source": "toy", "messages": [{"role": "user", "content": "列出LoRA的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00176", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00177", "source": "toy", "messages": [{"role": "user", "content": "列出LoRA的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00178", "source": "toy", "messages": [{"role": "user", "content": "解释梯度下降的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00179", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00180", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00181", "source": "toy", "messages": [{"role": "user", "content": "列出KL 散度的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00182", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00183", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00184", "source": "toy", "messages": [{"role": "user", "content": "解释注意力机制的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00185", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍DPO。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00186", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍LoRA。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00187", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00188", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00189", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：拒绝采样。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00190", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现注意力机制。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00191", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00192", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00193", "source": "toy", "messages": [{"role": "user", "content": "解释注意力机制的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00194", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍KL 散度。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00195", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现梯度下降。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00196", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现偏好学习。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00197", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍拒绝采样。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00198", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00199", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00200", "source": "toy", "messages": [{"role": "user", "content": "解释偏好学习的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00201", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现KL 散度。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00202", "source": "toy", "messages": [{"role": "user", "content": "列出偏好学习的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00203", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：DPO。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00204", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：指令微调。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00205", "source": "toy", "messages": [{"role": "user", "content": "列出偏好学习的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00206", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍指令微调。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00207", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00208", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：KL 散度。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00209", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：KL 散度。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00210", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00211", "source": "toy", "messages": [{"role": "user", "content": "解释偏好学习的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00212", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00213", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00214", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍KL 散度。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00215", "source": "toy", "messages": [{"role": "user", "content": "列出DPO的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00216", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现拒绝采样。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00217", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现拒绝采样。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00218", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现拒绝采样。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00219", "source": "toy", "messages": [{"role": "user", "content": "列出KL 散度的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00220", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：DPO。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00221", "source": "toy", "messages": [{"role": "user", "content": "解释拒绝采样的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00222", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现LoRA。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00223", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00224", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现KL 散度。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00225", "source": "toy", "messages": [{"role": "user", "content": "解释KL 散度的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00226", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：LoRA。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00227", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍LoRA。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00228", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00229", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00230", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍KL 散度。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00231", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00232", "source": "toy", "messages": [{"role": "user", "content": "解释梯度下降的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00233", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00234", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00235", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现梯度下降。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00236", "source": "toy", "messages": [{"role": "user", "content": "解释KL 散度的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00237", "source": "toy", "messages": [{"role": "user", "content": "解释注意力机制的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00238", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00239", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00240", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现偏好学习。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00241", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现梯度下降。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00242", "source": "toy", "messages": [{"role": "user", "content": "解释DPO的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00243", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍LoRA。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00244", "source": "toy", "messages": [{"role": "user", "content": "解释注意力机制的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00245", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍偏好学习。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00246", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现指令微调。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00247", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍DPO。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00248", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：指令微调。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00249", "source": "toy", "messages": [{"role": "user", "content": "解释KL 散度的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00250", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00251", "source": "toy", "messages": [{"role": "user", "content": "解释KL 散度的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00252", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00253", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：KL 散度。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00254", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍指令微调。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00255", "source": "toy", "messages": [{"role": "user", "content": "列出KL 散度的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00256", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00257", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00258", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍注意力机制。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00259", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现梯度下降。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00260", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现梯度下降。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00261", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00262", "source": "toy", "messages": [{"role": "user", "content": "解释偏好学习的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00263", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍指令微调。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00264", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00265", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍LoRA。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00266", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00267", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00268", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍拒绝采样。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00269", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00270", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现梯度下降。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00271", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00272", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现拒绝采样。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00273", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00274", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：LoRA。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00275", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00276", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍DPO。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00277", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：梯度下降。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00278", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍DPO。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00279", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00280", "source": "toy", "messages": [{"role": "user", "content": "列出KL 散度的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00281", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00282", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00283", "source": "toy", "messages": [{"role": "user", "content": "列出DPO的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00284", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍KL 散度。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00285", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：KL 散度。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00286", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：KL 散度。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00287", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00288", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：拒绝采样。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00289", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00290", "source": "toy", "messages": [{"role": "user", "content": "解释偏好学习的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00291", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00292", "source": "toy", "messages": [{"role": "user", "content": "列出偏好学习的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00293", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00294", "source": "toy", "messages": [{"role": "user", "content": "解释拒绝采样的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00295", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00296", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍LoRA。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00297", "source": "toy", "messages": [{"role": "user", "content": "解释注意力机制的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00298", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：拒绝采样。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00299", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍拒绝采样。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00300", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：指令微调。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00301", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现注意力机制。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00302", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：DPO。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00303", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00304", "source": "toy", "messages": [{"role": "user", "content": "列出LoRA的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00305", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00306", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍KL 散度。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00307", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00308", "source": "toy", "messages": [{"role": "user", "content": "解释偏好学习的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00309", "source": "toy", "messages": [{"role": "user", "content": "解释LoRA的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00310", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现偏好学习。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00311", "source": "toy", "messages": [{"role": "user", "content": "列出LoRA的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00312", "source": "toy", "messages": [{"role": "user", "content": "列出KL 散度的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00313", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：梯度下降。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00314", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：LoRA。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00315", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00316", "source": "toy", "messages": [{"role": "user", "content": "列出KL 散度的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00317", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：DPO。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00318", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00319", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00320", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：梯度下降。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00321", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：梯度下降。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00322", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现指令微调。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00323", "source": "toy", "messages": [{"role": "user", "content": "解释拒绝采样的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00324", "source": "toy", "messages": [{"role": "user", "content": "解释KL 散度的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00325", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00326", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00327", "source": "toy", "messages": [{"role": "user", "content": "解释注意力机制的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00328", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00329", "source": "toy", "messages": [{"role": "user", "content": "解释LoRA的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00330", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现KL 散度。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00331", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：指令微调。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00332", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00333", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍LoRA。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00334", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00335", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00336", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现注意力机制。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00337", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：KL 散度。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00338", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00339", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00340", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00341", "source": "toy", "messages": [{"role": "user", "content": "列出KL 散度的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00342", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍LoRA。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00343", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍KL 散度。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00344", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍注意力机制。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00345", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现LoRA。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00346", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00347", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现LoRA。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00348", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍指令微调。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00349", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：梯度下降。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00350", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00351", "source": "toy", "messages": [{"role": "user", "content": "解释拒绝采样的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00352", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：拒绝采样。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00353", "source": "toy", "messages": [{"role": "user", "content": "列出KL 散度的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00354", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍指令微调。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00355", "source": "toy", "messages": [{"role": "user", "content": "解释梯度下降的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00356", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：DPO。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00357", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00358", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00359", "source": "toy", "messages": [{"role": "user", "content": "解释拒绝采样的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00360", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现梯度下降。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00361", "source": "toy", "messages": [{"role": "user", "content": "解释LoRA的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00362", "source": "toy", "messages": [{"role": "user", "content": "解释注意力机制的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00363", "source": "toy", "messages": [{"role": "user", "content": "解释梯度下降的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00364", "source": "toy", "messages": [{"role": "user", "content": "解释拒绝采样的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00365", "source": "toy", "messages": [{"role": "user", "content": "解释KL 散度的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00366", "source": "toy", "messages": [{"role": "user", "content": "解释偏好学习的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00367", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍指令微调。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00368", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00369", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00370", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现KL 散度。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00371", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00372", "source": "toy", "messages": [{"role": "user", "content": "列出偏好学习的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00373", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00374", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍拒绝采样。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00375", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍LoRA。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00376", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现拒绝采样。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00377", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现KL 散度。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00378", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现偏好学习。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00379", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍DPO。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00380", "source": "toy", "messages": [{"role": "user", "content": "列出DPO的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00381", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：指令微调。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00382", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00383", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00384", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：LoRA。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00385", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍注意力机制。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00386", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍偏好学习。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00387", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：LoRA。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00388", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现拒绝采样。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00389", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00390", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍KL 散度。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00391", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00392", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00393", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍拒绝采样。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00394", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍KL 散度。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00395", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00396", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍LoRA。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00397", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：拒绝采样。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00398", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍LoRA。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00399", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现偏好学习。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00400", "source": "toy", "messages": [{"role": "user", "content": "解释梯度下降的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00401", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00402", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00403", "source": "toy", "messages": [{"role": "user", "content": "解释拒绝采样的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00404", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00405", "source": "toy", "messages": [{"role": "user", "content": "解释LoRA的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00406", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍KL 散度。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00407", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00408", "source": "toy", "messages": [{"role": "user", "content": "列出KL 散度的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00409", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现注意力机制。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00410", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00411", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现指令微调。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00412", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍DPO。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00413", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现梯度下降。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00414", "source": "toy", "messages": [{"role": "user", "content": "解释KL 散度的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00415", "source": "toy", "messages": [{"role": "user", "content": "解释KL 散度的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00416", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00417", "source": "toy", "messages": [{"role": "user", "content": "列出偏好学习的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00418", "source": "toy", "messages": [{"role": "user", "content": "解释偏好学习的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00419", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现拒绝采样。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00420", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00421", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍指令微调。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00422", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00423", "source": "toy", "messages": [{"role": "user", "content": "列出KL 散度的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00424", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00425", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00426", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍偏好学习。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00427", "source": "toy", "messages": [{"role": "user", "content": "解释偏好学习的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00428", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现注意力机制。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00429", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：拒绝采样。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00430", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：LoRA。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00431", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现注意力机制。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00432", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：拒绝采样。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00433", "source": "toy", "messages": [{"role": "user", "content": "解释注意力机制的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00434", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：DPO。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00435", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现LoRA。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00436", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00437", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现指令微调。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00438", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：LoRA。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00439", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍指令微调。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00440", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：KL 散度。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00441", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00442", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00443", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍拒绝采样。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00444", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍注意力机制。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00445", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00446", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00447", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现指令微调。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00448", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍指令微调。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00449", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00450", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍DPO。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00451", "source": "toy", "messages": [{"role": "user", "content": "列出LoRA的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00452", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：KL 散度。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00453", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00454", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00455", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍偏好学习。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00456", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：LoRA。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00457", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍LoRA。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00458", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00459", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现注意力机制。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00460", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现偏好学习。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00461", "source": "toy", "messages": [{"role": "user", "content": "解释注意力机制的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00462", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现拒绝采样。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00463", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：KL 散度。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00464", "source": "toy", "messages": [{"role": "user", "content": "解释拒绝采样的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00465", "source": "toy", "messages": [{"role": "user", "content": "解释DPO的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00466", "source": "toy", "messages": [{"role": "user", "content": "解释注意力机制的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00467", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00468", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现LoRA。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00469", "source": "toy", "messages": [{"role": "user", "content": "解释LoRA的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00470", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现LoRA。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00471", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍偏好学习。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00472", "source": "toy", "messages": [{"role": "user", "content": "解释指令微调的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00473", "source": "toy", "messages": [{"role": "user", "content": "列出DPO的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00474", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：指令微调。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00475", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：指令微调。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00476", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00477", "source": "toy", "messages": [{"role": "user", "content": "解释DPO的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00478", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：梯度下降。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00479", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00480", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：注意力机制。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00481", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：指令微调。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00482", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00483", "source": "toy", "messages": [{"role": "user", "content": "列出拒绝采样的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00484", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "偏好学习：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00485", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现拒绝采样。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00486", "source": "toy", "messages": [{"role": "user", "content": "列出注意力机制的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00487", "source": "toy", "messages": [{"role": "user", "content": "解释梯度下降的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "拒绝采样：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00488", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍拒绝采样。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00489", "source": "toy", "messages": [{"role": "user", "content": "解释梯度下降的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00490", "source": "toy", "messages": [{"role": "user", "content": "列出LoRA的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "指令微调：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00491", "source": "toy", "messages": [{"role": "user", "content": "列出梯度下降的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00492", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍KL 散度。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00493", "source": "toy", "messages": [{"role": "user", "content": "解释偏好学习的核心思想，要求不超过 80 字。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00494", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：DPO。"}, {"role": "assistant", "content": "KL 散度：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00495", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍梯度下降。"}, {"role": "assistant", "content": "DPO：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00496", "source": "toy", "messages": [{"role": "user", "content": "列出指令微调的优缺点，用 JSON 输出。"}, {"role": "assistant", "content": "注意力机制：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00497", "source": "toy", "messages": [{"role": "user", "content": "用三句话介绍指令微调。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00498", "source": "toy", "messages": [{"role": "user", "content": "写一个 Python 函数，实现DPO。"}, {"role": "assistant", "content": "LoRA：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}
+{"id": "toy-sft-00499", "source": "toy", "messages": [{"role": "user", "content": "把下面这句话改写成更正式的表达：偏好学习。"}, {"role": "assistant", "content": "梯度下降：先给出定义，再说明它在实践中的作用，最后给一句使用建议。要点清楚、不冗余。"}]}

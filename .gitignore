@@ -1,0 +1,60 @@
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Local credentials and tool state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.codex/
+.agents/
+.workbuddy/
+.idea/
+.vscode/
+
+# Third-party caches and downloaded model assets
+_tmp/
+.cache/
+models/
+checkpoints/
+outputs/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+
+# Keep only the small, reproducible toy datasets in Git
+data/*
+!data/toy_sft.jsonl
+!data/toy_pref.jsonl
+!data/*.py
+!data/*.md
+!data/.gitkeep
+
+# Bulk generation artifacts and runtime logs
+*.log
+wandb/
+swanlog/
+swanlab/
+runs/
+*.zip
+*.tar
+*.tar.gz
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
