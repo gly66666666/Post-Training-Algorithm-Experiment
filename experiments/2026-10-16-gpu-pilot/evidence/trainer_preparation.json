@@ -1,0 +1,82 @@
+{
+  "eval_test": {
+    "ok": true,
+    "rows": 48,
+    "max_tokens": 608,
+    "mean_tokens": 389.29,
+    "min_supervised_tokens": null,
+    "truncated_rows": 0
+  },
+  "eval_validation": {
+    "ok": true,
+    "rows": 24,
+    "max_tokens": 591,
+    "mean_tokens": 385.08,
+    "min_supervised_tokens": null,
+    "truncated_rows": 0
+  },
+  "pref_train": {
+    "ok": true,
+    "rows": 64,
+    "max_tokens": 583,
+    "mean_tokens": 387.73,
+    "min_supervised_tokens": null,
+    "truncated_rows": 0
+  },
+  "pref_validation": {
+    "ok": true,
+    "rows": 16,
+    "max_tokens": 564,
+    "mean_tokens": 370.84,
+    "min_supervised_tokens": null,
+    "truncated_rows": 0
+  },
+  "sft_train": {
+    "ok": true,
+    "rows": 128,
+    "max_tokens": 632,
+    "mean_tokens": 373.01,
+    "min_supervised_tokens": 2,
+    "truncated_rows": 0
+  },
+  "sft_validation": {
+    "ok": true,
+    "rows": 16,
+    "max_tokens": 570,
+    "mean_tokens": 384.0,
+    "min_supervised_tokens": 2,
+    "truncated_rows": 0
+  },
+  "sft_actual_batch": {
+    "ok": true,
+    "checked_rows": 2,
+    "supervised_tokens": 36
+  },
+  "sft_all_prepared_rows": {
+    "ok": true,
+    "checked_rows": 128
+  },
+  "dpo_actual_tokens": {
+    "train": {
+      "ok": true,
+      "checked_rows": 64,
+      "max_tokens": 583,
+      "max_prompt_tokens": 570,
+      "extra_eos_tokens": 0,
+      "truncated_rows": 0
+    },
+    "validation": {
+      "ok": true,
+      "checked_rows": 16,
+      "max_tokens": 564,
+      "max_prompt_tokens": 559,
+      "extra_eos_tokens": 0,
+      "truncated_rows": 0
+    }
+  },
+  "scope": "All six real Chinese datasets/tokenizer, actual SFT collator and DPO preparation; tiny random model, no training or GPU",
+  "tokenizer": {
+    "source": "Qwen/Qwen2.5-1.5B",
+    "revision": null
+  }
+}

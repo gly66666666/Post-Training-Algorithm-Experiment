@@ -1,0 +1,30 @@
+{
+  "sft": {
+    "early_checkpoint_step": 2,
+    "final_checkpoint_step": 16,
+    "adapter_export_sha256": "6c8707ce8848dd26928b6bf6dd4970d41760ef866661b09cf9df48f612b51849",
+    "final_checkpoint_adapter_sha256": "6c8707ce8848dd26928b6bf6dd4970d41760ef866661b09cf9df48f612b51849",
+    "export_byte_identical_to_final_checkpoint": true,
+    "changed_elements": 18464766,
+    "total_elements": 18464768,
+    "changed_tensors": 392,
+    "total_tensors": 392,
+    "delta_l2": 1.3114830549973773,
+    "relative_delta_l2": 0.04056941964423578,
+    "max_absolute_delta": 0.0007041544304229319
+  },
+  "dpo": {
+    "early_checkpoint_step": 4,
+    "final_checkpoint_step": 16,
+    "adapter_export_sha256": "074261b4f2724eac319f8f76ea772800a41d3c41f3c7bfe157a919189d46640c",
+    "final_checkpoint_adapter_sha256": "074261b4f2724eac319f8f76ea772800a41d3c41f3c7bfe157a919189d46640c",
+    "export_byte_identical_to_final_checkpoint": true,
+    "changed_elements": 18464638,
+    "total_elements": 18464768,
+    "changed_tensors": 392,
+    "total_tensors": 392,
+    "delta_l2": 0.05638946063272077,
+    "relative_delta_l2": 0.0017443973208356093,
+    "max_absolute_delta": 2.7893769583897665e-05
+  }
+}

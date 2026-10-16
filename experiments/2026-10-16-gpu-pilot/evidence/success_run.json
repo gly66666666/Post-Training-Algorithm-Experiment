@@ -1,0 +1,183 @@
+{
+  "run_id": "20261016-123948-2c9471",
+  "status": "passed",
+  "started_utc": "2026-10-16T12:39:48+00:00",
+  "finished_utc": "2026-10-16T12:59:32+00:00",
+  "error": null,
+  "steps": [
+    {
+      "name": "create-venv",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:39:48+00:00",
+      "finished_utc": "2026-10-16T12:39:48+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "bootstrap-pip",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:39:48+00:00",
+      "finished_utc": "2026-10-16T12:39:50+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "install-torch-cu124",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:39:50+00:00",
+      "finished_utc": "2026-10-16T12:46:49+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "install-profile",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:46:49+00:00",
+      "finished_utc": "2026-10-16T12:47:54+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "repository",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:47:54+00:00",
+      "finished_utc": "2026-10-16T12:47:54+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "offline-tests",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:47:54+00:00",
+      "finished_utc": "2026-10-16T12:47:56+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "dependencies",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:47:56+00:00",
+      "finished_utc": "2026-10-16T12:47:56+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "pipeline-layout",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:47:56+00:00",
+      "finished_utc": "2026-10-16T12:47:56+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "cuda-and-versions",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:47:56+00:00",
+      "finished_utc": "2026-10-16T12:48:03+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "data",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:48:03+00:00",
+      "finished_utc": "2026-10-16T12:48:03+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "config-api",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:48:03+00:00",
+      "finished_utc": "2026-10-16T12:48:09+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "trainer-preparation",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:48:09+00:00",
+      "finished_utc": "2026-10-16T12:49:08+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "environment-lock",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:49:08+00:00",
+      "finished_utc": "2026-10-16T12:49:08+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "sft-stop-at-2",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:49:08+00:00",
+      "finished_utc": "2026-10-16T12:57:03+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "sft-validate-checkpoint",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:57:03+00:00",
+      "finished_utc": "2026-10-16T12:57:10+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "sft-resume-and-merge",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:57:10+00:00",
+      "finished_utc": "2026-10-16T12:57:52+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "sft-verify-export",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:57:52+00:00",
+      "finished_utc": "2026-10-16T12:57:56+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "dpo-stop-at-2",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:57:56+00:00",
+      "finished_utc": "2026-10-16T12:58:25+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "dpo-validate-checkpoint",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:58:25+00:00",
+      "finished_utc": "2026-10-16T12:58:33+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "dpo-resume-and-merge",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:58:33+00:00",
+      "finished_utc": "2026-10-16T12:59:28+00:00",
+      "exit_code": 0
+    },
+    {
+      "name": "dpo-verify-export",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:59:28+00:00",
+      "finished_utc": "2026-10-16T12:59:32+00:00",
+      "exit_code": 0
+    }
+  ],
+  "stages": {
+    "sft": {
+      "status": "complete",
+      "checkpoint": "outputs/sft-mini-zh/checkpoint-16",
+      "global_step": 16,
+      "max_steps": 16,
+      "started_fresh": true,
+      "resumed_from_step": 2,
+      "exports_verified": true,
+      "output": "outputs/sft-mini-zh"
+    },
+    "dpo": {
+      "status": "complete",
+      "checkpoint": "outputs/dpo-mini-zh/checkpoint-16",
+      "global_step": 16,
+      "max_steps": 16,
+      "started_fresh": true,
+      "resumed_from_step": 2,
+      "exports_verified": true,
+      "output": "outputs/dpo-mini-zh"
+    }
+  },
+  "download_sources": {
+    "pypi_index": "https://pypi.tuna.tsinghua.edu.cn/simple",
+    "torch_index": "https://mirror.sjtu.edu.cn/pytorch-wheels/cu124",
+    "hf_endpoint": "https://hf-mirror.com"
+  }
+}

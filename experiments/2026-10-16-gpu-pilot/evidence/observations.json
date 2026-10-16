@@ -1,0 +1,37 @@
+{
+  "trainer_calls": {
+    "sft-stop-at-2": {
+      "train_runtime": 5.5496,
+      "train_samples_per_second": 23.065,
+      "train_steps_per_second": 2.883,
+      "train_loss": 2.6182966232299805,
+      "epoch": 0.12
+    },
+    "sft-resume-and-merge": {
+      "train_runtime": 22.5571,
+      "train_samples_per_second": 5.674,
+      "train_steps_per_second": 0.709,
+      "train_loss": 1.1526727713644505,
+      "epoch": 1.0
+    },
+    "dpo-stop-at-2": {
+      "train_runtime": 2.8974,
+      "train_samples_per_second": 22.089,
+      "train_steps_per_second": 5.522,
+      "train_loss": 0.6924037933349609,
+      "epoch": 0.12
+    },
+    "dpo-resume-and-merge": {
+      "train_runtime": 23.3232,
+      "train_samples_per_second": 2.744,
+      "train_steps_per_second": 0.686,
+      "train_loss": 0.6064453572034836,
+      "epoch": 1.0
+    }
+  },
+  "warning_reference_precompute": true,
+  "offline_tests": {
+    "count": 55,
+    "passed": true
+  }
+}

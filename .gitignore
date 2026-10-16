@@ -5,6 +5,7 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .venv/
+.venv-*/
 venv/
 env/
 .ipynb_checkpoints/
@@ -36,13 +37,18 @@ outputs/
 *.onnx
 *.h5
 
-# Keep only the small, reproducible toy datasets in Git
+# Keep small reproducible fixtures and the attributed Chinese pilot in Git
 data/*
 !data/toy_sft.jsonl
 !data/toy_pref.jsonl
 !data/*.py
 !data/*.md
 !data/.gitkeep
+!data/mini_zh/
+!data/mini_zh/*.jsonl
+!data/mini_zh/manifest.json
+!data/mini_zh/README.md
+!data/mini_zh/DATA_LICENSE.txt
 
 # Bulk generation artifacts and runtime logs
 *.log

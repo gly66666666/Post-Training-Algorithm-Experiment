@@ -1,0 +1,377 @@
+[
+  {
+    "path": "README.md",
+    "bytes": 41037,
+    "sha256": "48ced9ec068dbd7d8d53b51a4833cbefa8a0f72c7db34de7762d4df42b38d300"
+  },
+  {
+    "path": "configs/dpo_beta010.yaml",
+    "bytes": 1394,
+    "sha256": "6eace82455fd560889034fd455ce86fd35997eff66aeda92893bd71f9187cf7d"
+  },
+  {
+    "path": "configs/dpo_rpo.yaml",
+    "bytes": 1062,
+    "sha256": "20248ad7f679cca02df358672497694a581f7504ab3d15c3f130639a91d270d7"
+  },
+  {
+    "path": "configs/dpo_sigmoid_norm.yaml",
+    "bytes": 1168,
+    "sha256": "888bc485cbf5b48b59928d70ac5b501be5b5a11ddf49a5a7b8234463be23b9f3"
+  },
+  {
+    "path": "configs/mini_zh_dpo.yaml",
+    "bytes": 840,
+    "sha256": "0a7cee7e5e0735849f6e43eada2693293588b449d5a1b27ef4c3aa83cef07289"
+  },
+  {
+    "path": "configs/mini_zh_sft.yaml",
+    "bytes": 948,
+    "sha256": "97f62387e4a47cdbeded9508791f473d56ce44c6f59e353bc28a756accc71656"
+  },
+  {
+    "path": "configs/sft_base.yaml",
+    "bytes": 1248,
+    "sha256": "2a654f6c4c82cce7f6f07ad7e47bd92026af24a6fc45a2c5208d6728f931fa88"
+  },
+  {
+    "path": "configs/smoke_dpo.yaml",
+    "bytes": 801,
+    "sha256": "6e36ebf19febaa46970f96dc233dd802efe3d8a405de65c4d8f60b43194ca264"
+  },
+  {
+    "path": "configs/smoke_sft.yaml",
+    "bytes": 900,
+    "sha256": "4dc70ca556952d78cf32a5f1d88c7c71c588e5437f5a7f93ad1133b7f6852073"
+  },
+  {
+    "path": "data/mini_zh/DATA_LICENSE.txt",
+    "bytes": 20131,
+    "sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297"
+  },
+  {
+    "path": "data/mini_zh/README.md",
+    "bytes": 473,
+    "sha256": "282919f6408b9347471aea465c2d341410b7920ff6f7c58e77a4b7858b1fea27"
+  },
+  {
+    "path": "data/mini_zh/eval_test.jsonl",
+    "bytes": 94858,
+    "sha256": "100076c0002e79f757de5ba9769786d7f7734229f0bf45f1d24a2d0bfc971309"
+  },
+  {
+    "path": "data/mini_zh/eval_validation.jsonl",
+    "bytes": 45776,
+    "sha256": "fa71649f18b98a1f45465530c862bc0ce034d6ca8e3274fb976957b873c9856d"
+  },
+  {
+    "path": "data/mini_zh/manifest.json",
+    "bytes": 3086,
+    "sha256": "bb473f230b31d869ba1ed128c167a57d1f8da4d50c4f82e8949f3e66200fee64"
+  },
+  {
+    "path": "data/mini_zh/pref_train.jsonl",
+    "bytes": 140516,
+    "sha256": "86aff0c617d46651bfc1091389c151781c6724edb90c8399bc00e9ef9165e456"
+  },
+  {
+    "path": "data/mini_zh/pref_validation.jsonl",
+    "bytes": 33532,
+    "sha256": "8da43a9cba4b72d6415ca079845971fbc58039e9236447a1810bcbad0fbe7ef1"
+  },
+  {
+    "path": "data/mini_zh/sft_train.jsonl",
+    "bytes": 239749,
+    "sha256": "a22f13fd28f2c76f21ecd6789dce69566210d6d5390523ce42057ef5ab0e8c15"
+  },
+  {
+    "path": "data/mini_zh/sft_validation.jsonl",
+    "bytes": 30407,
+    "sha256": "6ab888606579f04be24cc02ea5de3aa93492c17b3b4869884546acb45160d9e2"
+  },
+  {
+    "path": "data/mini_zh.md",
+    "bytes": 3793,
+    "sha256": "7e3861ae9563994e688e82d40ae149d4589493e026f20505c9f86bba685e628b"
+  },
+  {
+    "path": "data/toy_pref.jsonl",
+    "bytes": 88685,
+    "sha256": "ab3ca944d166dc434d722ea5d57e561ad1aaf452da12c91b5d9f0755734e14c6"
+  },
+  {
+    "path": "data/toy_sft.jsonl",
+    "bytes": 149415,
+    "sha256": "533150f981530ccadda856e818bbcfe1264e0ed0a440cae829105ac8ea48dcc3"
+  },
+  {
+    "path": "docs/01-环境与排期.md",
+    "bytes": 8938,
+    "sha256": "3a37f665977898f7b30d79dc85d0691546a1e769bc6cd9708cfd6bd728ae9e92"
+  },
+  {
+    "path": "docs/02-数据与SFT.md",
+    "bytes": 12075,
+    "sha256": "cf414bca4bad2fcd9f80a0548be0fa945527167a3e80996d70e0de2b955c563f"
+  },
+  {
+    "path": "docs/03-偏好数据构造.md",
+    "bytes": 9207,
+    "sha256": "0c7a97cc3c1a6a54a07e4a8111f983f95fd934c2bedeae0e5b3d7beea5a516dc"
+  },
+  {
+    "path": "docs/04-DPO理论-训练-失效分析.md",
+    "bytes": 13169,
+    "sha256": "646f4692a28c083b8bc7e2062b577b9b391deeb2b8c1c2860a14f51cedc58ece"
+  },
+  {
+    "path": "docs/05-评测方案.md",
+    "bytes": 6425,
+    "sha256": "b535d187c817a0fe93edceaec6d724664c1543cf9be335a93b09f1c1621ecc83"
+  },
+  {
+    "path": "docs/06-消融矩阵与实验日志.md",
+    "bytes": 6491,
+    "sha256": "e06442cb95c19d7da1ca5fa383df42339d043193f1b6735ad295f5682c503372"
+  },
+  {
+    "path": "docs/07-产出包装与面试Q&A.md",
+    "bytes": 10185,
+    "sha256": "a23a13eed16fa6556b095efa5b719494b0a597cc8e6117f2eb27561b6e6f9d67"
+  },
+  {
+    "path": "docs/08-上云操作手册.md",
+    "bytes": 4830,
+    "sha256": "d404d5213911684bd81a816abbae5fd66ba5d8e1b889fa1480ddf195f2401001"
+  },
+  {
+    "path": "docs/09-工作区文件详解.md",
+    "bytes": 7828,
+    "sha256": "8ab55d8c6767cf921652c5461b15ac7c7df08d74b911e21654943f76c3665749"
+  },
+  {
+    "path": "docs/10-中文小数据与恢复验收.md",
+    "bytes": 9104,
+    "sha256": "0e7c9863669e151f07a135a53ba50f5b9a9eec4a6036c5d426f2f5f4b4dea4b7"
+  },
+  {
+    "path": "docs/11-CUDA12.4镜像适配.md",
+    "bytes": 8540,
+    "sha256": "3a41aad40debf5f6fb891b6712aed172087b05da5a2589c3a79abc853e3c9b2c"
+  },
+  {
+    "path": "docs/12-自动检查与云端批处理.md",
+    "bytes": 12599,
+    "sha256": "c6d384d6987233780b30625f5b225f3dff7cd841b8da333588713f46c4fdb748"
+  },
+  {
+    "path": "experiments/2026-10-15-engineering-verification.json",
+    "bytes": 3894,
+    "sha256": "4465ca0b4724c5d962a5d48de013b9617c8fa773c378f265ee23384b5abd6227"
+  },
+  {
+    "path": "experiments/2026-10-15-engineering-verification.md",
+    "bytes": 3114,
+    "sha256": "5e35d4a255de57e25bb096d34fa187d5825d6c03a0304f20b8a51f0c608be3b9"
+  },
+  {
+    "path": "experiments/2026-10-15-windows-cpu.lock.txt",
+    "bytes": 915,
+    "sha256": "968dd4f3f1f10c36a0885d193b6a4fac80679aaaf465c65ecb15e5efc43824e0"
+  },
+  {
+    "path": "experiments/2026-10-16-cloud-batch-verification.json",
+    "bytes": 3199,
+    "sha256": "78820068be2c56c21f3c84a753e6284ff6b1b0ed1a44a96c7250bc6f8d51e204"
+  },
+  {
+    "path": "experiments/2026-10-16-cloud-cn-verification.json",
+    "bytes": 1700,
+    "sha256": "8f63e2e3a45937e60fd91dbf6d54cb4eb384f80bfa1d3c1e0696c4ed7392f373"
+  },
+  {
+    "path": "experiments/2026-10-16-cu124-compatibility.json",
+    "bytes": 4953,
+    "sha256": "e5e97e8e6ae5b9367981da9505adfcafd34871f2c26968064123264b361b12cf"
+  },
+  {
+    "path": "experiments/2026-10-16-cu124-compatibility.md",
+    "bytes": 4162,
+    "sha256": "926163d312c9d9f1fea8665b5e5b71f185827ac7943d7c77e2a55dd2ae0ce4af"
+  },
+  {
+    "path": "experiments/2026-10-16-cu124-windows-cpu.lock.txt",
+    "bytes": 822,
+    "sha256": "cb4a5f8f6b319c350ab343dae601e3a7a8b8b8a13eb625fbaad7413146d5faa4"
+  },
+  {
+    "path": "experiments/README.md",
+    "bytes": 536,
+    "sha256": "c94d0d5f2f5bbab03e0cc0c72c8cb981aa532fb8205dbab0d522a0608b424e27"
+  },
+  {
+    "path": "figures/.gitkeep",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "requirements.gen.txt",
+    "bytes": 191,
+    "sha256": "5603751d3b0631846fbb78fffc3f5b80f54313b3a6269a32dccc9a7a65f417c7"
+  },
+  {
+    "path": "requirements.train.cu124.txt",
+    "bytes": 796,
+    "sha256": "39091b4fcb0db91faf36f5037b32db4afbb34caf3b1a3f5087e0637ea94d79cf"
+  },
+  {
+    "path": "requirements.train.txt",
+    "bytes": 1154,
+    "sha256": "1ff7575f287aa96623f2fd017feac85441b599f772bc7c5957f6ce595bde369a"
+  },
+  {
+    "path": "results/ablation.csv",
+    "bytes": 1715,
+    "sha256": "b35ee997aeab19b0ef76a072f51dd229975883bb77fc94e6f1acee043a5b9815"
+  },
+  {
+    "path": "scripts/00_check_cu124.py",
+    "bytes": 3041,
+    "sha256": "992f591990a12902e06b3c53b148cc504ff871df5a2f72382dd1df0bb92ec7a8"
+  },
+  {
+    "path": "scripts/00_check_repo.py",
+    "bytes": 3844,
+    "sha256": "ad7aae3f0e4bcb6d9ec58142a60a7fa4f49c626d2312e714897ca4a9d6ab2306"
+  },
+  {
+    "path": "scripts/00_check_template.py",
+    "bytes": 1785,
+    "sha256": "078aed486e8e769cbbf3a69d0fe4097602e12fc76d5a2a06d86c2e34b10434ea"
+  },
+  {
+    "path": "scripts/00_lint_config.py",
+    "bytes": 6122,
+    "sha256": "79d831d102c77963deccb50293432585eb7aeb39fff5a2af109f763542f6df67"
+  },
+  {
+    "path": "scripts/00_make_toy.py",
+    "bytes": 3035,
+    "sha256": "031f5ed5c4dc254c4d23b5fb675d1b0ffaf616519d37cf1bf0134f3181e2ef81"
+  },
+  {
+    "path": "scripts/00_prepare_mini_zh.py",
+    "bytes": 13392,
+    "sha256": "e0375991288627f121b41455e780d5de39c462e0794516c3432468a87bdb597a"
+  },
+  {
+    "path": "scripts/00_validate_data.py",
+    "bytes": 1853,
+    "sha256": "7b437cdbfd1ca21ac1c201cb70b5dde6763a1cbec3efabad1ff58b8621e6a2d7"
+  },
+  {
+    "path": "scripts/01_sft.py",
+    "bytes": 2611,
+    "sha256": "99afe040a720c71e2997cf4fcecc66f986737dd42fddf3fdcc8000b161927e4a"
+  },
+  {
+    "path": "scripts/05_dpo.py",
+    "bytes": 3947,
+    "sha256": "14f9d43675bd2cb04acebcd4a71fb66b45ac768a1e0c628138f07cfd38a296ad"
+  },
+  {
+    "path": "scripts/06_eval_mini.py",
+    "bytes": 10257,
+    "sha256": "f97f8db464ba1b62b8c7dcd1421a7d88f7f50faff54fe05e53c299efe6d01d3c"
+  },
+  {
+    "path": "scripts/README.md",
+    "bytes": 6690,
+    "sha256": "dd7eb281c807aca22ceb018e7e1fb045e948ed812a4170e55a154f6f98cdfa74"
+  },
+  {
+    "path": "scripts/chat_contract.py",
+    "bytes": 4566,
+    "sha256": "f9518d7ecd39881740a7411867b2a7c8a56dc726f154c5c18bf445bb7ecb4610"
+  },
+  {
+    "path": "scripts/cloud_checks.py",
+    "bytes": 4878,
+    "sha256": "5b327305633018b3246cae2bd8c35076c771ef682c2ec333ac71b7535985487c"
+  },
+  {
+    "path": "scripts/common.py",
+    "bytes": 5869,
+    "sha256": "7983af73dbb3f7a756cb11a1d0cb802a080bd0949e71dfbbb41e0ae2d9bd2b45"
+  },
+  {
+    "path": "scripts/data_contracts.py",
+    "bytes": 5348,
+    "sha256": "c9246971e733022c632d279d34e894b51ca3a70c58674b5ad90e1ed9805fc3d0"
+  },
+  {
+    "path": "scripts/dpo_compat.py",
+    "bytes": 4344,
+    "sha256": "8027a032a8090a53a7d4cc6b706b1c3cf83c0034d04d513a83f87c56997a80a0"
+  },
+  {
+    "path": "scripts/run_cloud.sh",
+    "bytes": 683,
+    "sha256": "f9844bf5d0e90b69890fb22d7959dd279038f1db0f427ad81ca8fdc8fb102f90"
+  },
+  {
+    "path": "scripts/run_cloud_pipeline.py",
+    "bytes": 23833,
+    "sha256": "1085cbcc86c2d6531fc92c46a5929b3c2ee50b4cc3d9345fff82cf1167d3b483"
+  },
+  {
+    "path": "scripts/training_runtime.py",
+    "bytes": 6545,
+    "sha256": "01e2554888a645873e80c478f97f3d0d81e19774c3b3bc3e989fa6b08182eb31"
+  },
+  {
+    "path": "scripts/training_setup.py",
+    "bytes": 6927,
+    "sha256": "d08174ba27854013ae9889c31ff7de3b26ec53f9ec611a9ca22b4c13d9d97c08"
+  },
+  {
+    "path": "start_cloud_cn.sh",
+    "bytes": 1031,
+    "sha256": "efa83e62b93ac33364b322468601accfef56d5130e8c8eef078f5d139dbe0dd6"
+  },
+  {
+    "path": "templates/qwen_chat.jinja",
+    "bytes": 538,
+    "sha256": "3a7db68a5a213384b5b6dc2bd63762586fc749c408e318cc8bab34e8a04fb585"
+  },
+  {
+    "path": "tests/check_cloud_exports.py",
+    "bytes": 4429,
+    "sha256": "4f6d39ba9c36c87ffef6a4b476caf4be9d0d0b18704eda796247ed735a420e00"
+  },
+  {
+    "path": "tests/check_trainer_preparation.py",
+    "bytes": 4569,
+    "sha256": "c812b4504cbc4f9880adf6d7da59672792f6c36a18c92c017f9f008d14e49851"
+  },
+  {
+    "path": "tests/cpu_entry.py",
+    "bytes": 1510,
+    "sha256": "3bb6a7e38957b559046af20bb376347d6b21b3317daeafa898ad2929f235aab8"
+  },
+  {
+    "path": "tests/run_cpu_integration.py",
+    "bytes": 6213,
+    "sha256": "caae5f87aae698d3926fb03be2c0b1e7fc1d40a0469e78d2ab4275c71cacc25e"
+  },
+  {
+    "path": "tests/test_cloud_pipeline.py",
+    "bytes": 20238,
+    "sha256": "080364b565db486eb9aa359eb89a3ee8f6cef8ab112bc81a5123f82e6a7fc495"
+  },
+  {
+    "path": "tests/test_contracts.py",
+    "bytes": 9081,
+    "sha256": "46d0ab88e97cabbad050490f14758283580ced06f286a949eb882b983e3a1e55"
+  }
+]

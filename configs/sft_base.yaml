@@ -24,7 +24,7 @@ train:
   bf16: true
   per_device_train_batch_size: 8
   gradient_accumulation_steps: 8    # effective batch = 64
-  num_train_epochs: 2               # 2~3 轮；>3 明显退化
+  num_train_epochs: 2               # 实验起点，实际轮数需由验证结果判断
   learning_rate: 1.0e-4
   lr_scheduler_type: cosine
   warmup_ratio: 0.03

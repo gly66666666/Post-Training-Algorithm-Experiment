@@ -1,6 +1,6 @@
 """公共工具：配置加载、随机种子、dtype 兼容、LoRA 构造、环境快照。
 
-针对 TRL 1.15.0 / transformers >= 4.56.2 编写。
+兼容默认训练环境及 requirements.train.cu124.txt 的独立环境。
 """
 from __future__ import annotations
 
@@ -34,10 +34,11 @@ def set_seed(seed: int) -> None:
 def from_pretrained_dtype_kwargs(model_cls, dtype: str = "bfloat16") -> dict:
     """transformers 4.56 用 torch_dtype，5.x 改成了 dtype。探测签名，两种都兼容。"""
     import inspect
+    from transformers import __version__ as transformers_version
 
     d = getattr(torch, dtype) if isinstance(dtype, str) else dtype
     params = inspect.signature(model_cls.from_pretrained).parameters
-    key = "dtype" if "dtype" in params else "torch_dtype"
+    key = "dtype" if int(transformers_version.split(".")[0]) >= 5 or "dtype" in params else "torch_dtype"
     return {key: d}
 
 
@@ -68,7 +69,7 @@ def filter_known_fields(cfg_cls, section: dict, where: str) -> dict:
     handled = {"warmup_ratio"}  # 必须留给后续 resolve_warmup，不能提前过滤
     unknown = [k for k in section if k not in valid and k not in handled]
     if unknown:
-        print(f"[warn] {where} 中有当前版本不认识的字段，已忽略：{unknown}")
+        raise ValueError(f"{where}: unsupported configuration fields: {unknown}; run 00_lint_config.py")
     return {k: v for k, v in section.items() if k in valid or k in handled}
 
 
@@ -97,8 +98,12 @@ def resolve_warmup(cfg_cls, kwargs: dict, n_samples: int | None = None) -> dict:
     bs = int(kwargs.get("per_device_train_batch_size", 1))
     ga = int(kwargs.get("gradient_accumulation_steps", 1))
     epochs = float(kwargs.get("num_train_epochs", 1))
-    total_steps = max(1, math.ceil(n_samples / max(1, bs * ga)) * epochs)
-    kwargs["warmup_steps"] = max(1, int(round(total_steps * float(ratio))))
+    world_size = int(os.environ.get("WORLD_SIZE", "1"))
+    if world_size != 1:
+        raise ValueError("These training entries currently support one process/GPU only")
+    steps = int(kwargs.get("max_steps", -1))
+    total_steps = steps if steps > 0 else max(1, math.ceil(n_samples / max(1, bs * ga)) * epochs)
+    kwargs["warmup_steps"] = max(0, int(math.ceil(total_steps * float(ratio))))
     print(f"[info] transformers v5 无 warmup_ratio -> 换算为 warmup_steps={kwargs['warmup_steps']}")
     return kwargs
 

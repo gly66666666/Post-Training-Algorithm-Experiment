@@ -1,0 +1,36 @@
+seed: 42
+model: outputs/sft-mini-zh/merged
+dtype: bfloat16
+attn_implementation: sdpa
+data: data/mini_zh/pref_train.jsonl
+eval_data: data/mini_zh/pref_validation.jsonl
+out_dir: outputs/dpo-mini-zh
+save_frac: 0.25
+save_total_limit: 4
+peft:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: none
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+dpo:
+  beta: 0.1
+  loss_type: [sigmoid]
+  loss_weights: [1.0]
+  max_length: 1536
+  truncation_mode: keep_start
+  precompute_ref_log_probs: true
+train:
+  bf16: true
+  learning_rate: 5.0e-6
+  num_train_epochs: 1
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 4
+  per_device_eval_batch_size: 1
+  gradient_checkpointing: true
+  logging_steps: 1
+  eval_strategy: steps
+  eval_steps: 4
+  report_to: []

@@ -1,0 +1,1417 @@
+[
+  {
+    "path": "README.md",
+    "bytes": 41037,
+    "crc32": "b7dec436"
+  },
+  {
+    "path": "configs/dpo_beta010.yaml",
+    "bytes": 1394,
+    "crc32": "062520c8"
+  },
+  {
+    "path": "configs/dpo_rpo.yaml",
+    "bytes": 1062,
+    "crc32": "368665af"
+  },
+  {
+    "path": "configs/dpo_sigmoid_norm.yaml",
+    "bytes": 1168,
+    "crc32": "dab0590a"
+  },
+  {
+    "path": "configs/mini_zh_dpo.yaml",
+    "bytes": 840,
+    "crc32": "b6269e39"
+  },
+  {
+    "path": "configs/mini_zh_sft.yaml",
+    "bytes": 948,
+    "crc32": "bb11d6ab"
+  },
+  {
+    "path": "configs/sft_base.yaml",
+    "bytes": 1248,
+    "crc32": "4410d3dd"
+  },
+  {
+    "path": "configs/smoke_dpo.yaml",
+    "bytes": 801,
+    "crc32": "c5f0a3c3"
+  },
+  {
+    "path": "configs/smoke_sft.yaml",
+    "bytes": 900,
+    "crc32": "7e10487c"
+  },
+  {
+    "path": "data/mini_zh/DATA_LICENSE.txt",
+    "bytes": 20131,
+    "crc32": "dace651c"
+  },
+  {
+    "path": "data/mini_zh/README.md",
+    "bytes": 473,
+    "crc32": "ba10f7ca"
+  },
+  {
+    "path": "data/mini_zh/eval_test.jsonl",
+    "bytes": 94858,
+    "crc32": "a541e7bf"
+  },
+  {
+    "path": "data/mini_zh/eval_validation.jsonl",
+    "bytes": 45776,
+    "crc32": "7b4a0ded"
+  },
+  {
+    "path": "data/mini_zh/manifest.json",
+    "bytes": 3086,
+    "crc32": "4272b63c"
+  },
+  {
+    "path": "data/mini_zh/pref_train.jsonl",
+    "bytes": 140516,
+    "crc32": "c6e038e5"
+  },
+  {
+    "path": "data/mini_zh/pref_validation.jsonl",
+    "bytes": 33532,
+    "crc32": "bb0d54f3"
+  },
+  {
+    "path": "data/mini_zh/sft_train.jsonl",
+    "bytes": 239749,
+    "crc32": "7ed63951"
+  },
+  {
+    "path": "data/mini_zh/sft_validation.jsonl",
+    "bytes": 30407,
+    "crc32": "4b30f08f"
+  },
+  {
+    "path": "data/mini_zh.md",
+    "bytes": 3793,
+    "crc32": "7b8f543b"
+  },
+  {
+    "path": "data/toy_pref.jsonl",
+    "bytes": 88685,
+    "crc32": "e28128d7"
+  },
+  {
+    "path": "data/toy_sft.jsonl",
+    "bytes": 149415,
+    "crc32": "361dd470"
+  },
+  {
+    "path": "docs/01-环境与排期.md",
+    "bytes": 8938,
+    "crc32": "ada4332b"
+  },
+  {
+    "path": "docs/02-数据与SFT.md",
+    "bytes": 12075,
+    "crc32": "ce0c7028"
+  },
+  {
+    "path": "docs/03-偏好数据构造.md",
+    "bytes": 9207,
+    "crc32": "75c103e8"
+  },
+  {
+    "path": "docs/04-DPO理论-训练-失效分析.md",
+    "bytes": 13169,
+    "crc32": "30eb42d8"
+  },
+  {
+    "path": "docs/05-评测方案.md",
+    "bytes": 6425,
+    "crc32": "af2a4927"
+  },
+  {
+    "path": "docs/06-消融矩阵与实验日志.md",
+    "bytes": 6491,
+    "crc32": "50ad21ad"
+  },
+  {
+    "path": "docs/07-产出包装与面试Q&A.md",
+    "bytes": 10185,
+    "crc32": "292b2b6e"
+  },
+  {
+    "path": "docs/08-上云操作手册.md",
+    "bytes": 4830,
+    "crc32": "ede694e6"
+  },
+  {
+    "path": "docs/09-工作区文件详解.md",
+    "bytes": 7828,
+    "crc32": "c361dbb7"
+  },
+  {
+    "path": "docs/10-中文小数据与恢复验收.md",
+    "bytes": 9104,
+    "crc32": "0d82a94d"
+  },
+  {
+    "path": "docs/11-CUDA12.4镜像适配.md",
+    "bytes": 8540,
+    "crc32": "22f4341c"
+  },
+  {
+    "path": "docs/12-自动检查与云端批处理.md",
+    "bytes": 12599,
+    "crc32": "d0a2c5c7"
+  },
+  {
+    "path": "experiments/2026-10-15-engineering-verification.json",
+    "bytes": 3894,
+    "crc32": "9a5fdfb1"
+  },
+  {
+    "path": "experiments/2026-10-15-engineering-verification.md",
+    "bytes": 3114,
+    "crc32": "3f112a2d"
+  },
+  {
+    "path": "experiments/2026-10-15-windows-cpu.lock.txt",
+    "bytes": 915,
+    "crc32": "4267e5cb"
+  },
+  {
+    "path": "experiments/2026-10-16-cloud-batch-verification.json",
+    "bytes": 3199,
+    "crc32": "64f8c807"
+  },
+  {
+    "path": "experiments/2026-10-16-cloud-cn-verification.json",
+    "bytes": 1700,
+    "crc32": "be4329b8"
+  },
+  {
+    "path": "experiments/2026-10-16-cu124-compatibility.json",
+    "bytes": 4953,
+    "crc32": "992e7488"
+  },
+  {
+    "path": "experiments/2026-10-16-cu124-compatibility.md",
+    "bytes": 4162,
+    "crc32": "fad1cc57"
+  },
+  {
+    "path": "experiments/2026-10-16-cu124-windows-cpu.lock.txt",
+    "bytes": 822,
+    "crc32": "9000eae8"
+  },
+  {
+    "path": "experiments/README.md",
+    "bytes": 536,
+    "crc32": "9b52471f"
+  },
+  {
+    "path": "figures/.gitkeep",
+    "bytes": 0,
+    "crc32": "00000000"
+  },
+  {
+    "path": "outputs/.cloud-pipeline.lock",
+    "bytes": 0,
+    "crc32": "00000000"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-120750-7dd39d/01-create-venv.log",
+    "bytes": 0,
+    "crc32": "00000000"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-120750-7dd39d/02-bootstrap-pip.log",
+    "bytes": 441,
+    "crc32": "c4d12426"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-120750-7dd39d/03-install-torch-cu124.log",
+    "bytes": 4953,
+    "crc32": "caf11647"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-120750-7dd39d/summary.json",
+    "bytes": 1820,
+    "crc32": "b0aff419"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-121503-74879c/summary.json",
+    "bytes": 237,
+    "crc32": "db5954e3"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-122507-edeb3d/01-create-venv.log",
+    "bytes": 0,
+    "crc32": "00000000"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-122507-edeb3d/02-bootstrap-pip.log",
+    "bytes": 149,
+    "crc32": "45b59dc7"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-122507-edeb3d/03-install-torch-cu124.log",
+    "bytes": 6699,
+    "crc32": "5835468a"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-122507-edeb3d/summary.json",
+    "bytes": 1820,
+    "crc32": "66cb422c"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/01-create-venv.log",
+    "bytes": 0,
+    "crc32": "00000000"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/02-bootstrap-pip.log",
+    "bytes": 151,
+    "crc32": "cbefc01d"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/03-install-torch-cu124.log",
+    "bytes": 473,
+    "crc32": "a38d0743"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/04-install-profile.log",
+    "bytes": 15135,
+    "crc32": "7833507f"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/05-repository.log",
+    "bytes": 523,
+    "crc32": "8deb4233"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/06-offline-tests.log",
+    "bytes": 8637,
+    "crc32": "8002a987"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/07-dependencies.log",
+    "bytes": 30,
+    "crc32": "a2cb7f71"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/08-pipeline-layout.log",
+    "bytes": 56,
+    "crc32": "ffa126bd"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/09-cuda-and-versions.log",
+    "bytes": 725,
+    "crc32": "3fbfaa69"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/10-data.log",
+    "bytes": 249,
+    "crc32": "4e4746db"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/11-config-api.log",
+    "bytes": 1547,
+    "crc32": "dbfeae7a"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/12-trainer-preparation.log",
+    "bytes": 3374,
+    "crc32": "f29c990e"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/13-environment-lock.log",
+    "bytes": 1150,
+    "crc32": "6ec38879"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/14-sft-stop-at-2.log",
+    "bytes": 2667,
+    "crc32": "eacc2b28"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/15-sft-validate-checkpoint.log",
+    "bytes": 448,
+    "crc32": "fb6f24cb"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/16-sft-resume-and-merge.log",
+    "bytes": 9341,
+    "crc32": "26af0d3c"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/17-sft-verify-export.log",
+    "bytes": 81,
+    "crc32": "c5f0d8f9"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/18-dpo-stop-at-2.log",
+    "bytes": 9576,
+    "crc32": "05f7537f"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/19-dpo-validate-checkpoint.log",
+    "bytes": 453,
+    "crc32": "1503a431"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/20-dpo-resume-and-merge.log",
+    "bytes": 22891,
+    "crc32": "c7a21150"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/21-dpo-verify-export.log",
+    "bytes": 81,
+    "crc32": "c5f0d8f9"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/environment.lock.txt",
+    "bytes": 1150,
+    "crc32": "6ec38879"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/summary.json",
+    "bytes": 13721,
+    "crc32": "990f1bd6"
+  },
+  {
+    "path": "outputs/cloud-runs/20261016-123948-2c9471/trainer-preparation.json",
+    "bytes": 1765,
+    "crc32": "67f8c9c5"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/README.md",
+    "bytes": 2291,
+    "crc32": "c7b1204a"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/actual_dpo_tokens.json",
+    "bytes": 332,
+    "crc32": "c00e25e6"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/adapter/README.md",
+    "bytes": 5218,
+    "crc32": "a1d4e224"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/adapter/adapter_config.json",
+    "bytes": 938,
+    "crc32": "332d015b"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/adapter/adapter_model.safetensors",
+    "bytes": 73911112,
+    "crc32": "0b2a2369"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/adapter/added_tokens.json",
+    "bytes": 605,
+    "crc32": "5e0a33ba"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/adapter/chat_template.jinja",
+    "bytes": 538,
+    "crc32": "56acbadc"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/adapter/merges.txt",
+    "bytes": 1671853,
+    "crc32": "42998796"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/adapter/special_tokens_map.json",
+    "bytes": 385,
+    "crc32": "e515c7fe"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/adapter/tokenizer.json",
+    "bytes": 11421896,
+    "crc32": "674fe8a4"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/adapter/tokenizer_config.json",
+    "bytes": 4686,
+    "crc32": "b7bb817c"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/adapter/training_args.bin",
+    "bytes": 6328,
+    "crc32": "593342b4"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/adapter/vocab.json",
+    "bytes": 2776833,
+    "crc32": "8a9480f3"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/README.md",
+    "bytes": 5218,
+    "crc32": "a1d4e224"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/adapter_config.json",
+    "bytes": 938,
+    "crc32": "332d015b"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/adapter_model.safetensors",
+    "bytes": 73911112,
+    "crc32": "298fe546"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/added_tokens.json",
+    "bytes": 605,
+    "crc32": "5e0a33ba"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/chat_template.jinja",
+    "bytes": 538,
+    "crc32": "56acbadc"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/merges.txt",
+    "bytes": 1671853,
+    "crc32": "42998796"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/optimizer.pt",
+    "bytes": 148047722,
+    "crc32": "d68a143a"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/rng_state.pth",
+    "bytes": 14244,
+    "crc32": "33ac411b"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/run_manifest.json",
+    "bytes": 2714,
+    "crc32": "ed2e1cb6"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/scheduler.pt",
+    "bytes": 1064,
+    "crc32": "de8696c1"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/special_tokens_map.json",
+    "bytes": 385,
+    "crc32": "e515c7fe"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/tokenizer.json",
+    "bytes": 11421896,
+    "crc32": "674fe8a4"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/tokenizer_config.json",
+    "bytes": 4686,
+    "crc32": "b7bb817c"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/trainer_state.json",
+    "bytes": 8601,
+    "crc32": "acf19427"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/training_args.bin",
+    "bytes": 6328,
+    "crc32": "593342b4"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-12/vocab.json",
+    "bytes": 2776833,
+    "crc32": "8a9480f3"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/README.md",
+    "bytes": 5218,
+    "crc32": "a1d4e224"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/adapter_config.json",
+    "bytes": 938,
+    "crc32": "332d015b"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/adapter_model.safetensors",
+    "bytes": 73911112,
+    "crc32": "0b2a2369"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/added_tokens.json",
+    "bytes": 605,
+    "crc32": "5e0a33ba"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/chat_template.jinja",
+    "bytes": 538,
+    "crc32": "56acbadc"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/merges.txt",
+    "bytes": 1671853,
+    "crc32": "42998796"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/optimizer.pt",
+    "bytes": 148047722,
+    "crc32": "68267cdf"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/rng_state.pth",
+    "bytes": 14244,
+    "crc32": "2a92d1c2"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/run_manifest.json",
+    "bytes": 2714,
+    "crc32": "ed2e1cb6"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/scheduler.pt",
+    "bytes": 1064,
+    "crc32": "31bb807d"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/special_tokens_map.json",
+    "bytes": 385,
+    "crc32": "e515c7fe"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/tokenizer.json",
+    "bytes": 11421896,
+    "crc32": "674fe8a4"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/tokenizer_config.json",
+    "bytes": 4686,
+    "crc32": "b7bb817c"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/trainer_state.json",
+    "bytes": 11244,
+    "crc32": "81d8f583"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/training_args.bin",
+    "bytes": 6328,
+    "crc32": "593342b4"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-16/vocab.json",
+    "bytes": 2776833,
+    "crc32": "8a9480f3"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/README.md",
+    "bytes": 5218,
+    "crc32": "a1d4e224"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/adapter_config.json",
+    "bytes": 938,
+    "crc32": "332d015b"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/adapter_model.safetensors",
+    "bytes": 73911112,
+    "crc32": "e7ef523f"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/added_tokens.json",
+    "bytes": 605,
+    "crc32": "5e0a33ba"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/chat_template.jinja",
+    "bytes": 538,
+    "crc32": "56acbadc"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/merges.txt",
+    "bytes": 1671853,
+    "crc32": "42998796"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/optimizer.pt",
+    "bytes": 148047722,
+    "crc32": "a37c72c7"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/rng_state.pth",
+    "bytes": 14244,
+    "crc32": "7897f590"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/run_manifest.json",
+    "bytes": 2714,
+    "crc32": "ed2e1cb6"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/scheduler.pt",
+    "bytes": 1064,
+    "crc32": "6cfd1f93"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/special_tokens_map.json",
+    "bytes": 385,
+    "crc32": "e515c7fe"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/tokenizer.json",
+    "bytes": 11421896,
+    "crc32": "674fe8a4"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/tokenizer_config.json",
+    "bytes": 4686,
+    "crc32": "b7bb817c"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/trainer_state.json",
+    "bytes": 3341,
+    "crc32": "c95d5565"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/training_args.bin",
+    "bytes": 6328,
+    "crc32": "593342b4"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-4/vocab.json",
+    "bytes": 2776833,
+    "crc32": "8a9480f3"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/README.md",
+    "bytes": 5218,
+    "crc32": "a1d4e224"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/adapter_config.json",
+    "bytes": 938,
+    "crc32": "332d015b"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/adapter_model.safetensors",
+    "bytes": 73911112,
+    "crc32": "329ed19a"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/added_tokens.json",
+    "bytes": 605,
+    "crc32": "5e0a33ba"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/chat_template.jinja",
+    "bytes": 538,
+    "crc32": "56acbadc"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/merges.txt",
+    "bytes": 1671853,
+    "crc32": "42998796"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/optimizer.pt",
+    "bytes": 148047722,
+    "crc32": "23c395de"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/rng_state.pth",
+    "bytes": 14244,
+    "crc32": "894779cb"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/run_manifest.json",
+    "bytes": 2714,
+    "crc32": "ed2e1cb6"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/scheduler.pt",
+    "bytes": 1064,
+    "crc32": "8c28d553"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/special_tokens_map.json",
+    "bytes": 385,
+    "crc32": "e515c7fe"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/tokenizer.json",
+    "bytes": 11421896,
+    "crc32": "674fe8a4"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/tokenizer_config.json",
+    "bytes": 4686,
+    "crc32": "b7bb817c"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/trainer_state.json",
+    "bytes": 5979,
+    "crc32": "b6b21c5e"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/training_args.bin",
+    "bytes": 6328,
+    "crc32": "593342b4"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/checkpoint-8/vocab.json",
+    "bytes": 2776833,
+    "crc32": "8a9480f3"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/env.json",
+    "bytes": 313,
+    "crc32": "a795c205"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/merged/added_tokens.json",
+    "bytes": 605,
+    "crc32": "5e0a33ba"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/merged/chat_template.jinja",
+    "bytes": 538,
+    "crc32": "56acbadc"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/merged/config.json",
+    "bytes": 1339,
+    "crc32": "7a039298"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/merged/generation_config.json",
+    "bytes": 127,
+    "crc32": "975c2e3b"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/merged/merges.txt",
+    "bytes": 1671853,
+    "crc32": "42998796"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/merged/model.safetensors",
+    "bytes": 3087467144,
+    "crc32": "280c6556"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/merged/special_tokens_map.json",
+    "bytes": 385,
+    "crc32": "e515c7fe"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/merged/tokenizer.json",
+    "bytes": 11421896,
+    "crc32": "674fe8a4"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/merged/tokenizer_config.json",
+    "bytes": 4686,
+    "crc32": "b7bb817c"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/merged/vocab.json",
+    "bytes": 2776833,
+    "crc32": "8a9480f3"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/pref_stats.json",
+    "bytes": 290,
+    "crc32": "85419e85"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/run_config.json",
+    "bytes": 2519,
+    "crc32": "adf3749c"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/run_manifest.json",
+    "bytes": 2714,
+    "crc32": "ed2e1cb6"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/token_report.json",
+    "bytes": 326,
+    "crc32": "085241b6"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/train_metrics.json",
+    "bytes": 176,
+    "crc32": "07c53b33"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/trainer_log_history.json",
+    "bytes": 10101,
+    "crc32": "20d2fb85"
+  },
+  {
+    "path": "outputs/dpo-mini-zh/trainer_state.json",
+    "bytes": 11471,
+    "crc32": "a6c58e34"
+  },
+  {
+    "path": "outputs/sft-mini-zh/README.md",
+    "bytes": 1421,
+    "crc32": "651ee899"
+  },
+  {
+    "path": "outputs/sft-mini-zh/actual_batch_report.json",
+    "bytes": 65,
+    "crc32": "3ea6585f"
+  },
+  {
+    "path": "outputs/sft-mini-zh/adapter/README.md",
+    "bytes": 5200,
+    "crc32": "58a99da1"
+  },
+  {
+    "path": "outputs/sft-mini-zh/adapter/adapter_config.json",
+    "bytes": 929,
+    "crc32": "c691c4b9"
+  },
+  {
+    "path": "outputs/sft-mini-zh/adapter/adapter_model.safetensors",
+    "bytes": 73911112,
+    "crc32": "1b7d1e1b"
+  },
+  {
+    "path": "outputs/sft-mini-zh/adapter/added_tokens.json",
+    "bytes": 605,
+    "crc32": "5e0a33ba"
+  },
+  {
+    "path": "outputs/sft-mini-zh/adapter/chat_template.jinja",
+    "bytes": 538,
+    "crc32": "56acbadc"
+  },
+  {
+    "path": "outputs/sft-mini-zh/adapter/merges.txt",
+    "bytes": 1671853,
+    "crc32": "42998796"
+  },
+  {
+    "path": "outputs/sft-mini-zh/adapter/special_tokens_map.json",
+    "bytes": 385,
+    "crc32": "e515c7fe"
+  },
+  {
+    "path": "outputs/sft-mini-zh/adapter/tokenizer.json",
+    "bytes": 11421896,
+    "crc32": "674fe8a4"
+  },
+  {
+    "path": "outputs/sft-mini-zh/adapter/tokenizer_config.json",
+    "bytes": 4686,
+    "crc32": "b7bb817c"
+  },
+  {
+    "path": "outputs/sft-mini-zh/adapter/training_args.bin",
+    "bytes": 5752,
+    "crc32": "360a2ea9"
+  },
+  {
+    "path": "outputs/sft-mini-zh/adapter/vocab.json",
+    "bytes": 2776833,
+    "crc32": "8a9480f3"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/README.md",
+    "bytes": 5200,
+    "crc32": "58a99da1"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/adapter_config.json",
+    "bytes": 929,
+    "crc32": "c691c4b9"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/adapter_model.safetensors",
+    "bytes": 73911112,
+    "crc32": "1b7d1e1b"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/added_tokens.json",
+    "bytes": 605,
+    "crc32": "5e0a33ba"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/chat_template.jinja",
+    "bytes": 538,
+    "crc32": "56acbadc"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/merges.txt",
+    "bytes": 1671853,
+    "crc32": "42998796"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/optimizer.pt",
+    "bytes": 148047722,
+    "crc32": "b00e1bc4"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/rng_state.pth",
+    "bytes": 14244,
+    "crc32": "5f43da41"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/run_manifest.json",
+    "bytes": 1827,
+    "crc32": "8b0ae723"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/scheduler.pt",
+    "bytes": 1064,
+    "crc32": "924cab3b"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/special_tokens_map.json",
+    "bytes": 385,
+    "crc32": "e515c7fe"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/tokenizer.json",
+    "bytes": 11421896,
+    "crc32": "674fe8a4"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/tokenizer_config.json",
+    "bytes": 4686,
+    "crc32": "b7bb817c"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/trainer_state.json",
+    "bytes": 5738,
+    "crc32": "6877ce43"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/training_args.bin",
+    "bytes": 5752,
+    "crc32": "360a2ea9"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-16/vocab.json",
+    "bytes": 2776833,
+    "crc32": "8a9480f3"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/README.md",
+    "bytes": 5200,
+    "crc32": "58a99da1"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/adapter_config.json",
+    "bytes": 929,
+    "crc32": "5e723155"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/adapter_model.safetensors",
+    "bytes": 73911112,
+    "crc32": "955ee759"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/added_tokens.json",
+    "bytes": 605,
+    "crc32": "5e0a33ba"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/chat_template.jinja",
+    "bytes": 538,
+    "crc32": "56acbadc"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/merges.txt",
+    "bytes": 1671853,
+    "crc32": "42998796"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/optimizer.pt",
+    "bytes": 148047722,
+    "crc32": "f3dafa59"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/rng_state.pth",
+    "bytes": 14244,
+    "crc32": "feb54c4f"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/run_manifest.json",
+    "bytes": 1827,
+    "crc32": "8b0ae723"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/scheduler.pt",
+    "bytes": 1064,
+    "crc32": "0351ab10"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/special_tokens_map.json",
+    "bytes": 385,
+    "crc32": "e515c7fe"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/tokenizer.json",
+    "bytes": 11421896,
+    "crc32": "674fe8a4"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/tokenizer_config.json",
+    "bytes": 4686,
+    "crc32": "b7bb817c"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/trainer_state.json",
+    "bytes": 1269,
+    "crc32": "cfae89a0"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/training_args.bin",
+    "bytes": 5752,
+    "crc32": "f6ad9f79"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-2/vocab.json",
+    "bytes": 2776833,
+    "crc32": "8a9480f3"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/README.md",
+    "bytes": 5200,
+    "crc32": "58a99da1"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/adapter_config.json",
+    "bytes": 929,
+    "crc32": "c691c4b9"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/adapter_model.safetensors",
+    "bytes": 73911112,
+    "crc32": "951857b2"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/added_tokens.json",
+    "bytes": 605,
+    "crc32": "5e0a33ba"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/chat_template.jinja",
+    "bytes": 538,
+    "crc32": "56acbadc"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/merges.txt",
+    "bytes": 1671853,
+    "crc32": "42998796"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/optimizer.pt",
+    "bytes": 148047722,
+    "crc32": "10fa006c"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/rng_state.pth",
+    "bytes": 14244,
+    "crc32": "c93a04db"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/run_manifest.json",
+    "bytes": 1827,
+    "crc32": "8b0ae723"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/scheduler.pt",
+    "bytes": 1064,
+    "crc32": "734e0a2c"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/special_tokens_map.json",
+    "bytes": 385,
+    "crc32": "e515c7fe"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/tokenizer.json",
+    "bytes": 11421896,
+    "crc32": "674fe8a4"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/tokenizer_config.json",
+    "bytes": 4686,
+    "crc32": "b7bb817c"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/trainer_state.json",
+    "bytes": 3224,
+    "crc32": "dce95c6e"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/training_args.bin",
+    "bytes": 5752,
+    "crc32": "360a2ea9"
+  },
+  {
+    "path": "outputs/sft-mini-zh/checkpoint-8/vocab.json",
+    "bytes": 2776833,
+    "crc32": "8a9480f3"
+  },
+  {
+    "path": "outputs/sft-mini-zh/env.json",
+    "bytes": 313,
+    "crc32": "a795c205"
+  },
+  {
+    "path": "outputs/sft-mini-zh/mask_report.json",
+    "bytes": 320,
+    "crc32": "6c028011"
+  },
+  {
+    "path": "outputs/sft-mini-zh/merged/added_tokens.json",
+    "bytes": 605,
+    "crc32": "5e0a33ba"
+  },
+  {
+    "path": "outputs/sft-mini-zh/merged/chat_template.jinja",
+    "bytes": 538,
+    "crc32": "56acbadc"
+  },
+  {
+    "path": "outputs/sft-mini-zh/merged/config.json",
+    "bytes": 1339,
+    "crc32": "7a039298"
+  },
+  {
+    "path": "outputs/sft-mini-zh/merged/generation_config.json",
+    "bytes": 127,
+    "crc32": "975c2e3b"
+  },
+  {
+    "path": "outputs/sft-mini-zh/merged/merges.txt",
+    "bytes": 1671853,
+    "crc32": "42998796"
+  },
+  {
+    "path": "outputs/sft-mini-zh/merged/model.safetensors",
+    "bytes": 3087467144,
+    "crc32": "2b19620e"
+  },
+  {
+    "path": "outputs/sft-mini-zh/merged/special_tokens_map.json",
+    "bytes": 385,
+    "crc32": "e515c7fe"
+  },
+  {
+    "path": "outputs/sft-mini-zh/merged/tokenizer.json",
+    "bytes": 11421896,
+    "crc32": "674fe8a4"
+  },
+  {
+    "path": "outputs/sft-mini-zh/merged/tokenizer_config.json",
+    "bytes": 4686,
+    "crc32": "b7bb817c"
+  },
+  {
+    "path": "outputs/sft-mini-zh/merged/vocab.json",
+    "bytes": 2776833,
+    "crc32": "8a9480f3"
+  },
+  {
+    "path": "outputs/sft-mini-zh/run_config.json",
+    "bytes": 2424,
+    "crc32": "a5ddde4e"
+  },
+  {
+    "path": "outputs/sft-mini-zh/run_manifest.json",
+    "bytes": 1827,
+    "crc32": "8b0ae723"
+  },
+  {
+    "path": "outputs/sft-mini-zh/train_metrics.json",
+    "bytes": 190,
+    "crc32": "52dc7be3"
+  },
+  {
+    "path": "outputs/sft-mini-zh/trainer_log_history.json",
+    "bytes": 4839,
+    "crc32": "2316b376"
+  },
+  {
+    "path": "outputs/sft-mini-zh/trainer_state.json",
+    "bytes": 5979,
+    "crc32": "1c336603"
+  },
+  {
+    "path": "requirements.gen.txt",
+    "bytes": 191,
+    "crc32": "b9228560"
+  },
+  {
+    "path": "requirements.train.cu124.txt",
+    "bytes": 796,
+    "crc32": "74d0efa3"
+  },
+  {
+    "path": "requirements.train.txt",
+    "bytes": 1154,
+    "crc32": "085701f3"
+  },
+  {
+    "path": "results/ablation.csv",
+    "bytes": 1715,
+    "crc32": "2eaadb7f"
+  },
+  {
+    "path": "scripts/00_check_cu124.py",
+    "bytes": 3041,
+    "crc32": "dfce5829"
+  },
+  {
+    "path": "scripts/00_check_repo.py",
+    "bytes": 3844,
+    "crc32": "6e517103"
+  },
+  {
+    "path": "scripts/00_check_template.py",
+    "bytes": 1785,
+    "crc32": "542f9686"
+  },
+  {
+    "path": "scripts/00_lint_config.py",
+    "bytes": 6122,
+    "crc32": "2fc8bb08"
+  },
+  {
+    "path": "scripts/00_make_toy.py",
+    "bytes": 3035,
+    "crc32": "8ce243eb"
+  },
+  {
+    "path": "scripts/00_prepare_mini_zh.py",
+    "bytes": 13392,
+    "crc32": "a2d2730b"
+  },
+  {
+    "path": "scripts/00_validate_data.py",
+    "bytes": 1853,
+    "crc32": "283c4325"
+  },
+  {
+    "path": "scripts/01_sft.py",
+    "bytes": 2611,
+    "crc32": "419ca925"
+  },
+  {
+    "path": "scripts/05_dpo.py",
+    "bytes": 3947,
+    "crc32": "72dbfbc9"
+  },
+  {
+    "path": "scripts/06_eval_mini.py",
+    "bytes": 10257,
+    "crc32": "4de999d1"
+  },
+  {
+    "path": "scripts/README.md",
+    "bytes": 6690,
+    "crc32": "21dd5b99"
+  },
+  {
+    "path": "scripts/chat_contract.py",
+    "bytes": 4566,
+    "crc32": "afe06e40"
+  },
+  {
+    "path": "scripts/cloud_checks.py",
+    "bytes": 4878,
+    "crc32": "a14940c3"
+  },
+  {
+    "path": "scripts/common.py",
+    "bytes": 5869,
+    "crc32": "a94c98b4"
+  },
+  {
+    "path": "scripts/data_contracts.py",
+    "bytes": 5348,
+    "crc32": "b8a6eff1"
+  },
+  {
+    "path": "scripts/dpo_compat.py",
+    "bytes": 4344,
+    "crc32": "2041d967"
+  },
+  {
+    "path": "scripts/run_cloud.sh",
+    "bytes": 683,
+    "crc32": "222c5dea"
+  },
+  {
+    "path": "scripts/run_cloud_pipeline.py",
+    "bytes": 23833,
+    "crc32": "3ff4e1dc"
+  },
+  {
+    "path": "scripts/training_runtime.py",
+    "bytes": 6545,
+    "crc32": "ffcd0060"
+  },
+  {
+    "path": "scripts/training_setup.py",
+    "bytes": 6927,
+    "crc32": "b3c6bcae"
+  },
+  {
+    "path": "start_cloud_cn.sh",
+    "bytes": 1031,
+    "crc32": "465b3c3e"
+  },
+  {
+    "path": "templates/qwen_chat.jinja",
+    "bytes": 538,
+    "crc32": "56acbadc"
+  },
+  {
+    "path": "tests/check_cloud_exports.py",
+    "bytes": 4429,
+    "crc32": "7f2b278f"
+  },
+  {
+    "path": "tests/check_trainer_preparation.py",
+    "bytes": 4569,
+    "crc32": "990be442"
+  },
+  {
+    "path": "tests/cpu_entry.py",
+    "bytes": 1510,
+    "crc32": "51ed440c"
+  },
+  {
+    "path": "tests/run_cpu_integration.py",
+    "bytes": 6213,
+    "crc32": "afd1fcc0"
+  },
+  {
+    "path": "tests/test_cloud_pipeline.py",
+    "bytes": 20238,
+    "crc32": "6a913c11"
+  },
+  {
+    "path": "tests/test_contracts.py",
+    "bytes": 9081,
+    "crc32": "3bc41632"
+  },
+  {
+    "path": "BACKUP_MANIFEST.json",
+    "bytes": 27049,
+    "crc32": "3673cdb4"
+  }
+]

@@ -1,0 +1,90 @@
+{
+  "outputs/dpo-mini-zh/adapter/adapter_model.safetensors": {
+    "bytes": 73911112,
+    "tensor_count": 392,
+    "parameters": 18464768,
+    "dtypes": [
+      "F32"
+    ]
+  },
+  "outputs/dpo-mini-zh/checkpoint-12/adapter_model.safetensors": {
+    "bytes": 73911112,
+    "tensor_count": 392,
+    "parameters": 18464768,
+    "dtypes": [
+      "F32"
+    ]
+  },
+  "outputs/dpo-mini-zh/checkpoint-16/adapter_model.safetensors": {
+    "bytes": 73911112,
+    "tensor_count": 392,
+    "parameters": 18464768,
+    "dtypes": [
+      "F32"
+    ]
+  },
+  "outputs/dpo-mini-zh/checkpoint-4/adapter_model.safetensors": {
+    "bytes": 73911112,
+    "tensor_count": 392,
+    "parameters": 18464768,
+    "dtypes": [
+      "F32"
+    ]
+  },
+  "outputs/dpo-mini-zh/checkpoint-8/adapter_model.safetensors": {
+    "bytes": 73911112,
+    "tensor_count": 392,
+    "parameters": 18464768,
+    "dtypes": [
+      "F32"
+    ]
+  },
+  "outputs/dpo-mini-zh/merged/model.safetensors": {
+    "bytes": 3087467144,
+    "tensor_count": 338,
+    "parameters": 1543714304,
+    "dtypes": [
+      "BF16"
+    ]
+  },
+  "outputs/sft-mini-zh/adapter/adapter_model.safetensors": {
+    "bytes": 73911112,
+    "tensor_count": 392,
+    "parameters": 18464768,
+    "dtypes": [
+      "F32"
+    ]
+  },
+  "outputs/sft-mini-zh/checkpoint-16/adapter_model.safetensors": {
+    "bytes": 73911112,
+    "tensor_count": 392,
+    "parameters": 18464768,
+    "dtypes": [
+      "F32"
+    ]
+  },
+  "outputs/sft-mini-zh/checkpoint-2/adapter_model.safetensors": {
+    "bytes": 73911112,
+    "tensor_count": 392,
+    "parameters": 18464768,
+    "dtypes": [
+      "F32"
+    ]
+  },
+  "outputs/sft-mini-zh/checkpoint-8/adapter_model.safetensors": {
+    "bytes": 73911112,
+    "tensor_count": 392,
+    "parameters": 18464768,
+    "dtypes": [
+      "F32"
+    ]
+  },
+  "outputs/sft-mini-zh/merged/model.safetensors": {
+    "bytes": 3087467144,
+    "tensor_count": 338,
+    "parameters": 1543714304,
+    "dtypes": [
+      "BF16"
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "date": "2026-10-15",
+  "scope": "engineering verification only; no 1.5B training quality claims",
+  "data": {
+    "source_revision": "c0eb1b6ba219847457e6af3180da722bbeb656af",
+    "files": {
+      "pref_train.jsonl": {
+        "rows": 64,
+        "sha256": "86aff0c617d46651bfc1091389c151781c6724edb90c8399bc00e9ef9165e456",
+        "kind": "preference"
+      },
+      "sft_train.jsonl": {
+        "rows": 128,
+        "sha256": "a22f13fd28f2c76f21ecd6789dce69566210d6d5390523ce42057ef5ab0e8c15",
+        "kind": "sft"
+      },
+      "pref_validation.jsonl": {
+        "rows": 16,
+        "sha256": "8da43a9cba4b72d6415ca079845971fbc58039e9236447a1810bcbad0fbe7ef1",
+        "kind": "preference"
+      },
+      "sft_validation.jsonl": {
+        "rows": 16,
+        "sha256": "6ab888606579f04be24cc02ea5de3aa93492c17b3b4869884546acb45160d9e2",
+        "kind": "sft"
+      },
+      "eval_validation.jsonl": {
+        "rows": 24,
+        "sha256": "fa71649f18b98a1f45465530c862bc0ce034d6ca8e3274fb976957b873c9856d",
+        "kind": "eval"
+      },
+      "eval_test.jsonl": {
+        "rows": 48,
+        "sha256": "100076c0002e79f757de5ba9769786d7f7734229f0bf45f1d24a2d0bfc971309",
+        "kind": "eval"
+      }
+    },
+    "filter_counts": {
+      "paragraph_length_or_language": 580,
+      "invalid_or_long_answer": 433
+    },
+    "rebuild_output_sha256_matches": true
+  },
+  "tokenizer": {
+    "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "contract": {
+      "template_sha256": "3d43167ba9a9965d4e14e536a682757e7242cdff21bded8c8ff26269e203e2fa",
+      "eos_token": "<|im_end|>",
+      "pad_token": "<|endoftext|>",
+      "template_path": "templates/qwen_chat.jinja"
+    },
+    "reports": {
+      "pref_train.jsonl": {
+        "ok": true,
+        "rows": 64,
+        "max_tokens": 583,
+        "mean_tokens": 387.73,
+        "min_supervised_tokens": null,
+        "truncated_rows": 0
+      },
+      "sft_train.jsonl": {
+        "ok": true,
+        "rows": 128,
+        "max_tokens": 632,
+        "mean_tokens": 373.01,
+        "min_supervised_tokens": 2,
+        "truncated_rows": 0
+      },
+      "pref_validation.jsonl": {
+        "ok": true,
+        "rows": 16,
+        "max_tokens": 564,
+        "mean_tokens": 370.84,
+        "min_supervised_tokens": null,
+        "truncated_rows": 0
+      },
+      "sft_validation.jsonl": {
+        "ok": true,
+        "rows": 16,
+        "max_tokens": 570,
+        "mean_tokens": 384.0,
+        "min_supervised_tokens": 2,
+        "truncated_rows": 0
+      },
+      "eval_validation.jsonl": {
+        "ok": true,
+        "rows": 24,
+        "max_tokens": 591,
+        "mean_tokens": 385.08,
+        "min_supervised_tokens": null,
+        "truncated_rows": 0,
+        "max_gold_tokens": 21
+      },
+      "eval_test.jsonl": {
+        "ok": true,
+        "rows": 48,
+        "max_tokens": 608,
+        "mean_tokens": 389.29,
+        "min_supervised_tokens": null,
+        "truncated_rows": 0,
+        "max_gold_tokens": 34
+      }
+    },
+    "multiturn": true
+  },
+  "cpu_recovery": {
+    "scope": "tiny_random_cpu_model_only",
+    "backend": "test-only differentiable torch LM-head when Triton is unavailable; not GPU fused-kernel validation",
+    "results": {
+      "sft": {
+        "final_step": 4,
+        "max_parameter_difference": 0.0
+      },
+      "dpo": {
+        "final_step": 4,
+        "max_parameter_difference": 0.0
+      }
+    }
+  },
+  "eval_cli": {
+    "scope": "tiny random model and synthetic test fixtures; not CMRC quality scores",
+    "generate": true,
+    "resume_without_duplicates": true,
+    "changed_seed_rejected": true,
+    "score": true,
+    "paired_identical_delta": 0
+  },
+  "stdlib_tests": 19,
+  "gpu_training": "not_run",
+  "model_quality_scores": "not_measured"
+}

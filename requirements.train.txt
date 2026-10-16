@@ -1,7 +1,7 @@
 # 环境 A：训练（SFT / DPO）
 #
-# 下面的组合已在本机做过离线接口校验（scripts/00_lint_config.py 全绿），
-# 建议原样钉死，并写进 outputs/*/env.json。实验过程中不要升级，否则前后对比全部作废。
+# 核心版本固定，成功运行后还需 pip freeze 锁定完整依赖，并保存至实验记录。
+# CPU 参考后端的恢复验收与 Linux GPU/CUDA 验证分开记录，不将接口通过当作模型效果。
 #
 # ⚠️ transformers 5.x 的两个已确认变化：
 #   - 删掉了 TrainingArguments.warmup_ratio，只剩 warmup_steps / lr_scheduler_kwargs。
@@ -10,8 +10,9 @@
 #
 # torch 在云上用平台镜像自带的 CUDA 版即可，不要照抄本机的 +cpu。
 # 若平台镜像自带 torch / transformers，先 pip list 确认版本再决定是否重装。
+# CUDA 12.4 / 驱动 550 的服务器改用独立的 requirements.train.cu124.txt，勿混装。
 
-torch>=2.9                 # 云上以平台镜像自带为准（本机校验用的是 2.14.1+cpu）
+torch>=2.9                 # 云上需匹配 CUDA 构建；本轮 CPU 参考验收使用 2.9.0+cpu
 transformers==5.19.0
 trl==1.15.0
 peft==0.21.2

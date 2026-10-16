@@ -1,0 +1,90 @@
+{
+  "args": {
+    "config": "configs/mini_zh_sft.yaml",
+    "data": null,
+    "eval_data": null,
+    "out_dir": "outputs/sft-mini-zh",
+    "max_samples": null,
+    "max_steps": null,
+    "merge": true,
+    "validate_only": false,
+    "resume_from_checkpoint": "outputs/sft-mini-zh/checkpoint-2",
+    "stop_after_steps": null
+  },
+  "config": {
+    "seed": 42,
+    "model": "Qwen/Qwen2.5-1.5B",
+    "dtype": "bfloat16",
+    "attn_implementation": "sdpa",
+    "data": "data/mini_zh/sft_train.jsonl",
+    "eval_data": "data/mini_zh/sft_validation.jsonl",
+    "out_dir": "outputs/sft-mini-zh",
+    "peft": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "bias": "none",
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "sft": {
+      "max_length": 1536,
+      "packing": false,
+      "assistant_only_loss": true,
+      "dataset_num_proc": null
+    },
+    "train": {
+      "bf16": true,
+      "per_device_train_batch_size": 2,
+      "gradient_accumulation_steps": 4,
+      "num_train_epochs": 1,
+      "learning_rate": 0.0001,
+      "lr_scheduler_type": "cosine",
+      "warmup_ratio": 0.03,
+      "gradient_checkpointing": true,
+      "logging_steps": 1,
+      "eval_strategy": "steps",
+      "eval_steps": 8,
+      "per_device_eval_batch_size": 1,
+      "save_strategy": "steps",
+      "save_steps": 8,
+      "save_total_limit": 3,
+      "report_to": []
+    },
+    "model_revision": "8faed761d45a263340a0528343f099c05c9a4323"
+  },
+  "effective_training": {
+    "max_length": 1536,
+    "packing": false,
+    "assistant_only_loss": true,
+    "dataset_num_proc": null,
+    "bf16": true,
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 4,
+    "num_train_epochs": 1,
+    "learning_rate": 0.0001,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.03,
+    "gradient_checkpointing": true,
+    "logging_steps": 1,
+    "eval_strategy": "steps",
+    "eval_steps": 8,
+    "per_device_eval_batch_size": 1,
+    "save_strategy": "steps",
+    "save_steps": 8,
+    "save_total_limit": 3,
+    "report_to": [],
+    "seed": 42,
+    "data_seed": 42,
+    "save_only_model": false,
+    "eos_token": "<|im_end|>"
+  },
+  "resume_checkpoint": "outputs/sft-mini-zh/checkpoint-2"
+}

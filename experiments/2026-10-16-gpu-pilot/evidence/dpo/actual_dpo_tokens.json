@@ -1,0 +1,18 @@
+{
+  "train": {
+    "ok": true,
+    "checked_rows": 64,
+    "max_tokens": 583,
+    "max_prompt_tokens": 570,
+    "extra_eos_tokens": 0,
+    "truncated_rows": 0
+  },
+  "validation": {
+    "ok": true,
+    "checked_rows": 16,
+    "max_tokens": 564,
+    "max_prompt_tokens": 559,
+    "extra_eos_tokens": 0,
+    "truncated_rows": 0
+  }
+}

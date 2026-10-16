@@ -1,0 +1,286 @@
+[
+  {
+    "step": 4,
+    "max_steps": 16,
+    "folder": "outputs/dpo-mini-zh/checkpoint-4",
+    "files": [
+      {
+        "name": "README.md",
+        "bytes": 5218
+      },
+      {
+        "name": "adapter_config.json",
+        "bytes": 938
+      },
+      {
+        "name": "adapter_model.safetensors",
+        "bytes": 73911112
+      },
+      {
+        "name": "added_tokens.json",
+        "bytes": 605
+      },
+      {
+        "name": "chat_template.jinja",
+        "bytes": 538
+      },
+      {
+        "name": "merges.txt",
+        "bytes": 1671853
+      },
+      {
+        "name": "optimizer.pt",
+        "bytes": 148047722
+      },
+      {
+        "name": "rng_state.pth",
+        "bytes": 14244
+      },
+      {
+        "name": "run_manifest.json",
+        "bytes": 2714
+      },
+      {
+        "name": "scheduler.pt",
+        "bytes": 1064
+      },
+      {
+        "name": "special_tokens_map.json",
+        "bytes": 385
+      },
+      {
+        "name": "tokenizer.json",
+        "bytes": 11421896
+      },
+      {
+        "name": "tokenizer_config.json",
+        "bytes": 4686
+      },
+      {
+        "name": "trainer_state.json",
+        "bytes": 3341
+      },
+      {
+        "name": "training_args.bin",
+        "bytes": 6328
+      },
+      {
+        "name": "vocab.json",
+        "bytes": 2776833
+      }
+    ]
+  },
+  {
+    "step": 8,
+    "max_steps": 16,
+    "folder": "outputs/dpo-mini-zh/checkpoint-8",
+    "files": [
+      {
+        "name": "README.md",
+        "bytes": 5218
+      },
+      {
+        "name": "adapter_config.json",
+        "bytes": 938
+      },
+      {
+        "name": "adapter_model.safetensors",
+        "bytes": 73911112
+      },
+      {
+        "name": "added_tokens.json",
+        "bytes": 605
+      },
+      {
+        "name": "chat_template.jinja",
+        "bytes": 538
+      },
+      {
+        "name": "merges.txt",
+        "bytes": 1671853
+      },
+      {
+        "name": "optimizer.pt",
+        "bytes": 148047722
+      },
+      {
+        "name": "rng_state.pth",
+        "bytes": 14244
+      },
+      {
+        "name": "run_manifest.json",
+        "bytes": 2714
+      },
+      {
+        "name": "scheduler.pt",
+        "bytes": 1064
+      },
+      {
+        "name": "special_tokens_map.json",
+        "bytes": 385
+      },
+      {
+        "name": "tokenizer.json",
+        "bytes": 11421896
+      },
+      {
+        "name": "tokenizer_config.json",
+        "bytes": 4686
+      },
+      {
+        "name": "trainer_state.json",
+        "bytes": 5979
+      },
+      {
+        "name": "training_args.bin",
+        "bytes": 6328
+      },
+      {
+        "name": "vocab.json",
+        "bytes": 2776833
+      }
+    ]
+  },
+  {
+    "step": 12,
+    "max_steps": 16,
+    "folder": "outputs/dpo-mini-zh/checkpoint-12",
+    "files": [
+      {
+        "name": "README.md",
+        "bytes": 5218
+      },
+      {
+        "name": "adapter_config.json",
+        "bytes": 938
+      },
+      {
+        "name": "adapter_model.safetensors",
+        "bytes": 73911112
+      },
+      {
+        "name": "added_tokens.json",
+        "bytes": 605
+      },
+      {
+        "name": "chat_template.jinja",
+        "bytes": 538
+      },
+      {
+        "name": "merges.txt",
+        "bytes": 1671853
+      },
+      {
+        "name": "optimizer.pt",
+        "bytes": 148047722
+      },
+      {
+        "name": "rng_state.pth",
+        "bytes": 14244
+      },
+      {
+        "name": "run_manifest.json",
+        "bytes": 2714
+      },
+      {
+        "name": "scheduler.pt",
+        "bytes": 1064
+      },
+      {
+        "name": "special_tokens_map.json",
+        "bytes": 385
+      },
+      {
+        "name": "tokenizer.json",
+        "bytes": 11421896
+      },
+      {
+        "name": "tokenizer_config.json",
+        "bytes": 4686
+      },
+      {
+        "name": "trainer_state.json",
+        "bytes": 8601
+      },
+      {
+        "name": "training_args.bin",
+        "bytes": 6328
+      },
+      {
+        "name": "vocab.json",
+        "bytes": 2776833
+      }
+    ]
+  },
+  {
+    "step": 16,
+    "max_steps": 16,
+    "folder": "outputs/dpo-mini-zh/checkpoint-16",
+    "files": [
+      {
+        "name": "README.md",
+        "bytes": 5218
+      },
+      {
+        "name": "adapter_config.json",
+        "bytes": 938
+      },
+      {
+        "name": "adapter_model.safetensors",
+        "bytes": 73911112
+      },
+      {
+        "name": "added_tokens.json",
+        "bytes": 605
+      },
+      {
+        "name": "chat_template.jinja",
+        "bytes": 538
+      },
+      {
+        "name": "merges.txt",
+        "bytes": 1671853
+      },
+      {
+        "name": "optimizer.pt",
+        "bytes": 148047722
+      },
+      {
+        "name": "rng_state.pth",
+        "bytes": 14244
+      },
+      {
+        "name": "run_manifest.json",
+        "bytes": 2714
+      },
+      {
+        "name": "scheduler.pt",
+        "bytes": 1064
+      },
+      {
+        "name": "special_tokens_map.json",
+        "bytes": 385
+      },
+      {
+        "name": "tokenizer.json",
+        "bytes": 11421896
+      },
+      {
+        "name": "tokenizer_config.json",
+        "bytes": 4686
+      },
+      {
+        "name": "trainer_state.json",
+        "bytes": 11244
+      },
+      {
+        "name": "training_args.bin",
+        "bytes": 6328
+      },
+      {
+        "name": "vocab.json",
+        "bytes": 2776833
+      }
+    ]
+  }
+]

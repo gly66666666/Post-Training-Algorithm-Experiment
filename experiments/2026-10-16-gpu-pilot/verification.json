@@ -1,0 +1,102 @@
+{
+  "experiment": "2026-10-16-gpu-pilot",
+  "verified_utc": "2026-10-16T16:22:38+00:00",
+  "archive_crc": {
+    "passed": true,
+    "members": 283,
+    "backup_manifest_passed": true
+  },
+  "local_tests": {
+    "command": "python -m unittest discover -s tests -p 'test_*.py' -q",
+    "total": 60,
+    "passed": 59,
+    "skipped": 1,
+    "skip_reason": "Linux-specific shell lifecycle test on Windows",
+    "failed": 0
+  },
+  "server_archived_tests": {
+    "count": 55,
+    "passed": true
+  },
+  "source_digest_audit": {
+    "files": 41,
+    "mismatches": 0,
+    "scope": "Training runtime code/config/template/data/requirements; publication-time Markdown excluded"
+  },
+  "adapter_export_equals_final_checkpoint": {
+    "sft": true,
+    "dpo": true
+  },
+  "charts": {
+    "png": 7,
+    "svg": 7,
+    "all_openable": true,
+    "visual_review": "Chinese labels and layout inspected for training/validation/runtime figures"
+  },
+  "offline_html": {
+    "title": "中文 SFT→DPO GPU 实验报告",
+    "images": [
+      {
+        "embedded": true,
+        "loaded": true,
+        "width": 2180
+      },
+      {
+        "embedded": true,
+        "loaded": true,
+        "width": 2270
+      },
+      {
+        "embedded": true,
+        "loaded": true,
+        "width": 2180
+      },
+      {
+        "embedded": true,
+        "loaded": true,
+        "width": 2720
+      },
+      {
+        "embedded": true,
+        "loaded": true,
+        "width": 2000
+      },
+      {
+        "embedded": true,
+        "loaded": true,
+        "width": 2360
+      },
+      {
+        "embedded": true,
+        "loaded": true,
+        "width": 2180
+      }
+    ],
+    "horizontalOverflow": false,
+    "headings": 15
+  },
+  "not_verified": [
+    "Independent generation metrics and model quality",
+    "Full merged inference",
+    "GPU uninterrupted-versus-resumed parameter equivalence",
+    "Peak VRAM/utilization/power and actual billing",
+    "GitHub Actions run outcome after push"
+  ],
+  "git_index_source_digest_audit": {
+    "files": 41,
+    "mismatches": 0,
+    "manifest_bytes_preserved": true,
+    "jinja_eol": "LF"
+  },
+  "publication_file_audit": {
+    "files": 137,
+    "oversized_files": [],
+    "forbidden_files": [],
+    "credential_findings": []
+  },
+  "markdown_file_links": {
+    "checked": 61,
+    "missing": []
+  },
+  "csv_files_checked": 5
+}

@@ -1,0 +1,2804 @@
+{
+  "experiment_date": "2026-10-16",
+  "analysis_date": "2026-10-17",
+  "scope": "One Chinese engineering pilot; no independent generation evaluation",
+  "receipt": {
+    "archive_name": "posttrain-fast-20261016-131841-f73793.zip",
+    "bytes": 8052831018,
+    "members": 283,
+    "uncompressed_bytes": 8052777714,
+    "crc_all_members_passed": true,
+    "backup_manifest_passed": true,
+    "verified_utc": "2026-10-16T16:02:46+00:00",
+    "scope": "Full archive CRC and member manifest; not full model inference or GPU equivalence testing"
+  },
+  "run": {
+    "run_id": "20261016-123948-2c9471",
+    "status": "passed",
+    "started_utc": "2026-10-16T12:39:48+00:00",
+    "finished_utc": "2026-10-16T12:59:32+00:00",
+    "error": null,
+    "steps": [
+      {
+        "name": "create-venv",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:39:48+00:00",
+        "finished_utc": "2026-10-16T12:39:48+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "bootstrap-pip",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:39:48+00:00",
+        "finished_utc": "2026-10-16T12:39:50+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "install-torch-cu124",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:39:50+00:00",
+        "finished_utc": "2026-10-16T12:46:49+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "install-profile",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:46:49+00:00",
+        "finished_utc": "2026-10-16T12:47:54+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "repository",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:47:54+00:00",
+        "finished_utc": "2026-10-16T12:47:54+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "offline-tests",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:47:54+00:00",
+        "finished_utc": "2026-10-16T12:47:56+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "dependencies",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:47:56+00:00",
+        "finished_utc": "2026-10-16T12:47:56+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "pipeline-layout",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:47:56+00:00",
+        "finished_utc": "2026-10-16T12:47:56+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "cuda-and-versions",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:47:56+00:00",
+        "finished_utc": "2026-10-16T12:48:03+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "data",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:48:03+00:00",
+        "finished_utc": "2026-10-16T12:48:03+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "config-api",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:48:03+00:00",
+        "finished_utc": "2026-10-16T12:48:09+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "trainer-preparation",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:48:09+00:00",
+        "finished_utc": "2026-10-16T12:49:08+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "environment-lock",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:49:08+00:00",
+        "finished_utc": "2026-10-16T12:49:08+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "sft-stop-at-2",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:49:08+00:00",
+        "finished_utc": "2026-10-16T12:57:03+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "sft-validate-checkpoint",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:57:03+00:00",
+        "finished_utc": "2026-10-16T12:57:10+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "sft-resume-and-merge",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:57:10+00:00",
+        "finished_utc": "2026-10-16T12:57:52+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "sft-verify-export",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:57:52+00:00",
+        "finished_utc": "2026-10-16T12:57:56+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "dpo-stop-at-2",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:57:56+00:00",
+        "finished_utc": "2026-10-16T12:58:25+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "dpo-validate-checkpoint",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:58:25+00:00",
+        "finished_utc": "2026-10-16T12:58:33+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "dpo-resume-and-merge",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:58:33+00:00",
+        "finished_utc": "2026-10-16T12:59:28+00:00",
+        "exit_code": 0
+      },
+      {
+        "name": "dpo-verify-export",
+        "status": "passed",
+        "started_utc": "2026-10-16T12:59:28+00:00",
+        "finished_utc": "2026-10-16T12:59:32+00:00",
+        "exit_code": 0
+      }
+    ],
+    "stages": {
+      "sft": {
+        "status": "complete",
+        "checkpoint": "outputs/sft-mini-zh/checkpoint-16",
+        "global_step": 16,
+        "max_steps": 16,
+        "started_fresh": true,
+        "resumed_from_step": 2,
+        "exports_verified": true,
+        "output": "outputs/sft-mini-zh"
+      },
+      "dpo": {
+        "status": "complete",
+        "checkpoint": "outputs/dpo-mini-zh/checkpoint-16",
+        "global_step": 16,
+        "max_steps": 16,
+        "started_fresh": true,
+        "resumed_from_step": 2,
+        "exports_verified": true,
+        "output": "outputs/dpo-mini-zh"
+      }
+    },
+    "download_sources": {
+      "pypi_index": "https://pypi.tuna.tsinghua.edu.cn/simple",
+      "torch_index": "https://mirror.sjtu.edu.cn/pytorch-wheels/cu124",
+      "hf_endpoint": "https://hf-mirror.com"
+    }
+  },
+  "stages": {
+    "sft": {
+      "train": [
+        {
+          "entropy": 2.760643780231476,
+          "epoch": 0.0625,
+          "grad_norm": 12.227157592773438,
+          "learning_rate": 0.0,
+          "loss": 2.3153,
+          "mean_token_accuracy": 0.739103190600872,
+          "num_tokens": 2635.0,
+          "step": 1
+        },
+        {
+          "entropy": 2.912690043449402,
+          "epoch": 0.125,
+          "grad_norm": 17.325456619262695,
+          "learning_rate": 0.0001,
+          "loss": 2.9213,
+          "mean_token_accuracy": 0.765219584107399,
+          "num_tokens": 5695.0,
+          "step": 2
+        },
+        {
+          "loss": 2.7643,
+          "grad_norm": 15.098516464233398,
+          "learning_rate": 9.890738003669029e-05,
+          "entropy": 2.9823848009109497,
+          "num_tokens": 2671.0,
+          "mean_token_accuracy": 0.6200000122189522,
+          "epoch": 0.1875,
+          "step": 3
+        },
+        {
+          "loss": 1.1025,
+          "grad_norm": 2.6706769466400146,
+          "learning_rate": 9.567727288213005e-05,
+          "entropy": 2.7614704966545105,
+          "num_tokens": 5511.0,
+          "mean_token_accuracy": 0.8125566691160202,
+          "epoch": 0.25,
+          "step": 4
+        },
+        {
+          "loss": 1.6236,
+          "grad_norm": 4.269090175628662,
+          "learning_rate": 9.045084971874738e-05,
+          "entropy": 2.685294508934021,
+          "num_tokens": 8889.0,
+          "mean_token_accuracy": 0.8394317328929901,
+          "epoch": 0.3125,
+          "step": 5
+        },
+        {
+          "loss": 1.4759,
+          "grad_norm": 3.379578113555908,
+          "learning_rate": 8.345653031794292e-05,
+          "entropy": 2.8347319960594177,
+          "num_tokens": 11723.0,
+          "mean_token_accuracy": 0.8154226392507553,
+          "epoch": 0.375,
+          "step": 6
+        },
+        {
+          "loss": 1.3227,
+          "grad_norm": 3.346808671951294,
+          "learning_rate": 7.500000000000001e-05,
+          "entropy": 2.7580138444900513,
+          "num_tokens": 14879.0,
+          "mean_token_accuracy": 0.8100490272045135,
+          "epoch": 0.4375,
+          "step": 7
+        },
+        {
+          "loss": 1.3632,
+          "grad_norm": 2.9142417907714844,
+          "learning_rate": 6.545084971874738e-05,
+          "entropy": 2.6627673506736755,
+          "num_tokens": 17561.0,
+          "mean_token_accuracy": 0.8280225545167923,
+          "epoch": 0.5,
+          "step": 8
+        },
+        {
+          "loss": 1.5171,
+          "grad_norm": 2.9723923206329346,
+          "learning_rate": 5.522642316338268e-05,
+          "entropy": 2.750682771205902,
+          "num_tokens": 20517.0,
+          "mean_token_accuracy": 0.8053518980741501,
+          "epoch": 0.5625,
+          "step": 9
+        },
+        {
+          "loss": 1.1736,
+          "grad_norm": 2.1703083515167236,
+          "learning_rate": 4.477357683661734e-05,
+          "entropy": 2.874180018901825,
+          "num_tokens": 23644.0,
+          "mean_token_accuracy": 0.8463964015245438,
+          "epoch": 0.625,
+          "step": 10
+        },
+        {
+          "loss": 0.7784,
+          "grad_norm": 1.3564358949661255,
+          "learning_rate": 3.4549150281252636e-05,
+          "entropy": 2.796000897884369,
+          "num_tokens": 26500.0,
+          "mean_token_accuracy": 0.8847548216581345,
+          "epoch": 0.6875,
+          "step": 11
+        },
+        {
+          "loss": 1.5591,
+          "grad_norm": 3.7860474586486816,
+          "learning_rate": 2.500000000000001e-05,
+          "entropy": 3.0436758995056152,
+          "num_tokens": 29239.0,
+          "mean_token_accuracy": 0.8345331400632858,
+          "epoch": 0.75,
+          "step": 12
+        },
+        {
+          "loss": 1.3299,
+          "grad_norm": 8.11019229888916,
+          "learning_rate": 1.6543469682057106e-05,
+          "entropy": 2.9587132930755615,
+          "num_tokens": 32412.0,
+          "mean_token_accuracy": 0.8149801641702652,
+          "epoch": 0.8125,
+          "step": 13
+        },
+        {
+          "loss": 0.6618,
+          "grad_norm": 0.9551074504852295,
+          "learning_rate": 9.549150281252633e-06,
+          "entropy": 2.9439340233802795,
+          "num_tokens": 35272.0,
+          "mean_token_accuracy": 0.911217451095581,
+          "epoch": 0.875,
+          "step": 14
+        },
+        {
+          "loss": 0.8013,
+          "grad_norm": 1.5996170043945312,
+          "learning_rate": 4.322727117869951e-06,
+          "entropy": 2.76871794462204,
+          "num_tokens": 38586.0,
+          "mean_token_accuracy": 0.8680742383003235,
+          "epoch": 0.9375,
+          "step": 15
+        },
+        {
+          "loss": 0.9694,
+          "grad_norm": 2.2084288597106934,
+          "learning_rate": 1.0926199633097157e-06,
+          "entropy": 2.938587188720703,
+          "num_tokens": 42050.0,
+          "mean_token_accuracy": 0.8976495712995529,
+          "epoch": 1.0,
+          "step": 16
+        }
+      ],
+      "eval": [
+        {
+          "eval_loss": 2.810314655303955,
+          "eval_runtime": 1.0582,
+          "eval_samples_per_second": 15.12,
+          "eval_steps_per_second": 15.12,
+          "eval_entropy": 2.927764728665352,
+          "eval_num_tokens": 17561.0,
+          "eval_mean_token_accuracy": 0.7525180950760841,
+          "epoch": 0.5,
+          "step": 8
+        },
+        {
+          "eval_loss": 2.694478988647461,
+          "eval_runtime": 1.0593,
+          "eval_samples_per_second": 15.104,
+          "eval_steps_per_second": 15.104,
+          "eval_entropy": 2.9392168670892715,
+          "eval_num_tokens": 42050.0,
+          "eval_mean_token_accuracy": 0.7177958730608225,
+          "epoch": 1.0,
+          "step": 16
+        }
+      ],
+      "manifest": {
+        "schema_version": 1,
+        "stage": "sft",
+        "model": "Qwen/Qwen2.5-1.5B",
+        "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+        "data_sha256": "e518b4a0518d3a29e945bb653ac5359d29d43f38d6cee17d4d02335c4bbf4914",
+        "n_samples": 128,
+        "template": {
+          "template_sha256": "3d43167ba9a9965d4e14e536a682757e7242cdff21bded8c8ff26269e203e2fa",
+          "eos_token": "<|im_end|>",
+          "pad_token": "<|endoftext|>",
+          "template_path": "templates/qwen_chat.jinja"
+        },
+        "peft": {
+          "r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "bias": "none",
+          "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+          ]
+        },
+        "effective_training": {
+          "max_length": 1536,
+          "packing": false,
+          "assistant_only_loss": true,
+          "dataset_num_proc": null,
+          "bf16": true,
+          "per_device_train_batch_size": 2,
+          "gradient_accumulation_steps": 4,
+          "num_train_epochs": 1,
+          "learning_rate": 0.0001,
+          "lr_scheduler_type": "cosine",
+          "warmup_ratio": 0.03,
+          "gradient_checkpointing": true,
+          "logging_steps": 1,
+          "eval_strategy": "steps",
+          "eval_steps": 8,
+          "per_device_eval_batch_size": 1,
+          "save_strategy": "steps",
+          "save_steps": 8,
+          "save_total_limit": 3,
+          "report_to": [],
+          "seed": 42,
+          "data_seed": 42,
+          "save_only_model": false,
+          "eos_token": "<|im_end|>"
+        },
+        "seed": 42,
+        "versions": {
+          "torch": "2.6.0+cu124",
+          "transformers": "4.56.2",
+          "trl": "0.22.2",
+          "peft": "0.17.1",
+          "accelerate": "1.10.1",
+          "datasets": "3.6.0"
+        },
+        "tokenization_contract": "explicit_qwen_no_truncation_v2",
+        "validation_sha256": "059dc45ee6533042f638bbd990852fceff3e5be9bfbc5384c3f4ceb79218c7e1",
+        "model_dtype": "bfloat16",
+        "attention": "sdpa",
+        "model_files": null
+      },
+      "config": {
+        "args": {
+          "config": "configs/mini_zh_sft.yaml",
+          "data": null,
+          "eval_data": null,
+          "out_dir": "outputs/sft-mini-zh",
+          "max_samples": null,
+          "max_steps": null,
+          "merge": true,
+          "validate_only": false,
+          "resume_from_checkpoint": "outputs/sft-mini-zh/checkpoint-2",
+          "stop_after_steps": null
+        },
+        "config": {
+          "seed": 42,
+          "model": "Qwen/Qwen2.5-1.5B",
+          "dtype": "bfloat16",
+          "attn_implementation": "sdpa",
+          "data": "data/mini_zh/sft_train.jsonl",
+          "eval_data": "data/mini_zh/sft_validation.jsonl",
+          "out_dir": "outputs/sft-mini-zh",
+          "peft": {
+            "r": 16,
+            "lora_alpha": 32,
+            "lora_dropout": 0.05,
+            "bias": "none",
+            "target_modules": [
+              "q_proj",
+              "k_proj",
+              "v_proj",
+              "o_proj",
+              "gate_proj",
+              "up_proj",
+              "down_proj"
+            ]
+          },
+          "sft": {
+            "max_length": 1536,
+            "packing": false,
+            "assistant_only_loss": true,
+            "dataset_num_proc": null
+          },
+          "train": {
+            "bf16": true,
+            "per_device_train_batch_size": 2,
+            "gradient_accumulation_steps": 4,
+            "num_train_epochs": 1,
+            "learning_rate": 0.0001,
+            "lr_scheduler_type": "cosine",
+            "warmup_ratio": 0.03,
+            "gradient_checkpointing": true,
+            "logging_steps": 1,
+            "eval_strategy": "steps",
+            "eval_steps": 8,
+            "per_device_eval_batch_size": 1,
+            "save_strategy": "steps",
+            "save_steps": 8,
+            "save_total_limit": 3,
+            "report_to": []
+          },
+          "model_revision": "8faed761d45a263340a0528343f099c05c9a4323"
+        },
+        "effective_training": {
+          "max_length": 1536,
+          "packing": false,
+          "assistant_only_loss": true,
+          "dataset_num_proc": null,
+          "bf16": true,
+          "per_device_train_batch_size": 2,
+          "gradient_accumulation_steps": 4,
+          "num_train_epochs": 1,
+          "learning_rate": 0.0001,
+          "lr_scheduler_type": "cosine",
+          "warmup_ratio": 0.03,
+          "gradient_checkpointing": true,
+          "logging_steps": 1,
+          "eval_strategy": "steps",
+          "eval_steps": 8,
+          "per_device_eval_batch_size": 1,
+          "save_strategy": "steps",
+          "save_steps": 8,
+          "save_total_limit": 3,
+          "report_to": [],
+          "seed": 42,
+          "data_seed": 42,
+          "save_only_model": false,
+          "eos_token": "<|im_end|>"
+        },
+        "resume_checkpoint": "outputs/sft-mini-zh/checkpoint-2"
+      },
+      "state": {
+        "best_global_step": null,
+        "best_metric": null,
+        "best_model_checkpoint": null,
+        "epoch": 1.0,
+        "eval_steps": 8,
+        "global_step": 16,
+        "is_hyper_param_search": false,
+        "is_local_process_zero": true,
+        "is_world_process_zero": true,
+        "logging_steps": 1,
+        "max_steps": 16,
+        "num_input_tokens_seen": 0,
+        "num_train_epochs": 1,
+        "save_steps": 8,
+        "stateful_callbacks": {
+          "TrainerControl": {
+            "args": {
+              "should_epoch_stop": false,
+              "should_evaluate": false,
+              "should_log": false,
+              "should_save": true,
+              "should_training_stop": true
+            },
+            "attributes": {}
+          }
+        },
+        "total_flos": 424664937283584.0,
+        "train_batch_size": 2,
+        "trial_name": null,
+        "trial_params": null
+      },
+      "accounting": {
+        "framework_reported_train_loss": 1.1526727713644505,
+        "resumed_segment_step_mean": 1.3173403101308006,
+        "reconstructed_full_step_mean": 1.479959849268198,
+        "trainer_runtime_seconds": 28.106699999999996,
+        "scope": "Step-weighted reconstruction from call scalars; not corpus-token-weighted NLL or pure GPU kernel time",
+        "rounded_logged_step_mean": 1.4799625,
+        "processed_examples_per_trainer_second": 4.554074295452686
+      },
+      "checkpoints": [
+        {
+          "step": 2,
+          "max_steps": 16,
+          "folder": "outputs/sft-mini-zh/checkpoint-2",
+          "files": [
+            {
+              "name": "README.md",
+              "bytes": 5200
+            },
+            {
+              "name": "adapter_config.json",
+              "bytes": 929
+            },
+            {
+              "name": "adapter_model.safetensors",
+              "bytes": 73911112
+            },
+            {
+              "name": "added_tokens.json",
+              "bytes": 605
+            },
+            {
+              "name": "chat_template.jinja",
+              "bytes": 538
+            },
+            {
+              "name": "merges.txt",
+              "bytes": 1671853
+            },
+            {
+              "name": "optimizer.pt",
+              "bytes": 148047722
+            },
+            {
+              "name": "rng_state.pth",
+              "bytes": 14244
+            },
+            {
+              "name": "run_manifest.json",
+              "bytes": 1827
+            },
+            {
+              "name": "scheduler.pt",
+              "bytes": 1064
+            },
+            {
+              "name": "special_tokens_map.json",
+              "bytes": 385
+            },
+            {
+              "name": "tokenizer.json",
+              "bytes": 11421896
+            },
+            {
+              "name": "tokenizer_config.json",
+              "bytes": 4686
+            },
+            {
+              "name": "trainer_state.json",
+              "bytes": 1269
+            },
+            {
+              "name": "training_args.bin",
+              "bytes": 5752
+            },
+            {
+              "name": "vocab.json",
+              "bytes": 2776833
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "max_steps": 16,
+          "folder": "outputs/sft-mini-zh/checkpoint-8",
+          "files": [
+            {
+              "name": "README.md",
+              "bytes": 5200
+            },
+            {
+              "name": "adapter_config.json",
+              "bytes": 929
+            },
+            {
+              "name": "adapter_model.safetensors",
+              "bytes": 73911112
+            },
+            {
+              "name": "added_tokens.json",
+              "bytes": 605
+            },
+            {
+              "name": "chat_template.jinja",
+              "bytes": 538
+            },
+            {
+              "name": "merges.txt",
+              "bytes": 1671853
+            },
+            {
+              "name": "optimizer.pt",
+              "bytes": 148047722
+            },
+            {
+              "name": "rng_state.pth",
+              "bytes": 14244
+            },
+            {
+              "name": "run_manifest.json",
+              "bytes": 1827
+            },
+            {
+              "name": "scheduler.pt",
+              "bytes": 1064
+            },
+            {
+              "name": "special_tokens_map.json",
+              "bytes": 385
+            },
+            {
+              "name": "tokenizer.json",
+              "bytes": 11421896
+            },
+            {
+              "name": "tokenizer_config.json",
+              "bytes": 4686
+            },
+            {
+              "name": "trainer_state.json",
+              "bytes": 3224
+            },
+            {
+              "name": "training_args.bin",
+              "bytes": 5752
+            },
+            {
+              "name": "vocab.json",
+              "bytes": 2776833
+            }
+          ]
+        },
+        {
+          "step": 16,
+          "max_steps": 16,
+          "folder": "outputs/sft-mini-zh/checkpoint-16",
+          "files": [
+            {
+              "name": "README.md",
+              "bytes": 5200
+            },
+            {
+              "name": "adapter_config.json",
+              "bytes": 929
+            },
+            {
+              "name": "adapter_model.safetensors",
+              "bytes": 73911112
+            },
+            {
+              "name": "added_tokens.json",
+              "bytes": 605
+            },
+            {
+              "name": "chat_template.jinja",
+              "bytes": 538
+            },
+            {
+              "name": "merges.txt",
+              "bytes": 1671853
+            },
+            {
+              "name": "optimizer.pt",
+              "bytes": 148047722
+            },
+            {
+              "name": "rng_state.pth",
+              "bytes": 14244
+            },
+            {
+              "name": "run_manifest.json",
+              "bytes": 1827
+            },
+            {
+              "name": "scheduler.pt",
+              "bytes": 1064
+            },
+            {
+              "name": "special_tokens_map.json",
+              "bytes": 385
+            },
+            {
+              "name": "tokenizer.json",
+              "bytes": 11421896
+            },
+            {
+              "name": "tokenizer_config.json",
+              "bytes": 4686
+            },
+            {
+              "name": "trainer_state.json",
+              "bytes": 5738
+            },
+            {
+              "name": "training_args.bin",
+              "bytes": 5752
+            },
+            {
+              "name": "vocab.json",
+              "bytes": 2776833
+            }
+          ]
+        }
+      ]
+    },
+    "dpo": {
+      "train": [
+        {
+          "epoch": 0.0625,
+          "grad_norm": 3.307819128036499,
+          "learning_rate": 0.0,
+          "logits/chosen": -3.0303308963775635,
+          "logits/rejected": -2.729348659515381,
+          "logps/chosen": -12.626776695251465,
+          "logps/rejected": -25.895408630371094,
+          "loss": 0.6922,
+          "rewards/accuracies": 1.0,
+          "rewards/chosen": -0.00017764564836397767,
+          "rewards/margins": 0.0018632649444043636,
+          "rewards/rejected": -0.002040910767391324,
+          "step": 1
+        },
+        {
+          "epoch": 0.125,
+          "grad_norm": 2.5551271438598633,
+          "learning_rate": 2.5e-06,
+          "logits/chosen": -2.778122901916504,
+          "logits/rejected": -2.830061674118042,
+          "logps/chosen": -14.315183639526367,
+          "logps/rejected": -22.498271942138672,
+          "loss": 0.6926,
+          "rewards/accuracies": 0.5,
+          "rewards/chosen": 0.001294159796088934,
+          "rewards/margins": 0.0011214016703888774,
+          "rewards/rejected": 0.00017275812570005655,
+          "step": 2
+        },
+        {
+          "loss": 0.6947,
+          "grad_norm": 3.4833288192749023,
+          "learning_rate": 5e-06,
+          "rewards/chosen": 2.1839070541318506e-05,
+          "rewards/rejected": 0.0031847956124693155,
+          "rewards/accuracies": 0.25,
+          "rewards/margins": -0.003162956330925226,
+          "logps/chosen": -12.249781608581543,
+          "logps/rejected": -28.780651092529297,
+          "logits/chosen": -2.7168452739715576,
+          "logits/rejected": -2.8385109901428223,
+          "epoch": 0.1875,
+          "step": 3
+        },
+        {
+          "loss": 0.6888,
+          "grad_norm": 2.490863561630249,
+          "learning_rate": 4.937319780454559e-06,
+          "rewards/chosen": 0.008452010340988636,
+          "rewards/rejected": -0.0002841474488377571,
+          "rewards/accuracies": 0.75,
+          "rewards/margins": 0.008736157789826393,
+          "logps/chosen": -12.69672966003418,
+          "logps/rejected": -27.72159194946289,
+          "logits/chosen": -2.501145124435425,
+          "logits/rejected": -2.696094274520874,
+          "epoch": 0.25,
+          "step": 4
+        },
+        {
+          "loss": 0.6973,
+          "grad_norm": 3.537165403366089,
+          "learning_rate": 4.752422169756048e-06,
+          "rewards/chosen": 0.0033034086227416992,
+          "rewards/rejected": 0.011515140533447266,
+          "rewards/accuracies": 0.25,
+          "rewards/margins": -0.008211731910705566,
+          "logps/chosen": -14.123215675354004,
+          "logps/rejected": -26.166099548339844,
+          "logits/chosen": -2.887045383453369,
+          "logits/rejected": -2.7831802368164062,
+          "epoch": 0.3125,
+          "step": 5
+        },
+        {
+          "loss": 0.69,
+          "grad_norm": 2.5646729469299316,
+          "learning_rate": 4.454578706170075e-06,
+          "rewards/chosen": 0.015420723706483841,
+          "rewards/rejected": 0.009144425392150879,
+          "rewards/accuracies": 0.75,
+          "rewards/margins": 0.006276297848671675,
+          "logps/chosen": -15.017667770385742,
+          "logps/rejected": -20.81480598449707,
+          "logits/chosen": -3.0154833793640137,
+          "logits/rejected": -2.8406574726104736,
+          "epoch": 0.375,
+          "step": 6
+        },
+        {
+          "loss": 0.689,
+          "grad_norm": 2.3734700679779053,
+          "learning_rate": 4.058724504646834e-06,
+          "rewards/chosen": 0.0030204537324607372,
+          "rewards/rejected": -0.005232572555541992,
+          "rewards/accuracies": 0.75,
+          "rewards/margins": 0.008253025822341442,
+          "logps/chosen": -14.735421180725098,
+          "logps/rejected": -28.896076202392578,
+          "logits/chosen": -2.8116066455841064,
+          "logits/rejected": -2.6448445320129395,
+          "epoch": 0.4375,
+          "step": 7
+        },
+        {
+          "loss": 0.6957,
+          "grad_norm": 3.7714991569519043,
+          "learning_rate": 3.5847093477938955e-06,
+          "rewards/chosen": -0.004048657603561878,
+          "rewards/rejected": 0.0009841443970799446,
+          "rewards/accuracies": 0.25,
+          "rewards/margins": -0.00503280246630311,
+          "logps/chosen": -16.196735382080078,
+          "logps/rejected": -23.74015998840332,
+          "logits/chosen": -2.6900649070739746,
+          "logits/rejected": -2.7628211975097656,
+          "epoch": 0.5,
+          "step": 8
+        },
+        {
+          "loss": 0.6836,
+          "grad_norm": 2.571286201477051,
+          "learning_rate": 3.056302334890786e-06,
+          "rewards/chosen": 0.0028925181832164526,
+          "rewards/rejected": -0.016416598111391068,
+          "rewards/accuracies": 1.0,
+          "rewards/margins": 0.019309114664793015,
+          "logps/chosen": -15.986700057983398,
+          "logps/rejected": -20.492290496826172,
+          "logits/chosen": -3.0275111198425293,
+          "logits/rejected": -3.4102394580841064,
+          "epoch": 0.5625,
+          "step": 9
+        },
+        {
+          "loss": 0.7091,
+          "grad_norm": 5.644176006317139,
+          "learning_rate": 2.5e-06,
+          "rewards/chosen": 0.008006262592971325,
+          "rewards/rejected": 0.03919363021850586,
+          "rewards/accuracies": 0.25,
+          "rewards/margins": -0.03118736669421196,
+          "logps/chosen": -12.013687133789062,
+          "logps/rejected": -27.295564651489258,
+          "logits/chosen": -2.796477794647217,
+          "logits/rejected": -2.6011805534362793,
+          "epoch": 0.625,
+          "step": 10
+        },
+        {
+          "loss": 0.6993,
+          "grad_norm": 4.087949275970459,
+          "learning_rate": 1.9436976651092143e-06,
+          "rewards/chosen": -0.007432174868881702,
+          "rewards/rejected": 0.004790115170180798,
+          "rewards/accuracies": 0.25,
+          "rewards/margins": -0.0122222900390625,
+          "logps/chosen": -14.496196746826172,
+          "logps/rejected": -23.873973846435547,
+          "logits/chosen": -2.934095621109009,
+          "logits/rejected": -2.7805545330047607,
+          "epoch": 0.6875,
+          "step": 11
+        },
+        {
+          "loss": 0.6794,
+          "grad_norm": 3.1265041828155518,
+          "learning_rate": 1.415290652206105e-06,
+          "rewards/chosen": 0.008204245939850807,
+          "rewards/rejected": -0.01962580718100071,
+          "rewards/accuracies": 1.0,
+          "rewards/margins": 0.027830051258206367,
+          "logps/chosen": -15.839832305908203,
+          "logps/rejected": -26.727508544921875,
+          "logits/chosen": -2.6458871364593506,
+          "logits/rejected": -2.405482530593872,
+          "epoch": 0.75,
+          "step": 12
+        },
+        {
+          "loss": 0.6939,
+          "grad_norm": 3.3257265090942383,
+          "learning_rate": 9.412754953531664e-07,
+          "rewards/chosen": -0.004466819576919079,
+          "rewards/rejected": -0.003083848860114813,
+          "rewards/accuracies": 0.5,
+          "rewards/margins": -0.0013829709496349096,
+          "logps/chosen": -14.841543197631836,
+          "logps/rejected": -26.499588012695312,
+          "logits/chosen": -2.822028875350952,
+          "logits/rejected": -3.012636661529541,
+          "epoch": 0.8125,
+          "step": 13
+        },
+        {
+          "loss": 0.6927,
+          "grad_norm": 2.8957252502441406,
+          "learning_rate": 5.454212938299256e-07,
+          "rewards/chosen": 0.006407475098967552,
+          "rewards/rejected": 0.005410194396972656,
+          "rewards/accuracies": 0.75,
+          "rewards/margins": 0.0009972810512408614,
+          "logps/chosen": -13.545300483703613,
+          "logps/rejected": -22.914648056030273,
+          "logits/chosen": -2.75946044921875,
+          "logits/rejected": -2.6470093727111816,
+          "epoch": 0.875,
+          "step": 14
+        },
+        {
+          "loss": 0.6951,
+          "grad_norm": 11.113180160522461,
+          "learning_rate": 2.4757783024395244e-07,
+          "rewards/chosen": -0.0006294251070357859,
+          "rewards/rejected": 0.0030950065702199936,
+          "rewards/accuracies": 0.5,
+          "rewards/margins": -0.0037244318518787622,
+          "logps/chosen": -15.725044250488281,
+          "logps/rejected": -24.500301361083984,
+          "logits/chosen": -2.989306688308716,
+          "logits/rejected": -2.9495251178741455,
+          "epoch": 0.9375,
+          "step": 15
+        },
+        {
+          "loss": 0.6944,
+          "grad_norm": 2.0547122955322266,
+          "learning_rate": 6.268021954544095e-08,
+          "rewards/chosen": 0.0010334491962566972,
+          "rewards/rejected": 0.00357494386844337,
+          "rewards/accuracies": 0.5,
+          "rewards/margins": -0.002541494555771351,
+          "logps/chosen": -13.474040985107422,
+          "logps/rejected": -23.589250564575195,
+          "logits/chosen": -3.0149927139282227,
+          "logits/rejected": -2.6618645191192627,
+          "epoch": 1.0,
+          "step": 16
+        }
+      ],
+      "eval": [
+        {
+          "eval_loss": 0.6916990876197815,
+          "eval_runtime": 1.2027,
+          "eval_samples_per_second": 13.303,
+          "eval_steps_per_second": 13.303,
+          "eval_rewards/chosen": 0.004863030277192593,
+          "eval_rewards/rejected": 0.0019086957909166813,
+          "eval_rewards/accuracies": 0.5625,
+          "eval_rewards/margins": 0.002954334020614624,
+          "eval_logps/chosen": -13.100726127624512,
+          "eval_logps/rejected": -27.10614776611328,
+          "eval_logits/chosen": -2.8453216552734375,
+          "eval_logits/rejected": -2.772242546081543,
+          "epoch": 0.25,
+          "step": 4,
+          "preference_correct": 9,
+          "preference_count": 16,
+          "wilson95": [
+            0.331785563988119,
+            0.7690134759450765
+          ]
+        },
+        {
+          "eval_loss": 0.6917448043823242,
+          "eval_runtime": 1.1747,
+          "eval_samples_per_second": 13.621,
+          "eval_steps_per_second": 13.621,
+          "eval_rewards/chosen": 0.0011759698390960693,
+          "eval_rewards/rejected": -0.0016996621852740645,
+          "eval_rewards/accuracies": 0.4375,
+          "eval_rewards/margins": 0.0028756321407854557,
+          "eval_logps/chosen": -13.13759708404541,
+          "eval_logps/rejected": -27.14223289489746,
+          "eval_logits/chosen": -2.8447721004486084,
+          "eval_logits/rejected": -2.7732295989990234,
+          "epoch": 0.5,
+          "step": 8,
+          "preference_correct": 7,
+          "preference_count": 16,
+          "wilson95": [
+            0.23098652405492354,
+            0.6682144360118811
+          ]
+        },
+        {
+          "eval_loss": 0.6903017163276672,
+          "eval_runtime": 1.1713,
+          "eval_samples_per_second": 13.66,
+          "eval_steps_per_second": 13.66,
+          "eval_rewards/chosen": 0.004548263270407915,
+          "eval_rewards/rejected": -0.001259148120880127,
+          "eval_rewards/accuracies": 0.6875,
+          "eval_rewards/margins": 0.005807411391288042,
+          "eval_logps/chosen": -13.103874206542969,
+          "eval_logps/rejected": -27.137826919555664,
+          "eval_logits/chosen": -2.845669984817505,
+          "eval_logits/rejected": -2.776181221008301,
+          "epoch": 0.75,
+          "step": 12,
+          "preference_correct": 11,
+          "preference_count": 16,
+          "wilson95": [
+            0.44404355834740666,
+            0.8583535614521796
+          ]
+        },
+        {
+          "eval_loss": 0.6916592121124268,
+          "eval_runtime": 1.1706,
+          "eval_samples_per_second": 13.668,
+          "eval_steps_per_second": 13.668,
+          "eval_rewards/chosen": 0.006243706215173006,
+          "eval_rewards/rejected": 0.003190184012055397,
+          "eval_rewards/accuracies": 0.5625,
+          "eval_rewards/margins": 0.003053522203117609,
+          "eval_logps/chosen": -13.086920738220215,
+          "eval_logps/rejected": -27.093334197998047,
+          "eval_logits/chosen": -2.850553274154663,
+          "eval_logits/rejected": -2.7769336700439453,
+          "epoch": 1.0,
+          "step": 16,
+          "preference_correct": 9,
+          "preference_count": 16,
+          "wilson95": [
+            0.331785563988119,
+            0.7690134759450765
+          ]
+        }
+      ],
+      "manifest": {
+        "schema_version": 1,
+        "stage": "dpo",
+        "model": "outputs/sft-mini-zh/merged",
+        "model_revision": null,
+        "data_sha256": "13b081285005832de0d7514f544e2a2939f689aa5de5079b9dac773c2779f5a3",
+        "n_samples": 64,
+        "template": {
+          "template_sha256": "3d43167ba9a9965d4e14e536a682757e7242cdff21bded8c8ff26269e203e2fa",
+          "eos_token": "<|im_end|>",
+          "pad_token": "<|endoftext|>",
+          "template_path": "templates/qwen_chat.jinja"
+        },
+        "peft": {
+          "r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "bias": "none",
+          "target_modules": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj"
+          ]
+        },
+        "effective_training": {
+          "beta": 0.1,
+          "loss_type": [
+            "sigmoid"
+          ],
+          "loss_weights": [
+            1.0
+          ],
+          "max_length": 1536,
+          "truncation_mode": "keep_start",
+          "precompute_ref_log_probs": true,
+          "bf16": true,
+          "learning_rate": 5e-06,
+          "num_train_epochs": 1,
+          "lr_scheduler_type": "cosine",
+          "warmup_ratio": 0.1,
+          "per_device_train_batch_size": 1,
+          "gradient_accumulation_steps": 4,
+          "per_device_eval_batch_size": 1,
+          "gradient_checkpointing": true,
+          "logging_steps": 1,
+          "eval_strategy": "steps",
+          "eval_steps": 4,
+          "report_to": [],
+          "seed": 42,
+          "data_seed": 42,
+          "save_only_model": false,
+          "max_prompt_length": null,
+          "save_strategy": "steps",
+          "save_steps": 4,
+          "save_total_limit": 4
+        },
+        "seed": 42,
+        "versions": {
+          "torch": "2.6.0+cu124",
+          "transformers": "4.56.2",
+          "trl": "0.22.2",
+          "peft": "0.17.1",
+          "accelerate": "1.10.1",
+          "datasets": "3.6.0"
+        },
+        "tokenization_contract": "explicit_qwen_no_truncation_v2",
+        "validation_sha256": "4270ae559a7c2ba1a07bdd7328edee7ae45d6c7d3ed50f84987be7ad3297aecb",
+        "model_dtype": "bfloat16",
+        "attention": "sdpa",
+        "model_files": {
+          "chat_template.jinja": "3a7db68a5a213384b5b6dc2bd63762586fc749c408e318cc8bab34e8a04fb585",
+          "config.json": "e0a11e5b9f5696139900225ca4a7537506f4dc2e0f92307148a2263b85b55f07",
+          "generation_config.json": "532d879f3d2f8888110a2ee446b5cbcd2a40c3e03780f387f81876b091b19ca4",
+          "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "model.safetensors": "58673ff5f7ff4eac79fce6a6ea98bc3c598b26b186c684b2795366ba48709dda",
+          "special_tokens_map.json": "74373fa85e39bd97a688d6364664d1d20e7c15c9f6ec6ce6b54f5f28d2fc4090",
+          "tokenizer.json": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+          "tokenizer_config.json": "0a04a9d7d4a62b28482bdfe726c122756de85714fb64166ace92ae75b8f57614",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        }
+      },
+      "config": {
+        "args": {
+          "config": "configs/mini_zh_dpo.yaml",
+          "data": null,
+          "eval_data": null,
+          "out_dir": "outputs/dpo-mini-zh",
+          "max_samples": null,
+          "max_steps": null,
+          "merge": true,
+          "validate_only": false,
+          "resume_from_checkpoint": "outputs/dpo-mini-zh/checkpoint-2",
+          "stop_after_steps": null
+        },
+        "config": {
+          "seed": 42,
+          "model": "outputs/sft-mini-zh/merged",
+          "dtype": "bfloat16",
+          "attn_implementation": "sdpa",
+          "data": "data/mini_zh/pref_train.jsonl",
+          "eval_data": "data/mini_zh/pref_validation.jsonl",
+          "out_dir": "outputs/dpo-mini-zh",
+          "save_frac": 0.25,
+          "save_total_limit": 4,
+          "peft": {
+            "r": 16,
+            "lora_alpha": 32,
+            "lora_dropout": 0.05,
+            "bias": "none",
+            "target_modules": [
+              "q_proj",
+              "k_proj",
+              "v_proj",
+              "o_proj",
+              "gate_proj",
+              "up_proj",
+              "down_proj"
+            ]
+          },
+          "dpo": {
+            "beta": 0.1,
+            "loss_type": [
+              "sigmoid"
+            ],
+            "loss_weights": [
+              1.0
+            ],
+            "max_length": 1536,
+            "truncation_mode": "keep_start",
+            "precompute_ref_log_probs": true
+          },
+          "train": {
+            "bf16": true,
+            "learning_rate": 5e-06,
+            "num_train_epochs": 1,
+            "lr_scheduler_type": "cosine",
+            "warmup_ratio": 0.1,
+            "per_device_train_batch_size": 1,
+            "gradient_accumulation_steps": 4,
+            "per_device_eval_batch_size": 1,
+            "gradient_checkpointing": true,
+            "logging_steps": 1,
+            "eval_strategy": "steps",
+            "eval_steps": 4,
+            "report_to": []
+          }
+        },
+        "effective_training": {
+          "beta": 0.1,
+          "loss_type": [
+            "sigmoid"
+          ],
+          "loss_weights": [
+            1.0
+          ],
+          "max_length": 1536,
+          "truncation_mode": "keep_start",
+          "precompute_ref_log_probs": true,
+          "bf16": true,
+          "learning_rate": 5e-06,
+          "num_train_epochs": 1,
+          "lr_scheduler_type": "cosine",
+          "warmup_ratio": 0.1,
+          "per_device_train_batch_size": 1,
+          "gradient_accumulation_steps": 4,
+          "per_device_eval_batch_size": 1,
+          "gradient_checkpointing": true,
+          "logging_steps": 1,
+          "eval_strategy": "steps",
+          "eval_steps": 4,
+          "report_to": [],
+          "seed": 42,
+          "data_seed": 42,
+          "save_only_model": false,
+          "max_prompt_length": null,
+          "save_strategy": "steps",
+          "save_steps": 4,
+          "save_total_limit": 4
+        },
+        "resume_checkpoint": "outputs/dpo-mini-zh/checkpoint-2"
+      },
+      "state": {
+        "best_global_step": null,
+        "best_metric": null,
+        "best_model_checkpoint": null,
+        "epoch": 1.0,
+        "eval_steps": 4,
+        "global_step": 16,
+        "is_hyper_param_search": false,
+        "is_local_process_zero": true,
+        "is_world_process_zero": true,
+        "logging_steps": 1,
+        "max_steps": 16,
+        "num_input_tokens_seen": 0,
+        "num_train_epochs": 1,
+        "save_steps": 4,
+        "stateful_callbacks": {
+          "TrainerControl": {
+            "args": {
+              "should_epoch_stop": false,
+              "should_evaluate": false,
+              "should_log": false,
+              "should_save": true,
+              "should_training_stop": true
+            },
+            "attributes": {}
+          }
+        },
+        "total_flos": 0.0,
+        "train_batch_size": 1,
+        "trial_name": null,
+        "trial_params": null
+      },
+      "accounting": {
+        "framework_reported_train_loss": 0.6064453572034836,
+        "resumed_segment_step_mean": 0.6930804082325527,
+        "reconstructed_full_step_mean": 0.6929958313703537,
+        "trainer_runtime_seconds": 26.2206,
+        "scope": "Step-weighted reconstruction from call scalars; not corpus-token-weighted NLL or pure GPU kernel time",
+        "rounded_logged_step_mean": 0.6929875,
+        "processed_examples_per_trainer_second": 2.4408289665377603
+      },
+      "checkpoints": [
+        {
+          "step": 4,
+          "max_steps": 16,
+          "folder": "outputs/dpo-mini-zh/checkpoint-4",
+          "files": [
+            {
+              "name": "README.md",
+              "bytes": 5218
+            },
+            {
+              "name": "adapter_config.json",
+              "bytes": 938
+            },
+            {
+              "name": "adapter_model.safetensors",
+              "bytes": 73911112
+            },
+            {
+              "name": "added_tokens.json",
+              "bytes": 605
+            },
+            {
+              "name": "chat_template.jinja",
+              "bytes": 538
+            },
+            {
+              "name": "merges.txt",
+              "bytes": 1671853
+            },
+            {
+              "name": "optimizer.pt",
+              "bytes": 148047722
+            },
+            {
+              "name": "rng_state.pth",
+              "bytes": 14244
+            },
+            {
+              "name": "run_manifest.json",
+              "bytes": 2714
+            },
+            {
+              "name": "scheduler.pt",
+              "bytes": 1064
+            },
+            {
+              "name": "special_tokens_map.json",
+              "bytes": 385
+            },
+            {
+              "name": "tokenizer.json",
+              "bytes": 11421896
+            },
+            {
+              "name": "tokenizer_config.json",
+              "bytes": 4686
+            },
+            {
+              "name": "trainer_state.json",
+              "bytes": 3341
+            },
+            {
+              "name": "training_args.bin",
+              "bytes": 6328
+            },
+            {
+              "name": "vocab.json",
+              "bytes": 2776833
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "max_steps": 16,
+          "folder": "outputs/dpo-mini-zh/checkpoint-8",
+          "files": [
+            {
+              "name": "README.md",
+              "bytes": 5218
+            },
+            {
+              "name": "adapter_config.json",
+              "bytes": 938
+            },
+            {
+              "name": "adapter_model.safetensors",
+              "bytes": 73911112
+            },
+            {
+              "name": "added_tokens.json",
+              "bytes": 605
+            },
+            {
+              "name": "chat_template.jinja",
+              "bytes": 538
+            },
+            {
+              "name": "merges.txt",
+              "bytes": 1671853
+            },
+            {
+              "name": "optimizer.pt",
+              "bytes": 148047722
+            },
+            {
+              "name": "rng_state.pth",
+              "bytes": 14244
+            },
+            {
+              "name": "run_manifest.json",
+              "bytes": 2714
+            },
+            {
+              "name": "scheduler.pt",
+              "bytes": 1064
+            },
+            {
+              "name": "special_tokens_map.json",
+              "bytes": 385
+            },
+            {
+              "name": "tokenizer.json",
+              "bytes": 11421896
+            },
+            {
+              "name": "tokenizer_config.json",
+              "bytes": 4686
+            },
+            {
+              "name": "trainer_state.json",
+              "bytes": 5979
+            },
+            {
+              "name": "training_args.bin",
+              "bytes": 6328
+            },
+            {
+              "name": "vocab.json",
+              "bytes": 2776833
+            }
+          ]
+        },
+        {
+          "step": 12,
+          "max_steps": 16,
+          "folder": "outputs/dpo-mini-zh/checkpoint-12",
+          "files": [
+            {
+              "name": "README.md",
+              "bytes": 5218
+            },
+            {
+              "name": "adapter_config.json",
+              "bytes": 938
+            },
+            {
+              "name": "adapter_model.safetensors",
+              "bytes": 73911112
+            },
+            {
+              "name": "added_tokens.json",
+              "bytes": 605
+            },
+            {
+              "name": "chat_template.jinja",
+              "bytes": 538
+            },
+            {
+              "name": "merges.txt",
+              "bytes": 1671853
+            },
+            {
+              "name": "optimizer.pt",
+              "bytes": 148047722
+            },
+            {
+              "name": "rng_state.pth",
+              "bytes": 14244
+            },
+            {
+              "name": "run_manifest.json",
+              "bytes": 2714
+            },
+            {
+              "name": "scheduler.pt",
+              "bytes": 1064
+            },
+            {
+              "name": "special_tokens_map.json",
+              "bytes": 385
+            },
+            {
+              "name": "tokenizer.json",
+              "bytes": 11421896
+            },
+            {
+              "name": "tokenizer_config.json",
+              "bytes": 4686
+            },
+            {
+              "name": "trainer_state.json",
+              "bytes": 8601
+            },
+            {
+              "name": "training_args.bin",
+              "bytes": 6328
+            },
+            {
+              "name": "vocab.json",
+              "bytes": 2776833
+            }
+          ]
+        },
+        {
+          "step": 16,
+          "max_steps": 16,
+          "folder": "outputs/dpo-mini-zh/checkpoint-16",
+          "files": [
+            {
+              "name": "README.md",
+              "bytes": 5218
+            },
+            {
+              "name": "adapter_config.json",
+              "bytes": 938
+            },
+            {
+              "name": "adapter_model.safetensors",
+              "bytes": 73911112
+            },
+            {
+              "name": "added_tokens.json",
+              "bytes": 605
+            },
+            {
+              "name": "chat_template.jinja",
+              "bytes": 538
+            },
+            {
+              "name": "merges.txt",
+              "bytes": 1671853
+            },
+            {
+              "name": "optimizer.pt",
+              "bytes": 148047722
+            },
+            {
+              "name": "rng_state.pth",
+              "bytes": 14244
+            },
+            {
+              "name": "run_manifest.json",
+              "bytes": 2714
+            },
+            {
+              "name": "scheduler.pt",
+              "bytes": 1064
+            },
+            {
+              "name": "special_tokens_map.json",
+              "bytes": 385
+            },
+            {
+              "name": "tokenizer.json",
+              "bytes": 11421896
+            },
+            {
+              "name": "tokenizer_config.json",
+              "bytes": 4686
+            },
+            {
+              "name": "trainer_state.json",
+              "bytes": 11244
+            },
+            {
+              "name": "training_args.bin",
+              "bytes": 6328
+            },
+            {
+              "name": "vocab.json",
+              "bytes": 2776833
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timeline": [
+    {
+      "name": "create-venv",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:39:48+00:00",
+      "finished_utc": "2026-10-16T12:39:48+00:00",
+      "exit_code": 0,
+      "seconds": 0.0,
+      "group": "安装环境"
+    },
+    {
+      "name": "bootstrap-pip",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:39:48+00:00",
+      "finished_utc": "2026-10-16T12:39:50+00:00",
+      "exit_code": 0,
+      "seconds": 2.0,
+      "group": "安装环境"
+    },
+    {
+      "name": "install-torch-cu124",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:39:50+00:00",
+      "finished_utc": "2026-10-16T12:46:49+00:00",
+      "exit_code": 0,
+      "seconds": 419.0,
+      "group": "安装环境"
+    },
+    {
+      "name": "install-profile",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:46:49+00:00",
+      "finished_utc": "2026-10-16T12:47:54+00:00",
+      "exit_code": 0,
+      "seconds": 65.0,
+      "group": "安装环境"
+    },
+    {
+      "name": "repository",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:47:54+00:00",
+      "finished_utc": "2026-10-16T12:47:54+00:00",
+      "exit_code": 0,
+      "seconds": 0.0,
+      "group": "训练前检查"
+    },
+    {
+      "name": "offline-tests",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:47:54+00:00",
+      "finished_utc": "2026-10-16T12:47:56+00:00",
+      "exit_code": 0,
+      "seconds": 2.0,
+      "group": "训练前检查"
+    },
+    {
+      "name": "dependencies",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:47:56+00:00",
+      "finished_utc": "2026-10-16T12:47:56+00:00",
+      "exit_code": 0,
+      "seconds": 0.0,
+      "group": "训练前检查"
+    },
+    {
+      "name": "pipeline-layout",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:47:56+00:00",
+      "finished_utc": "2026-10-16T12:47:56+00:00",
+      "exit_code": 0,
+      "seconds": 0.0,
+      "group": "训练前检查"
+    },
+    {
+      "name": "cuda-and-versions",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:47:56+00:00",
+      "finished_utc": "2026-10-16T12:48:03+00:00",
+      "exit_code": 0,
+      "seconds": 7.0,
+      "group": "训练前检查"
+    },
+    {
+      "name": "data",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:48:03+00:00",
+      "finished_utc": "2026-10-16T12:48:03+00:00",
+      "exit_code": 0,
+      "seconds": 0.0,
+      "group": "训练前检查"
+    },
+    {
+      "name": "config-api",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:48:03+00:00",
+      "finished_utc": "2026-10-16T12:48:09+00:00",
+      "exit_code": 0,
+      "seconds": 6.0,
+      "group": "训练前检查"
+    },
+    {
+      "name": "trainer-preparation",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:48:09+00:00",
+      "finished_utc": "2026-10-16T12:49:08+00:00",
+      "exit_code": 0,
+      "seconds": 59.0,
+      "group": "训练前检查"
+    },
+    {
+      "name": "environment-lock",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:49:08+00:00",
+      "finished_utc": "2026-10-16T12:49:08+00:00",
+      "exit_code": 0,
+      "seconds": 0.0,
+      "group": "训练前检查"
+    },
+    {
+      "name": "sft-stop-at-2",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:49:08+00:00",
+      "finished_utc": "2026-10-16T12:57:03+00:00",
+      "exit_code": 0,
+      "seconds": 475.0,
+      "group": "SFT 首段（含首次下载）"
+    },
+    {
+      "name": "sft-validate-checkpoint",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:57:03+00:00",
+      "finished_utc": "2026-10-16T12:57:10+00:00",
+      "exit_code": 0,
+      "seconds": 7.0,
+      "group": "恢复与导出校验"
+    },
+    {
+      "name": "sft-resume-and-merge",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:57:10+00:00",
+      "finished_utc": "2026-10-16T12:57:52+00:00",
+      "exit_code": 0,
+      "seconds": 42.0,
+      "group": "SFT 恢复及导出"
+    },
+    {
+      "name": "sft-verify-export",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:57:52+00:00",
+      "finished_utc": "2026-10-16T12:57:56+00:00",
+      "exit_code": 0,
+      "seconds": 4.0,
+      "group": "恢复与导出校验"
+    },
+    {
+      "name": "dpo-stop-at-2",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:57:56+00:00",
+      "finished_utc": "2026-10-16T12:58:25+00:00",
+      "exit_code": 0,
+      "seconds": 29.0,
+      "group": "DPO 首段"
+    },
+    {
+      "name": "dpo-validate-checkpoint",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:58:25+00:00",
+      "finished_utc": "2026-10-16T12:58:33+00:00",
+      "exit_code": 0,
+      "seconds": 8.0,
+      "group": "恢复与导出校验"
+    },
+    {
+      "name": "dpo-resume-and-merge",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:58:33+00:00",
+      "finished_utc": "2026-10-16T12:59:28+00:00",
+      "exit_code": 0,
+      "seconds": 55.0,
+      "group": "DPO 恢复及导出"
+    },
+    {
+      "name": "dpo-verify-export",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:59:28+00:00",
+      "finished_utc": "2026-10-16T12:59:32+00:00",
+      "exit_code": 0,
+      "seconds": 4.0,
+      "group": "恢复与导出校验"
+    }
+  ],
+  "storage_bytes": {
+    "其他状态、数据与代码": 176309364,
+    "LoRA 权重（含检查点）": 665200008,
+    "optimizer 状态": 1036334054,
+    "merged 完整模型": 6174934288
+  },
+  "data": [
+    {
+      "file": "pref_train.jsonl",
+      "rows": 64,
+      "groups": 64,
+      "kind": "preference",
+      "sha256": "86aff0c617d46651bfc1091389c151781c6724edb90c8399bc00e9ef9165e456"
+    },
+    {
+      "file": "sft_train.jsonl",
+      "rows": 128,
+      "groups": 128,
+      "kind": "sft",
+      "sha256": "a22f13fd28f2c76f21ecd6789dce69566210d6d5390523ce42057ef5ab0e8c15"
+    },
+    {
+      "file": "pref_validation.jsonl",
+      "rows": 16,
+      "groups": 16,
+      "kind": "preference",
+      "sha256": "8da43a9cba4b72d6415ca079845971fbc58039e9236447a1810bcbad0fbe7ef1"
+    },
+    {
+      "file": "sft_validation.jsonl",
+      "rows": 16,
+      "groups": 16,
+      "kind": "sft",
+      "sha256": "6ab888606579f04be24cc02ea5de3aa93492c17b3b4869884546acb45160d9e2"
+    },
+    {
+      "file": "eval_validation.jsonl",
+      "rows": 24,
+      "groups": 24,
+      "kind": "eval",
+      "sha256": "fa71649f18b98a1f45465530c862bc0ce034d6ca8e3274fb976957b873c9856d"
+    },
+    {
+      "file": "eval_test.jsonl",
+      "rows": 48,
+      "groups": 48,
+      "kind": "eval",
+      "sha256": "100076c0002e79f757de5ba9769786d7f7734229f0bf45f1d24a2d0bfc971309"
+    }
+  ],
+  "answer_lengths": {
+    "chosen_characters": [
+      6,
+      30,
+      2,
+      6,
+      43,
+      52,
+      9,
+      16,
+      5,
+      6,
+      7,
+      30,
+      7,
+      8,
+      4,
+      8,
+      12,
+      27,
+      4,
+      22,
+      7,
+      32,
+      9,
+      5,
+      22,
+      9,
+      12,
+      5,
+      5,
+      8,
+      7,
+      14,
+      2,
+      6,
+      8,
+      7,
+      10,
+      8,
+      2,
+      32,
+      45,
+      7,
+      4,
+      13,
+      26,
+      4,
+      56,
+      30,
+      7,
+      5,
+      5,
+      20,
+      5,
+      24,
+      21,
+      5,
+      11,
+      7,
+      2,
+      7,
+      5,
+      4,
+      3,
+      3
+    ],
+    "rejected_characters": [
+      24,
+      30,
+      5,
+      2,
+      50,
+      37,
+      9,
+      11,
+      5,
+      7,
+      6,
+      28,
+      8,
+      7,
+      7,
+      5,
+      10,
+      25,
+      4,
+      21,
+      10,
+      36,
+      11,
+      24,
+      26,
+      10,
+      13,
+      5,
+      4,
+      9,
+      8,
+      15,
+      2,
+      3,
+      9,
+      8,
+      12,
+      8,
+      2,
+      31,
+      46,
+      9,
+      5,
+      2,
+      26,
+      6,
+      55,
+      29,
+      7,
+      6,
+      4,
+      8,
+      4,
+      26,
+      25,
+      6,
+      12,
+      10,
+      2,
+      17,
+      8,
+      2,
+      3,
+      7
+    ]
+  },
+  "source_audit": [
+    {
+      "path": "configs/dpo_beta010.yaml",
+      "bytes": 1394,
+      "sha256": "6eace82455fd560889034fd455ce86fd35997eff66aeda92893bd71f9187cf7d",
+      "workspace_matches": true
+    },
+    {
+      "path": "configs/dpo_rpo.yaml",
+      "bytes": 1062,
+      "sha256": "20248ad7f679cca02df358672497694a581f7504ab3d15c3f130639a91d270d7",
+      "workspace_matches": true
+    },
+    {
+      "path": "configs/dpo_sigmoid_norm.yaml",
+      "bytes": 1168,
+      "sha256": "888bc485cbf5b48b59928d70ac5b501be5b5a11ddf49a5a7b8234463be23b9f3",
+      "workspace_matches": true
+    },
+    {
+      "path": "configs/mini_zh_dpo.yaml",
+      "bytes": 840,
+      "sha256": "0a7cee7e5e0735849f6e43eada2693293588b449d5a1b27ef4c3aa83cef07289",
+      "workspace_matches": true
+    },
+    {
+      "path": "configs/mini_zh_sft.yaml",
+      "bytes": 948,
+      "sha256": "97f62387e4a47cdbeded9508791f473d56ce44c6f59e353bc28a756accc71656",
+      "workspace_matches": true
+    },
+    {
+      "path": "configs/sft_base.yaml",
+      "bytes": 1248,
+      "sha256": "2a654f6c4c82cce7f6f07ad7e47bd92026af24a6fc45a2c5208d6728f931fa88",
+      "workspace_matches": true
+    },
+    {
+      "path": "configs/smoke_dpo.yaml",
+      "bytes": 801,
+      "sha256": "6e36ebf19febaa46970f96dc233dd802efe3d8a405de65c4d8f60b43194ca264",
+      "workspace_matches": true
+    },
+    {
+      "path": "configs/smoke_sft.yaml",
+      "bytes": 900,
+      "sha256": "4dc70ca556952d78cf32a5f1d88c7c71c588e5437f5a7f93ad1133b7f6852073",
+      "workspace_matches": true
+    },
+    {
+      "path": "data/mini_zh/DATA_LICENSE.txt",
+      "bytes": 20131,
+      "sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
+      "workspace_matches": true
+    },
+    {
+      "path": "data/mini_zh/eval_test.jsonl",
+      "bytes": 94858,
+      "sha256": "100076c0002e79f757de5ba9769786d7f7734229f0bf45f1d24a2d0bfc971309",
+      "workspace_matches": true
+    },
+    {
+      "path": "data/mini_zh/eval_validation.jsonl",
+      "bytes": 45776,
+      "sha256": "fa71649f18b98a1f45465530c862bc0ce034d6ca8e3274fb976957b873c9856d",
+      "workspace_matches": true
+    },
+    {
+      "path": "data/mini_zh/manifest.json",
+      "bytes": 3086,
+      "sha256": "bb473f230b31d869ba1ed128c167a57d1f8da4d50c4f82e8949f3e66200fee64",
+      "workspace_matches": true
+    },
+    {
+      "path": "data/mini_zh/pref_train.jsonl",
+      "bytes": 140516,
+      "sha256": "86aff0c617d46651bfc1091389c151781c6724edb90c8399bc00e9ef9165e456",
+      "workspace_matches": true
+    },
+    {
+      "path": "data/mini_zh/pref_validation.jsonl",
+      "bytes": 33532,
+      "sha256": "8da43a9cba4b72d6415ca079845971fbc58039e9236447a1810bcbad0fbe7ef1",
+      "workspace_matches": true
+    },
+    {
+      "path": "data/mini_zh/sft_train.jsonl",
+      "bytes": 239749,
+      "sha256": "a22f13fd28f2c76f21ecd6789dce69566210d6d5390523ce42057ef5ab0e8c15",
+      "workspace_matches": true
+    },
+    {
+      "path": "data/mini_zh/sft_validation.jsonl",
+      "bytes": 30407,
+      "sha256": "6ab888606579f04be24cc02ea5de3aa93492c17b3b4869884546acb45160d9e2",
+      "workspace_matches": true
+    },
+    {
+      "path": "data/toy_pref.jsonl",
+      "bytes": 88685,
+      "sha256": "ab3ca944d166dc434d722ea5d57e561ad1aaf452da12c91b5d9f0755734e14c6",
+      "workspace_matches": true
+    },
+    {
+      "path": "data/toy_sft.jsonl",
+      "bytes": 149415,
+      "sha256": "533150f981530ccadda856e818bbcfe1264e0ed0a440cae829105ac8ea48dcc3",
+      "workspace_matches": true
+    },
+    {
+      "path": "requirements.gen.txt",
+      "bytes": 191,
+      "sha256": "5603751d3b0631846fbb78fffc3f5b80f54313b3a6269a32dccc9a7a65f417c7",
+      "workspace_matches": true
+    },
+    {
+      "path": "requirements.train.cu124.txt",
+      "bytes": 796,
+      "sha256": "39091b4fcb0db91faf36f5037b32db4afbb34caf3b1a3f5087e0637ea94d79cf",
+      "workspace_matches": true
+    },
+    {
+      "path": "requirements.train.txt",
+      "bytes": 1154,
+      "sha256": "1ff7575f287aa96623f2fd017feac85441b599f772bc7c5957f6ce595bde369a",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/00_check_cu124.py",
+      "bytes": 3041,
+      "sha256": "992f591990a12902e06b3c53b148cc504ff871df5a2f72382dd1df0bb92ec7a8",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/00_check_repo.py",
+      "bytes": 3844,
+      "sha256": "ad7aae3f0e4bcb6d9ec58142a60a7fa4f49c626d2312e714897ca4a9d6ab2306",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/00_check_template.py",
+      "bytes": 1785,
+      "sha256": "078aed486e8e769cbbf3a69d0fe4097602e12fc76d5a2a06d86c2e34b10434ea",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/00_lint_config.py",
+      "bytes": 6122,
+      "sha256": "79d831d102c77963deccb50293432585eb7aeb39fff5a2af109f763542f6df67",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/00_make_toy.py",
+      "bytes": 3035,
+      "sha256": "031f5ed5c4dc254c4d23b5fb675d1b0ffaf616519d37cf1bf0134f3181e2ef81",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/00_prepare_mini_zh.py",
+      "bytes": 13392,
+      "sha256": "e0375991288627f121b41455e780d5de39c462e0794516c3432468a87bdb597a",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/00_validate_data.py",
+      "bytes": 1853,
+      "sha256": "7b437cdbfd1ca21ac1c201cb70b5dde6763a1cbec3efabad1ff58b8621e6a2d7",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/01_sft.py",
+      "bytes": 2611,
+      "sha256": "99afe040a720c71e2997cf4fcecc66f986737dd42fddf3fdcc8000b161927e4a",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/05_dpo.py",
+      "bytes": 3947,
+      "sha256": "14f9d43675bd2cb04acebcd4a71fb66b45ac768a1e0c628138f07cfd38a296ad",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/06_eval_mini.py",
+      "bytes": 10257,
+      "sha256": "f97f8db464ba1b62b8c7dcd1421a7d88f7f50faff54fe05e53c299efe6d01d3c",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/chat_contract.py",
+      "bytes": 4566,
+      "sha256": "f9518d7ecd39881740a7411867b2a7c8a56dc726f154c5c18bf445bb7ecb4610",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/cloud_checks.py",
+      "bytes": 4878,
+      "sha256": "5b327305633018b3246cae2bd8c35076c771ef682c2ec333ac71b7535985487c",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/common.py",
+      "bytes": 5869,
+      "sha256": "7983af73dbb3f7a756cb11a1d0cb802a080bd0949e71dfbbb41e0ae2d9bd2b45",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/data_contracts.py",
+      "bytes": 5348,
+      "sha256": "c9246971e733022c632d279d34e894b51ca3a70c58674b5ad90e1ed9805fc3d0",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/dpo_compat.py",
+      "bytes": 4344,
+      "sha256": "8027a032a8090a53a7d4cc6b706b1c3cf83c0034d04d513a83f87c56997a80a0",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/run_cloud.sh",
+      "bytes": 683,
+      "sha256": "f9844bf5d0e90b69890fb22d7959dd279038f1db0f427ad81ca8fdc8fb102f90",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/run_cloud_pipeline.py",
+      "bytes": 23833,
+      "sha256": "1085cbcc86c2d6531fc92c46a5929b3c2ee50b4cc3d9345fff82cf1167d3b483",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/training_runtime.py",
+      "bytes": 6545,
+      "sha256": "01e2554888a645873e80c478f97f3d0d81e19774c3b3bc3e989fa6b08182eb31",
+      "workspace_matches": true
+    },
+    {
+      "path": "scripts/training_setup.py",
+      "bytes": 6927,
+      "sha256": "d08174ba27854013ae9889c31ff7de3b26ec53f9ec611a9ca22b4c13d9d97c08",
+      "workspace_matches": true
+    },
+    {
+      "path": "templates/qwen_chat.jinja",
+      "bytes": 538,
+      "sha256": "3a7db68a5a213384b5b6dc2bd63762586fc749c408e318cc8bab34e8a04fb585",
+      "workspace_matches": true
+    }
+  ],
+  "cuda": {
+    "python": "3.11.11",
+    "executable": "/hy-tmp/Post-Training-Algorithm-Experiment/.venv-cu124/bin/python",
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "transformers": "4.56.2",
+      "trl": "0.22.2",
+      "peft": "0.17.1",
+      "datasets": "3.6.0",
+      "accelerate": "1.10.1",
+      "numpy": "2.2.6",
+      "pyyaml": "6.0.2",
+      "huggingface-hub": "0.35.3",
+      "tokenizers": "0.22.1",
+      "safetensors": "0.6.2"
+    },
+    "require_cuda": true,
+    "cuda_available": true,
+    "cuda_runtime": "12.4",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "memory_gib": 47.37,
+    "bf16_backward": "passed",
+    "ok": true,
+    "errors": [],
+    "scope": "dependency/import check and optional tiny BF16 GPU backward; full training still needs acceptance"
+  },
+  "weight_headers": {
+    "outputs/dpo-mini-zh/adapter/adapter_model.safetensors": {
+      "bytes": 73911112,
+      "tensor_count": 392,
+      "parameters": 18464768,
+      "dtypes": [
+        "F32"
+      ]
+    },
+    "outputs/dpo-mini-zh/checkpoint-12/adapter_model.safetensors": {
+      "bytes": 73911112,
+      "tensor_count": 392,
+      "parameters": 18464768,
+      "dtypes": [
+        "F32"
+      ]
+    },
+    "outputs/dpo-mini-zh/checkpoint-16/adapter_model.safetensors": {
+      "bytes": 73911112,
+      "tensor_count": 392,
+      "parameters": 18464768,
+      "dtypes": [
+        "F32"
+      ]
+    },
+    "outputs/dpo-mini-zh/checkpoint-4/adapter_model.safetensors": {
+      "bytes": 73911112,
+      "tensor_count": 392,
+      "parameters": 18464768,
+      "dtypes": [
+        "F32"
+      ]
+    },
+    "outputs/dpo-mini-zh/checkpoint-8/adapter_model.safetensors": {
+      "bytes": 73911112,
+      "tensor_count": 392,
+      "parameters": 18464768,
+      "dtypes": [
+        "F32"
+      ]
+    },
+    "outputs/dpo-mini-zh/merged/model.safetensors": {
+      "bytes": 3087467144,
+      "tensor_count": 338,
+      "parameters": 1543714304,
+      "dtypes": [
+        "BF16"
+      ]
+    },
+    "outputs/sft-mini-zh/adapter/adapter_model.safetensors": {
+      "bytes": 73911112,
+      "tensor_count": 392,
+      "parameters": 18464768,
+      "dtypes": [
+        "F32"
+      ]
+    },
+    "outputs/sft-mini-zh/checkpoint-16/adapter_model.safetensors": {
+      "bytes": 73911112,
+      "tensor_count": 392,
+      "parameters": 18464768,
+      "dtypes": [
+        "F32"
+      ]
+    },
+    "outputs/sft-mini-zh/checkpoint-2/adapter_model.safetensors": {
+      "bytes": 73911112,
+      "tensor_count": 392,
+      "parameters": 18464768,
+      "dtypes": [
+        "F32"
+      ]
+    },
+    "outputs/sft-mini-zh/checkpoint-8/adapter_model.safetensors": {
+      "bytes": 73911112,
+      "tensor_count": 392,
+      "parameters": 18464768,
+      "dtypes": [
+        "F32"
+      ]
+    },
+    "outputs/sft-mini-zh/merged/model.safetensors": {
+      "bytes": 3087467144,
+      "tensor_count": 338,
+      "parameters": 1543714304,
+      "dtypes": [
+        "BF16"
+      ]
+    }
+  },
+  "adapters": {
+    "sft": {
+      "early_checkpoint_step": 2,
+      "final_checkpoint_step": 16,
+      "adapter_export_sha256": "6c8707ce8848dd26928b6bf6dd4970d41760ef866661b09cf9df48f612b51849",
+      "final_checkpoint_adapter_sha256": "6c8707ce8848dd26928b6bf6dd4970d41760ef866661b09cf9df48f612b51849",
+      "export_byte_identical_to_final_checkpoint": true,
+      "changed_elements": 18464766,
+      "total_elements": 18464768,
+      "changed_tensors": 392,
+      "total_tensors": 392,
+      "delta_l2": 1.3114830549973773,
+      "relative_delta_l2": 0.04056941964423578,
+      "max_absolute_delta": 0.0007041544304229319
+    },
+    "dpo": {
+      "early_checkpoint_step": 4,
+      "final_checkpoint_step": 16,
+      "adapter_export_sha256": "074261b4f2724eac319f8f76ea772800a41d3c41f3c7bfe157a919189d46640c",
+      "final_checkpoint_adapter_sha256": "074261b4f2724eac319f8f76ea772800a41d3c41f3c7bfe157a919189d46640c",
+      "export_byte_identical_to_final_checkpoint": true,
+      "changed_elements": 18464638,
+      "total_elements": 18464768,
+      "changed_tensors": 392,
+      "total_tensors": 392,
+      "delta_l2": 0.05638946063272077,
+      "relative_delta_l2": 0.0017443973208356093,
+      "max_absolute_delta": 2.7893769583897665e-05
+    }
+  },
+  "observations": {
+    "trainer_calls": {
+      "sft-stop-at-2": {
+        "train_runtime": 5.5496,
+        "train_samples_per_second": 23.065,
+        "train_steps_per_second": 2.883,
+        "train_loss": 2.6182966232299805,
+        "epoch": 0.12
+      },
+      "sft-resume-and-merge": {
+        "train_runtime": 22.5571,
+        "train_samples_per_second": 5.674,
+        "train_steps_per_second": 0.709,
+        "train_loss": 1.1526727713644505,
+        "epoch": 1.0
+      },
+      "dpo-stop-at-2": {
+        "train_runtime": 2.8974,
+        "train_samples_per_second": 22.089,
+        "train_steps_per_second": 5.522,
+        "train_loss": 0.6924037933349609,
+        "epoch": 0.12
+      },
+      "dpo-resume-and-merge": {
+        "train_runtime": 23.3232,
+        "train_samples_per_second": 2.744,
+        "train_steps_per_second": 0.686,
+        "train_loss": 0.6064453572034836,
+        "epoch": 1.0
+      }
+    },
+    "warning_reference_precompute": true,
+    "offline_tests": {
+      "count": 55,
+      "passed": true
+    }
+  },
+  "preparation": {
+    "eval_test": {
+      "ok": true,
+      "rows": 48,
+      "max_tokens": 608,
+      "mean_tokens": 389.29,
+      "min_supervised_tokens": null,
+      "truncated_rows": 0
+    },
+    "eval_validation": {
+      "ok": true,
+      "rows": 24,
+      "max_tokens": 591,
+      "mean_tokens": 385.08,
+      "min_supervised_tokens": null,
+      "truncated_rows": 0
+    },
+    "pref_train": {
+      "ok": true,
+      "rows": 64,
+      "max_tokens": 583,
+      "mean_tokens": 387.73,
+      "min_supervised_tokens": null,
+      "truncated_rows": 0
+    },
+    "pref_validation": {
+      "ok": true,
+      "rows": 16,
+      "max_tokens": 564,
+      "mean_tokens": 370.84,
+      "min_supervised_tokens": null,
+      "truncated_rows": 0
+    },
+    "sft_train": {
+      "ok": true,
+      "rows": 128,
+      "max_tokens": 632,
+      "mean_tokens": 373.01,
+      "min_supervised_tokens": 2,
+      "truncated_rows": 0
+    },
+    "sft_validation": {
+      "ok": true,
+      "rows": 16,
+      "max_tokens": 570,
+      "mean_tokens": 384.0,
+      "min_supervised_tokens": 2,
+      "truncated_rows": 0
+    },
+    "sft_actual_batch": {
+      "ok": true,
+      "checked_rows": 2,
+      "supervised_tokens": 36
+    },
+    "sft_all_prepared_rows": {
+      "ok": true,
+      "checked_rows": 128
+    },
+    "dpo_actual_tokens": {
+      "train": {
+        "ok": true,
+        "checked_rows": 64,
+        "max_tokens": 583,
+        "max_prompt_tokens": 570,
+        "extra_eos_tokens": 0,
+        "truncated_rows": 0
+      },
+      "validation": {
+        "ok": true,
+        "checked_rows": 16,
+        "max_tokens": 564,
+        "max_prompt_tokens": 559,
+        "extra_eos_tokens": 0,
+        "truncated_rows": 0
+      }
+    },
+    "scope": "All six real Chinese datasets/tokenizer, actual SFT collator and DPO preparation; tiny random model, no training or GPU",
+    "tokenizer": {
+      "source": "Qwen/Qwen2.5-1.5B",
+      "revision": null
+    }
+  },
+  "runs": [
+    {
+      "run_id": "20261016-120750-7dd39d",
+      "status": "interrupted",
+      "started_utc": "2026-10-16T12:07:50+00:00",
+      "finished_utc": "2026-10-16T12:24:04+00:00",
+      "error": null,
+      "steps": [
+        {
+          "name": "create-venv",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:07:50+00:00",
+          "finished_utc": "2026-10-16T12:07:50+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "bootstrap-pip",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:07:50+00:00",
+          "finished_utc": "2026-10-16T12:07:58+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "install-torch-cu124",
+          "status": "interrupted",
+          "started_utc": "2026-10-16T12:07:58+00:00",
+          "finished_utc": "2026-10-16T12:24:04+00:00"
+        }
+      ]
+    },
+    {
+      "run_id": "20261016-121503-74879c",
+      "status": "failed",
+      "started_utc": "2026-10-16T12:15:03+00:00",
+      "finished_utc": "2026-10-16T12:15:03+00:00",
+      "error": "Another cloud pipeline holds the project lock; do not start a second copy",
+      "steps": []
+    },
+    {
+      "run_id": "20261016-122507-edeb3d",
+      "status": "interrupted",
+      "started_utc": "2026-10-16T12:25:07+00:00",
+      "finished_utc": "2026-10-16T12:39:04+00:00",
+      "error": null,
+      "steps": [
+        {
+          "name": "create-venv",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:25:07+00:00",
+          "finished_utc": "2026-10-16T12:25:08+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "bootstrap-pip",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:25:08+00:00",
+          "finished_utc": "2026-10-16T12:25:08+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "install-torch-cu124",
+          "status": "interrupted",
+          "started_utc": "2026-10-16T12:25:08+00:00",
+          "finished_utc": "2026-10-16T12:39:04+00:00"
+        }
+      ]
+    },
+    {
+      "run_id": "20261016-123948-2c9471",
+      "status": "passed",
+      "started_utc": "2026-10-16T12:39:48+00:00",
+      "finished_utc": "2026-10-16T12:59:32+00:00",
+      "error": null,
+      "steps": [
+        {
+          "name": "create-venv",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:39:48+00:00",
+          "finished_utc": "2026-10-16T12:39:48+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "bootstrap-pip",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:39:48+00:00",
+          "finished_utc": "2026-10-16T12:39:50+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "install-torch-cu124",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:39:50+00:00",
+          "finished_utc": "2026-10-16T12:46:49+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "install-profile",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:46:49+00:00",
+          "finished_utc": "2026-10-16T12:47:54+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "repository",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:47:54+00:00",
+          "finished_utc": "2026-10-16T12:47:54+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "offline-tests",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:47:54+00:00",
+          "finished_utc": "2026-10-16T12:47:56+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "dependencies",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:47:56+00:00",
+          "finished_utc": "2026-10-16T12:47:56+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "pipeline-layout",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:47:56+00:00",
+          "finished_utc": "2026-10-16T12:47:56+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "cuda-and-versions",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:47:56+00:00",
+          "finished_utc": "2026-10-16T12:48:03+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "data",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:48:03+00:00",
+          "finished_utc": "2026-10-16T12:48:03+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "config-api",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:48:03+00:00",
+          "finished_utc": "2026-10-16T12:48:09+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "trainer-preparation",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:48:09+00:00",
+          "finished_utc": "2026-10-16T12:49:08+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "environment-lock",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:49:08+00:00",
+          "finished_utc": "2026-10-16T12:49:08+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "sft-stop-at-2",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:49:08+00:00",
+          "finished_utc": "2026-10-16T12:57:03+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "sft-validate-checkpoint",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:57:03+00:00",
+          "finished_utc": "2026-10-16T12:57:10+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "sft-resume-and-merge",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:57:10+00:00",
+          "finished_utc": "2026-10-16T12:57:52+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "sft-verify-export",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:57:52+00:00",
+          "finished_utc": "2026-10-16T12:57:56+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "dpo-stop-at-2",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:57:56+00:00",
+          "finished_utc": "2026-10-16T12:58:25+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "dpo-validate-checkpoint",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:58:25+00:00",
+          "finished_utc": "2026-10-16T12:58:33+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "dpo-resume-and-merge",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:58:33+00:00",
+          "finished_utc": "2026-10-16T12:59:28+00:00",
+          "exit_code": 0
+        },
+        {
+          "name": "dpo-verify-export",
+          "status": "passed",
+          "started_utc": "2026-10-16T12:59:28+00:00",
+          "finished_utc": "2026-10-16T12:59:32+00:00",
+          "exit_code": 0
+        }
+      ],
+      "stages": {
+        "sft": {
+          "status": "complete",
+          "checkpoint": "outputs/sft-mini-zh/checkpoint-16",
+          "global_step": 16,
+          "max_steps": 16,
+          "started_fresh": true,
+          "resumed_from_step": 2,
+          "exports_verified": true,
+          "output": "outputs/sft-mini-zh"
+        },
+        "dpo": {
+          "status": "complete",
+          "checkpoint": "outputs/dpo-mini-zh/checkpoint-16",
+          "global_step": 16,
+          "max_steps": 16,
+          "started_fresh": true,
+          "resumed_from_step": 2,
+          "exports_verified": true,
+          "output": "outputs/dpo-mini-zh"
+        }
+      },
+      "download_sources": {
+        "pypi_index": "https://pypi.tuna.tsinghua.edu.cn/simple",
+        "torch_index": "https://mirror.sjtu.edu.cn/pytorch-wheels/cu124",
+        "hf_endpoint": "https://hf-mirror.com"
+      }
+    }
+  ],
+  "success_wall_seconds": 1184.0,
+  "observed_run_window_seconds": 3102.0,
+  "trainer_runtime_seconds": 54.327299999999994,
+  "cost_estimates_cny_at_assumed_3_per_hour": {
+    "success_window": 0.9866666666666667,
+    "observed_run_window": 2.585
+  },
+  "not_measured": [
+    "generation EM/character F1",
+    "Base/SFT/DPO generation comparison",
+    "human/LLM-judge win rate",
+    "peak GPU memory/utilization/power",
+    "host driver/CPU/RAM snapshot",
+    "GPU continuous-vs-resumed parameter equivalence",
+    "actual billing"
+  ]
+}

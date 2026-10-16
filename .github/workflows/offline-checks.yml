@@ -19,3 +19,5 @@ jobs:
           python-version: '3.11'
       - name: Validate source, toy data, and experiment table
         run: python scripts/00_check_repo.py
+      - name: Test data contracts, evaluation and checkpoint guards
+        run: python -m unittest discover -s tests -p 'test_*.py' -v

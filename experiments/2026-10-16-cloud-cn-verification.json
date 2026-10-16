@@ -1,0 +1,44 @@
+{
+  "checked_utc": "2026-10-16T12:37:38+00:00",
+  "scope": "Windows local orchestration and existing tiny CPU exports; not Linux GPU acceptance",
+  "stdlib_tests": {
+    "total": 55,
+    "passed": 54,
+    "skipped": 1,
+    "skip_reason": "Linux /proc and process-group test requires Linux"
+  },
+  "bash_checks_passed": [
+    "syntax of both entry points",
+    "real --help",
+    "partial-project guard",
+    "default --setup --with-dpo and argument forwarding",
+    "project cwd from another directory",
+    "base interpreter chosen from active venv"
+  ],
+  "repository_syntax_and_mini_data_hashes_passed": true,
+  "cache_override_guard_passed": true,
+  "existing_cpu_exports_verified_against_final_checkpoints": {
+    "sft": "outputs/cpu-integration-24412b50/sft-resumed/checkpoint-4",
+    "dpo": "outputs/cpu-integration-24412b50/dpo-resumed/checkpoint-4"
+  },
+  "earlier_cpu_resume_evidence": "experiments/2026-10-16-cloud-batch-verification.json",
+  "domestic_sources": {
+    "pypi_index": "https://pypi.tuna.tsinghua.edu.cn/simple",
+    "torch_index": "https://mirror.sjtu.edu.cn/pytorch-wheels/cu124/",
+    "hf_endpoint": "https://hf-mirror.com"
+  },
+  "mirror_wheel_index_verified": {
+    "index": "https://mirror.sjtu.edu.cn/pytorch-wheels/cu124/torch/",
+    "wheel": "torch-2.6.0+cu124-cp311-cp311-linux_x86_64.whl",
+    "sha256_from_index": "d4c3e9a8d31a7c0fcbb9da17c31a1917e1fac26c566a4cfbd8c9568ad7cade79",
+    "wheel_contents_downloaded_locally": false
+  },
+  "git_diff_check_passed": true,
+  "not_performed": [
+    "Linux cu124 environment installation",
+    "server mirror connectivity",
+    "1.5B model weight download",
+    "CUDA/BF16 training",
+    "model quality evaluation"
+  ]
+}

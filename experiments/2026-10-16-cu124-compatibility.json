@@ -1,0 +1,176 @@
+{
+  "date": "2026-10-16",
+  "scope": "Windows CPU compatibility acceptance only; Linux CUDA and 1.5B training not run",
+  "cu124_profile_cpu_recovery": {
+    "scope": "tiny_random_cpu_model_only",
+    "backend": "production Trainer on CPU; no LM-head replacement; not GPU validation",
+    "versions": {
+      "torch": "2.6.0+cpu",
+      "transformers": "4.56.2",
+      "trl": "0.22.2",
+      "peft": "0.17.1",
+      "datasets": "3.6.0",
+      "accelerate": "1.10.1"
+    },
+    "results": {
+      "sft": {
+        "final_step": 4,
+        "max_parameter_difference": 0.0
+      },
+      "dpo": {
+        "final_step": 4,
+        "max_parameter_difference": 0.0
+      }
+    }
+  },
+  "default_profile_cpu_reference_regression": {
+    "scope": "tiny_random_cpu_model_only",
+    "backend": "test-only differentiable torch LM-head when Triton is unavailable; not GPU fused-kernel validation",
+    "versions": {
+      "torch": "2.9.0",
+      "transformers": "5.19.0",
+      "trl": "1.15.0",
+      "peft": "0.21.2",
+      "datasets": "5.1.0",
+      "accelerate": "1.15.0"
+    },
+    "results": {
+      "sft": {
+        "final_step": 4,
+        "max_parameter_difference": 0.0
+      },
+      "dpo": {
+        "final_step": 4,
+        "max_parameter_difference": 0.0
+      }
+    }
+  },
+  "real_data_preparation": {
+    "eval_test": {
+      "ok": true,
+      "rows": 48,
+      "max_tokens": 608,
+      "mean_tokens": 389.29,
+      "min_supervised_tokens": null,
+      "truncated_rows": 0
+    },
+    "eval_validation": {
+      "ok": true,
+      "rows": 24,
+      "max_tokens": 591,
+      "mean_tokens": 385.08,
+      "min_supervised_tokens": null,
+      "truncated_rows": 0
+    },
+    "pref_train": {
+      "ok": true,
+      "rows": 64,
+      "max_tokens": 583,
+      "mean_tokens": 387.73,
+      "min_supervised_tokens": null,
+      "truncated_rows": 0
+    },
+    "pref_validation": {
+      "ok": true,
+      "rows": 16,
+      "max_tokens": 564,
+      "mean_tokens": 370.84,
+      "min_supervised_tokens": null,
+      "truncated_rows": 0
+    },
+    "sft_train": {
+      "ok": true,
+      "rows": 128,
+      "max_tokens": 632,
+      "mean_tokens": 373.01,
+      "min_supervised_tokens": 2,
+      "truncated_rows": 0
+    },
+    "sft_validation": {
+      "ok": true,
+      "rows": 16,
+      "max_tokens": 570,
+      "mean_tokens": 384.0,
+      "min_supervised_tokens": 2,
+      "truncated_rows": 0
+    },
+    "sft_actual_batch": {
+      "ok": true,
+      "checked_rows": 2,
+      "supervised_tokens": 36
+    },
+    "sft_all_prepared_rows": {
+      "ok": true,
+      "checked_rows": 128
+    },
+    "dpo_actual_tokens": {
+      "train": {
+        "ok": true,
+        "checked_rows": 64,
+        "max_tokens": 583,
+        "max_prompt_tokens": 570,
+        "extra_eos_tokens": 0,
+        "truncated_rows": 0
+      },
+      "validation": {
+        "ok": true,
+        "checked_rows": 16,
+        "max_tokens": 564,
+        "max_prompt_tokens": 559,
+        "extra_eos_tokens": 0,
+        "truncated_rows": 0
+      }
+    },
+    "scope": "All six real Chinese datasets/tokenizer, actual SFT collator and DPO preparation; tiny random model, no training or GPU",
+    "tokenizer": {
+      "source": "Qwen/Qwen2.5-1.5B (locally cached tokenizer only)",
+      "revision": "8faed761d45a263340a0528343f099c05c9a4323"
+    }
+  },
+  "evaluation_cli": {
+    "ok": true,
+    "scope": "tiny random CPU model and two synthetic fixtures; CLI compatibility only, no quality scores",
+    "commands": [
+      "generate",
+      "score",
+      "compare"
+    ],
+    "work_dir": "outputs\\verification\\cu124-eval-8b5f1d1e"
+  },
+  "expected_failures": {
+    "require_cuda_on_cpu": {
+      "exit_code": 1,
+      "report": {
+        "python": "3.12.14",
+        "executable": "D:\\deepseek_work\\2026.10.11项目\\_tmp\\pt-cu124-check-env\\Scripts\\python.exe",
+        "versions": {
+          "torch": "2.6.0+cpu",
+          "transformers": "4.56.2",
+          "trl": "0.22.2",
+          "peft": "0.17.1",
+          "datasets": "3.6.0",
+          "accelerate": "1.10.1",
+          "numpy": "2.2.6",
+          "pyyaml": "6.0.2",
+          "huggingface-hub": "0.35.3",
+          "tokenizers": "0.22.1",
+          "safetensors": "0.6.2"
+        },
+        "require_cuda": true,
+        "cuda_available": false,
+        "cuda_runtime": null,
+        "ok": false,
+        "errors": [
+          "Expected a working CUDA 12.4 PyTorch build; install torch from the cu124 index"
+        ],
+        "scope": "dependency/import check and optional tiny BF16 GPU backward; full training still needs acceptance"
+      }
+    },
+    "unsupported_sigmoid_norm_on_trl_0_22_2": {
+      "exit_code": 1
+    }
+  },
+  "standard_library_tests_passed": 19,
+  "pilot_config_api_checks_passed": 2,
+  "default_profile_config_api_checks_passed": 8
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "preparation": "cmrc2018_mini_zh_v1",
+  "seed": 42,
+  "sources": {
+    "train.json": {
+      "url": "https://raw.githubusercontent.com/ymcui/cmrc2018/c0eb1b6ba219847457e6af3180da722bbeb656af/squad-style-data/cmrc2018_train.json",
+      "revision": "c0eb1b6ba219847457e6af3180da722bbeb656af",
+      "sha256": "5497aa2f81908e31d6b0e27d99b1f90ab63a8f58fa92fffe5d17cf62eba0c212",
+      "git_blob_sha1": "cd56f7d38f6f4a6f92df2616479bbf134a37bebf"
+    },
+    "dev.json": {
+      "url": "https://raw.githubusercontent.com/ymcui/cmrc2018/c0eb1b6ba219847457e6af3180da722bbeb656af/squad-style-data/cmrc2018_dev.json",
+      "revision": "c0eb1b6ba219847457e6af3180da722bbeb656af",
+      "sha256": "e9ff74231f05c230c6fa88b84441ee334d97234cbb610991cd94b82db00c7f1f",
+      "git_blob_sha1": "94c1f2df14a669b0b7b836665d6339a34df8aa97"
+    },
+    "LICENCE": {
+      "url": "https://raw.githubusercontent.com/ymcui/cmrc2018/c0eb1b6ba219847457e6af3180da722bbeb656af/LICENCE",
+      "revision": "c0eb1b6ba219847457e6af3180da722bbeb656af",
+      "sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
+      "git_blob_sha1": "3b7b82d0da2db857eda1a798dbd908ea136f07b5"
+    },
+    "README_CN.md": {
+      "url": "https://raw.githubusercontent.com/ymcui/cmrc2018/c0eb1b6ba219847457e6af3180da722bbeb656af/README_CN.md",
+      "revision": "c0eb1b6ba219847457e6af3180da722bbeb656af",
+      "sha256": "421ca4845266722ea07d1f234f7aa5002a6f58a461ae7b4bbeb937a01d94427a",
+      "git_blob_sha1": "ec2f9e56a67b25bd5cb7335b4daeaf4126f3e4f6"
+    }
+  },
+  "files": {
+    "pref_train.jsonl": {
+      "rows": 64,
+      "sha256": "86aff0c617d46651bfc1091389c151781c6724edb90c8399bc00e9ef9165e456",
+      "kind": "preference"
+    },
+    "sft_train.jsonl": {
+      "rows": 128,
+      "sha256": "a22f13fd28f2c76f21ecd6789dce69566210d6d5390523ce42057ef5ab0e8c15",
+      "kind": "sft"
+    },
+    "pref_validation.jsonl": {
+      "rows": 16,
+      "sha256": "8da43a9cba4b72d6415ca079845971fbc58039e9236447a1810bcbad0fbe7ef1",
+      "kind": "preference"
+    },
+    "sft_validation.jsonl": {
+      "rows": 16,
+      "sha256": "6ab888606579f04be24cc02ea5de3aa93492c17b3b4869884546acb45160d9e2",
+      "kind": "sft"
+    },
+    "eval_validation.jsonl": {
+      "rows": 24,
+      "sha256": "fa71649f18b98a1f45465530c862bc0ce034d6ca8e3274fb976957b873c9856d",
+      "kind": "eval"
+    },
+    "eval_test.jsonl": {
+      "rows": 48,
+      "sha256": "100076c0002e79f757de5ba9769786d7f7734229f0bf45f1d24a2d0bfc971309",
+      "kind": "eval"
+    }
+  },
+  "filter_counts": {
+    "paragraph_length_or_language": 580,
+    "invalid_or_long_answer": 433
+  },
+  "grouping": "NFKC whitespace-normalized paragraph SHA256; disjoint across all six files",
+  "scope": "Chinese extractive QA engineering baseline, not a general instruction benchmark",
+  "preference_labels": "Rule-constructed answer swaps, not human preference or on-policy samples",
+  "metric_note": "Custom normalized EM/character F1; not the official CMRC scorer"
+}

@@ -1,0 +1,10 @@
+{
+  "archive_name": "posttrain-fast-20261016-131841-f73793.zip",
+  "bytes": 8052831018,
+  "members": 283,
+  "uncompressed_bytes": 8052777714,
+  "crc_all_members_passed": true,
+  "backup_manifest_passed": true,
+  "verified_utc": "2026-10-16T16:02:46+00:00",
+  "scope": "Full archive CRC and member manifest; not full model inference or GPU equivalence testing"
+}

@@ -7,6 +7,7 @@ import csv
 import json
 from pathlib import Path
 import statistics
+from data_contracts import validate_row
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -29,13 +30,14 @@ def read_rows(path: Path) -> list[dict]:
 
 
 def main() -> int:
-    files = sorted((ROOT / "scripts").glob("*.py"))
+    files = sorted((ROOT / "scripts").glob("*.py")) + sorted((ROOT / "tests").glob("*.py"))
     for path in files:
         ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
     print(f"[ok] Python syntax: {len(files)} files")
 
     sft = read_rows(ROOT / "data" / "toy_sft.jsonl")
     for row in sft:
+        validate_row(row, "sft")
         messages = row.get("messages")
         require(isinstance(messages, list) and bool(messages), "SFT: missing messages")
         for msg in messages:
@@ -47,6 +49,7 @@ def main() -> int:
 
     pref = read_rows(ROOT / "data" / "toy_pref.jsonl")
     for row in pref:
+        validate_row(row, "preference")
         for key in ("prompt", "chosen", "rejected"):
             require(isinstance(row.get(key), str) and bool(row[key]), f"Preference: missing {key}")
         require(row["chosen"] != row["rejected"], "Preference: identical responses")
@@ -69,6 +72,12 @@ def main() -> int:
         ids.append(row[0])
     require(len(ids) == len(set(ids)), "Ablation CSV: duplicate experiment IDs")
     print(f"[ok] Ablation table: {len(ids)} planned experiments, {len(header)} columns")
+    if (ROOT / "data" / "mini_zh" / "manifest.json").exists():
+        from importlib import import_module
+        report = import_module("00_validate_data").validate_mini(ROOT / "data" / "mini_zh")
+        print(f"[ok] Chinese mini data: {report['files']}; split isolation verified")
+    else:
+        print("[skip] Chinese mini data not prepared; run scripts/00_prepare_mini_zh.py")
     print("[note] These checks do not run Trainer API checks, model downloads, GPU training, or evaluation.")
     return 0
 

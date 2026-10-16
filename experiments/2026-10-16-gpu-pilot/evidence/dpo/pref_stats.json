@@ -1,0 +1,16 @@
+{
+  "n_pairs": 64,
+  "labels": {
+    "rule_constructed": 64
+  },
+  "characters": {
+    "chosen_mean": 13.015625,
+    "rejected_mean": 13.625,
+    "p_chosen_longer": 0.3125
+  },
+  "tokens": {
+    "chosen_mean": 9.359375,
+    "rejected_mean": 10.015625,
+    "p_chosen_longer": 0.390625
+  }
+}

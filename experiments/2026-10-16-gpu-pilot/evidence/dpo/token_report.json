@@ -1,0 +1,18 @@
+{
+  "train": {
+    "ok": true,
+    "rows": 64,
+    "max_tokens": 583,
+    "mean_tokens": 387.73,
+    "min_supervised_tokens": null,
+    "truncated_rows": 0
+  },
+  "validation": {
+    "ok": true,
+    "rows": 16,
+    "max_tokens": 564,
+    "mean_tokens": 370.84,
+    "min_supervised_tokens": null,
+    "truncated_rows": 0
+  }
+}

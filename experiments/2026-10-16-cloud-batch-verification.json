@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-16",
+  "revision": "v2-audit-and-mirrors",
+  "scope": "Windows CPU tests only; Linux process groups, cloud downloads and 1.5B GPU training remain unverified",
+  "standard_library_tests": {
+    "total": 54,
+    "passed": 53,
+    "failed": 0,
+    "skipped": 1,
+    "skipped_reason": "Linux /proc and POSIX descendant-process-group cleanup require Linux"
+  },
+  "bash_syntax_and_help_passed": true,
+  "real_cpu_recovery": {
+    "scope": "tiny_random_cpu_model_only",
+    "backend": "production Trainer on CPU; no LM-head replacement; not GPU validation",
+    "versions": {
+      "torch": "2.6.0+cpu",
+      "transformers": "4.56.2",
+      "trl": "0.22.2",
+      "peft": "0.17.1",
+      "datasets": "3.6.0",
+      "accelerate": "1.10.1"
+    },
+    "results": {
+      "sft": {
+        "final_step": 4,
+        "max_parameter_difference": 0.0
+      },
+      "dpo": {
+        "final_step": 4,
+        "max_parameter_difference": 0.0
+      }
+    }
+  },
+  "completed_stage_validation": {
+    "sft": {
+      "status": "complete",
+      "checkpoint": "D:\\deepseek_work\\2026.10.11项目-后训练算法\\posttrain-sft-dpo\\outputs\\cpu-integration-e9c25dd8\\sft-resumed\\checkpoint-4",
+      "global_step": 4,
+      "max_steps": 4,
+      "started_fresh": false,
+      "resumed_from_step": null,
+      "exports_verified": true,
+      "output": "D:\\deepseek_work\\2026.10.11项目-后训练算法\\posttrain-sft-dpo\\outputs\\cpu-integration-e9c25dd8\\sft-resumed"
+    },
+    "dpo": {
+      "status": "complete",
+      "checkpoint": "D:\\deepseek_work\\2026.10.11项目-后训练算法\\posttrain-sft-dpo\\outputs\\cpu-integration-e9c25dd8\\dpo-resumed\\checkpoint-4",
+      "global_step": 4,
+      "max_steps": 4,
+      "started_fresh": false,
+      "resumed_from_step": null,
+      "exports_verified": true,
+      "output": "D:\\deepseek_work\\2026.10.11项目-后训练算法\\posttrain-sft-dpo\\outputs\\cpu-integration-e9c25dd8\\dpo-resumed"
+    }
+  },
+  "training_records_unchanged": true,
+  "optimized_python_negative_checks": {
+    "stale-adapter-rejected": true,
+    "wrong-index-tensor-rejected": true,
+    "missing-shard-rejected": true,
+    "wrong-eos-rejected": true
+  },
+  "cpu_rejected_by_cuda_preflight": true,
+  "download_sources": {
+    "pypi_index": "https://pypi.tuna.tsinghua.edu.cn/simple",
+    "torch_index": "https://mirror.sjtu.edu.cn/pytorch-wheels/cu124",
+    "hf_endpoint": "https://hf-mirror.com"
+  },
+  "mirror_configuration_and_install_commands_unit_tested": true,
+  "mirror_documentation_and_torch_wheel_index_checked": [
+    "https://mirror.tuna.tsinghua.edu.cn/help/pypi/",
+    "https://mirrors.sjtug.sjtu.edu.cn/docs/pytorch-wheels",
+    "https://mirror.sjtu.edu.cn/pytorch-wheels/cu124/torch/",
+    "https://hf-mirror.com/"
+  ],
+  "cloud_mirror_download_and_bandwidth_tested": false,
+  "evidence_artifacts": {
+    "cpu_recovery": "outputs/cpu-integration-e9c25dd8/verification.json",
+    "read_only_and_corrupted_exports": "outputs/verification/cloud-audit-4b8919af/verification.json",
+    "cpu_cuda_gate": "outputs/cloud-runs/20261016-123254-8e4aee/summary.json"
+  }
+}

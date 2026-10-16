@@ -1,0 +1,4 @@
+# Separate, local report/plot environment; not a training dependency profile.
+matplotlib==3.10.7
+Markdown==3.7
+numpy==2.2.6

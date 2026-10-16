@@ -4,7 +4,26 @@
 
 基于 **Qwen2.5-1.5B Base + LoRA**，构建“监督微调 → 自建偏好数据 → DPO → 独立评测 → 消融分析”的实验流水线，研究小模型偏好优化的收益、数据质量影响与失败条件。
 
-**当前状态（2026-10-11）：训练骨架和实验设计阶段。** 已有训练与接口校验脚本、6 份 YAML、500 条 SFT 玩具样本及 200 个玩具偏好对。正式数据处理、采样、评分、配对和评测脚本尚待实现；当前没有发布 GPU 训练记录、模型权重或实测基准成绩。正式数据规模、时间和费用均为计划。
+**当前状态（2026-10-17）：真实 1.5B 单卡 GPU 工程实验已完成，独立生成效果待测。** 在 RTX 4090（预检可见显存 47.37 GiB）上，128 条中文 SFT 与 64 对规则偏好的两个阶段各训练 16 个优化器步，从第 2 步保存并恢复，完成 adapter/merged 导出与结构检查。48 道最终测试题尚未生成预测。主实验的自采样、judge 和通用基准仍待实现。
+
+本次真实结果：[完整中文实验报告](experiments/2026-10-16-gpu-pilot/README.md) · [离线 HTML 报告（下载后打开）](experiments/2026-10-16-gpu-pilot/report.html) · [汇总 JSON](results/2026-10-16-gpu-pilot/summary.json) · [校验记录](experiments/2026-10-16-gpu-pilot/verification.json)。附 7 组 PNG/SVG 图、CSV 和可重建脚本；原始模型与检查点保存在备份中，不进 Git。
+
+| 本轮实测 | 结果及边界 |
+|---|---|
+| SFT 验证 loss | 第 8→16 步：2.8103→2.6945；教师强制 token 准确率同时从 75.25% 降至 71.78%，不能替代生成评测 |
+| DPO 最终验证排序 | 9/16（56.25%），区间较宽；尚无中文问答或人工偏好收益证据 |
+| 恢复后的损失统计 | 框架 DPO 汇总 0.6064；补齐前两步、按完整 16 步重构约 0.6930，接近 ln(2) |
+| 端到端耗时 | 成功流程 19 分 44 秒；四段 Trainer 调用累计 54.3273 秒，准备、下载、加载和导出占多数 |
+| 恢复与备份 | 两阶段均恢复至第 16 步；最终 adapter 与对应 checkpoint 文件一致；283 个 ZIP 成员 CRC 通过 |
+| 尚未完成 | Base/SFT/DPO 同条件生成对比、EM/字符 F1、完整 merged 推理、GPU 连续/恢复等价性对照、峰值显存和实际账单 |
+
+![SFT 与 DPO 验证指标（小样本区间）](figures/2026-10-16-gpu-pilot/validation_metrics.png)
+
+**下一步先补评测，再决定是否扩大训练：** 固定同一模板与 greedy 解码，让 Base、SFT、DPO 各生成 24 道验证题，检查结束符和错误案例，再评分与配对比较。48 题最终测试保留到方案确定后。详见报告中的命令、局限和租机/备份建议。
+
+2026-10-15 基础工程验收通过 19 项标准库测试、8 份 API 配置检查、真实 tokenizer 检查和 CPU 参考后端的 SFT/DPO 恢复对照；连续/恢复到第 4 步的 adapter 参数差异均为 0。具体环境、证据和验证边界见 [工程验收记录](experiments/2026-10-15-engineering-verification.md)。
+
+2026-10-16 补充 CUDA 12.4 独立依赖方案：保留平台 PyTorch 2.5.1 镜像，在虚拟环境安装 PyTorch 2.6.0 与配套训练库。本地 CPU 直接运行生产入口的 SFT/DPO 恢复对照均通过；同时检查旧版 TRL 的 prompt 截断、额外 EOS 和不支持的消融，详见 [适配验收记录](experiments/2026-10-16-cu124-compatibility.md)。真实 Linux GPU 两阶段运行与恢复已通过，本轮实际环境和边界见 [GPU 实验报告](experiments/2026-10-16-gpu-pilot/README.md)；此前 CPU 参数差异为 0 的证据不等于 GPU 连续/恢复等价性实验。
 
 仓库：[gly66666666/Post-Training-Algorithm-Experiment](https://github.com/gly66666666/Post-Training-Algorithm-Experiment)
 
@@ -73,13 +92,14 @@
 
 | 环节 | 已有内容 | 验证边界 |
 |---|---|---|
-| 仓库完整性检查 | `00_check_repo.py`、轻量 CI | 语法、数据结构、CSV；不验证答案或训练效果 |
+| 仓库完整性检查 | `00_check_repo.py`、轻量 CI 与单元测试 | 语法、全量结构、中文数据 hash/分组、CSV；不证明模型质量 |
 | 训练接口校验 | `00_lint_config.py` | 需真实训练依赖；不下载模型、不运行 CUDA 训练 |
 | 玩具数据 | 500 条 SFT、200 个偏好对 | 合成模板，有语义不对应样本，仅供工程冒烟 |
-| SFT | LoRA、mask 自检、adapter/merged 导出 | 已有脚本，GPU 执行尚待验证 |
-| DPO | 参考路径守卫、长度统计、checkpoint、导出 | 已有标准、混合 NLL、长度归一化配置 |
-| 正式数据、采样、评分、配对 | 专题方案 | 对应脚本与正式数据尚不存在 |
-| 评测、消融、badcase | 专题方案和 25 行实验计划 | 未测指标、训练曲线与真实案例尚未提供 |
+| 中文真实小数据 | CMRC2018 人工问题/答案、规则偏好、固定版本与数据卡 | 抽取式问答 pilot；偏好并非人工标注或 on-policy 采样 |
+| SFT | 显式模板、全量 token/mask、实际 batch 检查、恢复和导出 | 中文小集 1.5B GPU 16 步已完成；生成效果未测 |
+| DPO | conversational 数据、字符/token 统计、完整 checkpoint、恢复和导出 | 本轮仅 sigmoid、β=0.1 完成 GPU 16 步；其他消融未测 |
+| 主实验数据、采样、评分、配对 | 专题方案 | 30k/8k 数据及自采样/judge 入口仍待开发 |
+| 评测、消融、badcase | 中文 mini 生成/评分/配对统计入口、25 行实验计划 | 通用基准与 judge 未实现；尚无能力提升实测 |
 
 `results/ablation.csv` 的超参数是计划值，空指标表示“未测”，不表示 0。负向实验用于检验假设，不预先断言失败。文档中的成绩和面试数字示例不能作为实测成果引用。
 
@@ -120,25 +140,47 @@ Post-Training-Algorithm-Experiment/
 ├── .gitattributes                    # 跨 Windows/Linux 的 LF 文本换行
 ├── .github/workflows/offline-checks.yml # 标准库轻量 CI
 ├── requirements.train.txt            # 训练与接口校验依赖
+├── requirements.train.cu124.txt      # CUDA 12.4 / 驱动 550 的独立训练环境
 ├── requirements.gen.txt              # 采样/评测依赖声明
+├── requirements.analysis.txt         # CPU 报告重建：numpy / matplotlib / Markdown
+├── start_cloud_cn.sh                 # 国内源环境安装与中文训练入口
 ├── configs/
 │   ├── smoke_sft.yaml                # 500 条玩具 SFT
 │   ├── smoke_dpo.yaml                # 200 对玩具 DPO
 │   ├── sft_base.yaml                 # 正式 SFT 基线
 │   ├── dpo_beta010.yaml              # 标准 DPO
 │   ├── dpo_rpo.yaml                  # DPO + chosen NLL
-│   └── dpo_sigmoid_norm.yaml         # 长度归一化对照
+│   ├── dpo_sigmoid_norm.yaml         # 长度归一化对照
+│   ├── mini_zh_sft.yaml              # 中文真实小数据 SFT
+│   └── mini_zh_dpo.yaml              # 中文规则偏好 DPO
 ├── scripts/
 │   ├── 00_check_repo.py              # 无训练依赖的仓库检查
 │   ├── 00_lint_config.py             # 真实 Trainer/Config API 检查
 │   ├── 00_make_toy.py                # 固定种子生成玩具数据
+│   ├── 00_prepare_mini_zh.py         # 固定来源、过滤、划分与偏好构造
+│   ├── 00_validate_data.py           # 全量结构与跨集合隔离
+│   ├── 00_check_template.py          # 仅 tokenizer 的模板验收
 │   ├── 01_sft.py                     # SFT 训练、自检、保存、合并
 │   ├── 05_dpo.py                     # DPO 训练、检查、checkpoint、导出
+│   ├── 06_eval_mini.py               # 中文生成、评分、配对比较
 │   ├── common.py                     # 公共工具和版本兼容
+│   ├── data_contracts.py             # 数据契约、hash 和分组隔离
+│   ├── chat_contract.py              # 模板、EOS/pad、mask
+│   ├── training_setup.py             # 共享训练预检与参数
+│   ├── training_runtime.py           # manifest 与完整 checkpoint 守卫
+│   ├── run_cloud.sh                  # 云端批处理 Bash 入口
+│   ├── run_cloud_pipeline.py         # 镜像源、环境检查、阶段调度与中断/恢复
+│   ├── cloud_checks.py               # 输出路径、权重分片和最终 adapter 校验
+│   ├── prepare_gpu_pilot_evidence.py  # 只读 ZIP 校验与小型证据整理
+│   ├── analyze_gpu_pilot.py           # 真值汇总、恢复统计、图表与报告
 │   └── README.md
 ├── data/
 │   ├── toy_sft.jsonl
-│   └── toy_pref.jsonl
+│   ├── toy_pref.jsonl
+│   ├── mini_zh.md                    # 来源、许可、标签和用途
+│   └── mini_zh/                      # 六份真实小数据、manifest、许可
+├── templates/qwen_chat.jinja          # 训练与评测共用模板
+├── tests/                            # 单元测试与可选 CPU 训练恢复验收
 ├── docs/
 │   ├── 01-环境与排期.md
 │   ├── 02-数据与SFT.md
@@ -148,8 +190,12 @@ Post-Training-Algorithm-Experiment/
 │   ├── 06-消融矩阵与实验日志.md
 │   ├── 07-产出包装与面试Q&A.md
 │   ├── 08-上云操作手册.md
-│   └── 09-工作区文件详解.md
+│   ├── 09-工作区文件详解.md
+│   └── 10-中文小数据与恢复验收.md
 ├── experiments/README.md             # 实验命名和日志约定
+├── experiments/2026-10-16-gpu-pilot/  # 已完成报告、HTML、脱敏证据和验收记录
+├── results/2026-10-16-gpu-pilot/      # 实测 JSON / CSV，与计划表分开
+├── figures/2026-10-16-gpu-pilot/      # 7 组真实结果 PNG / SVG
 ├── results/ablation.csv               # 25 个计划实验，指标待填写
 └── figures/.gitkeep                   # 保留图表目录
 ```
@@ -157,18 +203,19 @@ Post-Training-Algorithm-Experiment/
 | 脚本 | 具体行为 | 边界 |
 |---|---|---|
 | [00_check_repo.py](scripts/00_check_repo.py) | AST 检查、JSONL 结构、字符长度、CSV 列数与唯一 ID | 不导入 torch，不判断答案语义 |
-| [00_lint_config.py](scripts/00_lint_config.py) | 打印版本；检查 Trainer 参数、6 份 dataclass 配置、tokenizer mask API 和 LoRA 类型 | 不保证模型模板或 GPU 可用 |
+| [00_lint_config.py](scripts/00_lint_config.py) | 打印版本；检查 Trainer 参数、8 份 dataclass 配置、tokenizer mask API 和 LoRA 类型 | 不保证模型模板或 GPU 可用 |
 | [00_make_toy.py](scripts/00_make_toy.py) | seed=42，写 500 条 SFT 和 200 个偏好对 | 重跑覆盖两个玩具文件 |
-| [01_sft.py](scripts/01_sft.py) | YAML/JSONL → tokenizer/mask → LoRA/SFTTrainer → adapter/可选 merged | 必须有 messages；mask 仅首条且异常未全部强制停止 |
-| [05_dpo.py](scripts/05_dpo.py) | 三字段偏好数据 → 参考/学习率检查 → 长度报告 → DPOTrainer → checkpoint/导出 | delta_score 不自动加权，长度按字符统计 |
-| [common.py](scripts/common.py) | YAML、seed、LoRA、dtype 参数选择、字段过滤、warmup 换算、环境快照 | 未知字段告警过滤，正式运行前应检查 API |
+| [01_sft.py](scripts/01_sft.py) | 全量数据/token/mask → 实际 batch → SFTTrainer → 恢复/导出 | 失败即停止；只支持单进程 |
+| [05_dpo.py](scripts/05_dpo.py) | conversational 偏好 → 字符/token 报告 → DPOTrainer → 恢复/导出 | delta_score 不自动加权，标签来源需另行审计 |
+| [06_eval_mini.py](scripts/06_eval_mini.py) | generate / score / compare、生成续跑及配对 bootstrap | 自定义中文 QA 指标，不是通用基准或人工胜率 |
+| [common.py](scripts/common.py) | YAML、seed、LoRA、dtype、warmup、环境快照 | 未知配置字段直接报错 |
 
 每个配置和专题文档的详细职责、调用关系与推荐阅读顺序见 [工作区文件详解](docs/09-工作区文件详解.md)。
 
 <a id="environment"></a>
 ## 4. 环境和依赖
 
-训练计划使用 Linux、Python 3.11+、单张 CUDA NVIDIA GPU。4090 24GB 是文档目标配置，A100 40GB 是备选；实际显存和吞吐尚未实测。本地可以整理代码、数据和文档，并运行轻量检查。
+本轮实际使用 Linux、Python 3.11.11、单张 RTX 4090，可见显存 47.37 GiB。已记录两个阶段的分段耗时与吞吐口径；未采集峰值显存，因此不能据此保证普通 24GB 4090 或其他规格同样可运行。本地可整理数据、做轻量检查，并在独立分析环境重建报告。
 
 训练和推理使用独立环境，通过 merged 文件传递权重，降低 vLLM 与训练依赖冲突的影响。
 
@@ -180,6 +227,8 @@ Post-Training-Algorithm-Experiment/
 | numpy / pyyaml | `>=2.1` / 未锁定 |
 
 以 [requirements.train.txt](requirements.train.txt) 和 [requirements.gen.txt](requirements.gen.txt) 为准。这些是依赖声明，不等于已完成 CUDA 组合验证；范围与传递依赖仍需成功运行后锁定。旧专题文档中的安装片段可能是历史草案。
+
+**平台只提供 PyTorch 2.5.1 / CUDA 12.4.1 / Python 3.11 镜像时，可以保留该镜像。** 在数据盘单独建立虚拟环境，使用 [requirements.train.cu124.txt](requirements.train.cu124.txt) 的 PyTorch 2.6.0 + CUDA 12.4 / Transformers 4.56.2 / TRL 0.22.2 方案；不要与上表默认依赖混装。安装、GPU 检查及验证边界见 [CUDA 12.4 镜像适配](docs/11-CUDA12.4镜像适配.md)。镜像的预装版本与用户自行安装的训练环境是两件事；此方案不修改宿主机驱动。
 
 ```bash
 git clone https://github.com/gly66666666/Post-Training-Algorithm-Experiment.git
@@ -211,6 +260,14 @@ python -m pip freeze > env_gen.lock.txt
 <a id="quickstart"></a>
 ## 5. 本地检查与云端冒烟
 
+从零安装并执行中文 SFT→DPO 可运行 `bash start_cloud_cn.sh`；`bash start_cloud_cn.sh --check-only` 安装后只检查。云端已完成 CUDA 12.4 环境安装时，可运行 `bash scripts/run_cloud.sh` 自动检查并执行 SFT 第 2 步保存/恢复；加 `--with-dpo` 继续 DPO，加 `--check-only` 只检查。支持已有检查点恢复、完成结果验证及分步日志，见 [自动检查与云端批处理](docs/12-自动检查与云端批处理.md)。
+
+自动批处理已复核常见异常：中断/超时清理、检查点空文件与分片、只检查模式、状态不一致和最终 adapter 核对。默认使用清华 PyPI、上海交大 PyTorch cu124 与 HF-Mirror，可用 `--pypi-index`、`--torch-index`、`--hf-endpoint` 切换，仅影响本次子进程。历史批处理验收的 54 项标准库测试中 53 项通过、1 项 Linux 专用测试在 Windows 跳过；真实 CPU SFT/DPO 恢复参数差异均为 0。覆盖范围与人工处理边界见 [批处理手册](docs/12-自动检查与云端批处理.md)，证据见 [批处理验收 JSON](experiments/2026-10-16-cloud-batch-verification.json)。
+
+本次报告发布前，本地 60 项标准库测试中 59 项通过、1 项 Linux 专用测试跳过；实际服务器归档中的 55 项测试全部通过。分析脚本额外核对重复日志、恢复损失重构、小样本区间和数据/源文件摘要，详见 [本轮校验记录](experiments/2026-10-16-gpu-pilot/verification.json)。
+
+只重建分析报告无需 GPU：在独立 Python 环境安装 `requirements.analysis.txt`，再运行 `python scripts/analyze_gpu_pilot.py`。仓库内的小型证据足够重建图表，不需要下载原始权重。
+
 ### 5.1 本地轻量检查
 
 仅需 Python 3.11+，在仓库根运行：
@@ -219,7 +276,7 @@ python -m pip freeze > env_gen.lock.txt
 python scripts/00_check_repo.py
 ```
 
-检查 6 个 Python 文件、500 条 SFT、200 个偏好对、25 行实验计划；CI 使用同一入口。不下载模型、不调用 judge、不训练。
+检查 scripts/tests 语法、500 条 SFT、200 个偏好对、中文小数据 hash 与隔离、25 行实验计划；CI 使用同一入口，并运行标准库单元测试。不下载模型、不调用 judge、不训练。
 
 ### 5.2 安装依赖后的接口检查
 
@@ -240,7 +297,7 @@ python scripts/05_dpo.py --config configs/smoke_dpo.yaml
 
 DPO 依赖前一步的 `outputs/sft-smoke/merged`；不加 --merge 不会产生默认 DPO 所需目录。应验收进程正常完成、条数正确、实际监督文本和结束符合理、adapter/merged 可以保存并重新加载、DPO 指标可记录，再检查推理行为。
 
-固定 loss 起止值、mask 占比 0.3–0.6 或高偏好准确率不是通用成功标准。**当前没有发布 GPU 冒烟结果**；玩具 loss 下降不证明真实能力提高。
+固定 loss 起止值、mask 占比 0.3–0.6 或高偏好准确率不是通用成功标准。**本轮中文小集已完成真实 GPU 训练、恢复和导出检查**；完整 merged 重新加载与生成仍待验证，训练 loss 下降不证明真实能力提高。
 
 ### 5.4 正式命令与前置条件
 
@@ -260,7 +317,22 @@ python scripts/05_dpo.py --config configs/dpo_sigmoid_norm.yaml
 
 这三条是独立 DPO 实验，并非必须连续执行。当前缺少正式数据、采样、评分、配对、评测入口，不能一键复现正式全流程。
 
-训练入口支持 `--config`、`--data`、`--max_samples`、`--out_dir`、`--merge`。相对路径以运行时工作目录解析，请在仓库根运行；CLI 和 YAML 中的样本上限都会执行截取。详见 [脚本说明](scripts/README.md) 和 [上云手册](docs/08-上云操作手册.md)。
+训练入口支持 `--config`、`--data`、`--eval_data`、`--max_samples`、`--out_dir`、`--max_steps`、`--merge`、`--resume_from_checkpoint` 和验收用 `--stop_after_steps`。相对路径按当前工作目录解析，请在仓库根运行。恢复须保持数据、模板、模型来源与最终训练配置一致；见 [中文小数据与恢复验收](docs/10-中文小数据与恢复验收.md)。
+
+### 5.5 真实中文 pilot 与恢复
+
+仓库提供的小集可直接检查；缺少数据时先运行 `python scripts/00_prepare_mini_zh.py`，已有目录重建需指定新 --out_dir。
+
+```bash
+python scripts/00_validate_data.py --mini_dir data/mini_zh
+python scripts/00_check_template.py --data data/mini_zh/sft_train.jsonl --kind sft
+python scripts/01_sft.py --config configs/mini_zh_sft.yaml --merge
+python scripts/05_dpo.py --config configs/mini_zh_dpo.yaml --merge
+```
+
+训练中断后，在原命令中加入 `--resume_from_checkpoint latest`，或指定完整 checkpoint 路径。恢复读取权重、optimizer、scheduler、RNG 和 Trainer 状态；adapter 不是完整 checkpoint。首次建议按验收手册测试“总步数 4、在第 2 步停止、恢复至第 4 步”。
+
+独立生成验证为 24 题，最终测试另有 48 题。固定 greedy、max_new_tokens=64，报告自定义 normalized EM、字符 F1、结束原因及配对差值置信区间；命令和边界见验收手册，来源及规则标签见 [数据卡](data/mini_zh.md)。
 
 <a id="data"></a>
 ## 6. 数据格式与玩具统计
@@ -273,13 +345,13 @@ python scripts/05_dpo.py --config configs/dpo_sigmoid_norm.yaml
 
 这是格式示例，不是当前玩具文件的真实样本。messages 由 Trainer 套 chat template，避免重复渲染；多轮 assistant_only_loss 不自动等于只监督最后一轮。
 
-### 6.2 DPO 当前使用纯文本偏好对
+### 6.2 DPO 内部统一使用 conversational 偏好对
 
 ```json
-{"id":"pair-001","prompt":"只输出 JSON，包含 sum 字段，计算 17+25。","chosen":"{\"sum\":42}","rejected":"{\"sum\":43}","delta_score":3,"channel":"rule","category":"math-format"}
+{"id":"pair-001","prompt":[{"role":"user","content":"只输出 JSON，包含 sum 字段，计算 17+25。"}],"chosen":[{"role":"assistant","content":"{\"sum\":42}"}],"rejected":[{"role":"assistant","content":"{\"sum\":43}"}],"channel":"rule","category":"math-format"}
 ```
 
-示例只展示字段。正式文本必须按与 SFT/采样/评测一致的模板预处理，当前玩具文本没有对话边界。TRL 支持 conversational 偏好数据，但本项目长度统计直接对字符串调用 len，切换到消息列表前需要同步调整。
+示例只展示字段，不是实测数据。兼容旧玩具文件的字符串字段，入口会按角色封装为消息；不要提前渲染对话边界。SFT、DPO 与生成评测共用显式 Jinja 模板，长度分别统计答案字符与 tokenizer token。
 
 Trainer 仅收到 prompt/chosen/rejected；评分、ID、渠道和类别用于数据审计，当前不自动参与训练权重。
 
@@ -296,7 +368,7 @@ Trainer 仅收到 prompt/chosen/rejected；评分、ID、渠道和类别用于�
 <a id="sft"></a>
 ## 7. SFT 实现与参数
 
-`01_sft.py` 按顺序读取配置、固定 seed、保存环境、加载 tokenizer、读取数据、检查 messages、对首条样本进行 mask 自检、加载模型、构造 LoRA/SFTConfig、训练并保存。训练关闭 KV cache，配置启用 gradient checkpointing。
+`01_sft.py` 使用共享 setup：固定 seed、全量结构检查、统一 tokenizer、检查全部训练/验证 token 与 mask、核对运行 manifest，再加载模型和构造 SFTTrainer。初始化后检查实际 collator batch，再开始新训练或恢复。训练关闭 KV cache，配置启用 gradient checkpointing。
 
 | 参数 | 正式 SFT | 冒烟 SFT |
 |---|---|---|
@@ -309,7 +381,7 @@ Trainer 仅收到 prompt/chosen/rejected；评分、ID、渠道和类别用于�
 | packing / assistant_only_loss | false / true | 相同 |
 | 中间保存 | 每轮，最多 4 个 | 关闭，结束仍保存 adapter |
 
-单卡有效 batch=batch×累积。LoRA 覆盖 q/k/v/o 与 gate/up/down 投影。mask_report 包含 ok、ratio、token 数、监督文本开头和 note；自检发生在 Trainer 初始化之前，可能与 Trainer 内部替换后的训练模板不同，需要检查实际 labels 和结束标记。
+单卡有效 batch=batch×累积。LoRA 覆盖 q/k/v/o 与 gate/up/down 投影。mask_report 保存全量长度/监督统计，actual_batch_report 保存实际 collator 检查。assistant 内容与结束符位于 generation 标记内；EOS 为 `<|im_end|>`，pad 为 `<|endoftext|>`。无监督、停止符未监督或超长数据直接报错。
 
 `--merge` 导出完整权重及 tokenizer，用作后续采样和 DPO 起点。仅 adapter 导出需要原基座配合加载。
 
@@ -357,7 +429,7 @@ $$
 
 DPO+NLL 增加 chosen 监督项；sigmoid_norm 按长度归一化比较信号，仍依赖参考模型，不等于完整的 reference-free SimPO。β 与约束有关，也影响梯度，不能只凭参数变化断言最终效果单调。
 
-参考守卫只检查路径关键字，不验证真实权重来源；学习率>=1e-4 只告警。长度体检按字符写 pref_stats，比例>0.8 告警并非自动失败。save_frac 步数推断按单卡 batch/累积/epoch 估算，目前正式配置为 1 epoch。
+路径守卫只是提醒；run_manifest 还记录本地源模型文件 hash，远端模型解析为固定 commit。学习率>=1e-4 只告警。pref_stats 包含字符/token 长度及标签来源；save_frac 换算后的保存步数写入最终配置，目前只支持单进程。
 
 训练记录 loss、rewards/accuracies、rewards/margins、logps/chosen、logps/rejected。排序准确率不是基准能力分数；好答案相对占优也不保证其绝对概率上升，需结合生成与独立评测。
 
@@ -372,18 +444,21 @@ outputs/
 │   ├── adapter/                    # LoRA 参数
 │   ├── merged/                     # --merge 才有，含 tokenizer
 │   ├── env.json                    # Python、依赖、GPU、Git commit
-│   ├── mask_report.json            # 首条样本监督检查
-│   └── run_config.json             # CLI 和原始 YAML
+│   ├── mask_report.json            # 全量 token 与监督检查
+│   ├── actual_batch_report.json    # 实际 collator labels 检查
+│   ├── run_manifest.json           # 数据、模板、模型、最终参数
+│   └── run_config.json             # CLI、原始 YAML、最终参数与恢复路径
 └── dpo-beta010/
     ├── checkpoint-*/               # 中间训练保存
     ├── adapter/
     ├── merged/                     # --merge 才有
     ├── env.json
-    ├── pref_stats.json              # 条数与字符长度
+    ├── pref_stats.json              # 字符/token 长度及标签来源
+    ├── run_manifest.json
     └── run_config.json
 ```
 
-冒烟对应 sft-smoke/dpo-smoke，其他 loss 有独立目录。run_config 保存原始配置，不完整包含换算后的最终 Trainer 参数，需结合启动日志记录 warmup_steps 等。
+冒烟对应 sft-smoke/dpo-smoke，中文 pilot 对应 sft-mini-zh/dpo-mini-zh。run_config 包含换算后的最终训练参数；完整 checkpoint 保存 optimizer、scheduler、RNG、Trainer 状态及运行 manifest。train_metrics、trainer_log_history 记录过程；模型质量需独立验收。
 
 每次实验记录代码 commit、模型与数据 revision/hash、GPU/CUDA、完整依赖锁、seed、生成方式、judge 版本/rubric、耗时和实际费用。默认 report_to=[] 不自动上传 WandB/SwanLab，终端日志也需明确保存。
 
@@ -398,6 +473,8 @@ git rev-parse HEAD
 
 <a id="evaluation"></a>
 ## 11. 评测、结果与消融
+
+当前已实现中文 pilot 的 generate/score/compare：24 题生成验证、48 题最终测试，自定义 normalized EM / 字符 F1、按段落 bootstrap 与配对差值。它不是官方 CMRC scorer，也不能替代下表的通用评测计划。尚未发布 SFT/DPO 的真实能力结果；[已完成的 GPU 工程报告](experiments/2026-10-16-gpu-pilot/README.md) 分别列出训练信号和未测项目。
 
 | 维度 | 计划方法 | 要固定/记录的条件 |
 |---|---|---|
@@ -418,9 +495,9 @@ git rev-parse HEAD
 | 本项目 SFT | 未测 | 未测 | 未测 | 未测 | 基线 | 未测 |
 | 本项目 SFT+DPO | 未测 | 未测 | 未测 | 未测 | 未测 | 未测 |
 
-目前没有可以宣称的提升、失败结论、训练时长或实际成本。
+当前没有可宣称的能力提升或通用失败结论。真实 GPU 训练耗时与假设单价的费用估算已发布在实验报告中；实际账单仍未采集，上表能力指标仍为“未测”。
 
-[ablation.csv](results/ablation.csv) 有 25 行计划，覆盖 β、规模、分差、loss、噪声、rank、学习率、来源、长度、mask 和迭代 DPO；并非每一行已有可运行 YAML，目前只有 6 份配置。
+[ablation.csv](results/ablation.csv) 有 25 行计划，覆盖 β、规模、分差、loss、噪声、rank、学习率、来源、长度、mask 和迭代 DPO；并非每一行已有可运行 YAML，目前有 8 份训练配置。
 
 每次尽量只改一个因素，固定 SFT 起点、评测、seed 和解码。分差改变会改变数据量；来源比较需控制数量、类别和长度。badcase 保留问题、双方输出、理由、标签和频次，分析事实错误、过度拒答、长度膨胀、重复、格式/推理退化等实际出现的现象。
 
@@ -431,11 +508,11 @@ git rev-parse HEAD
 
 | 已知边界 | 当前处理和下一步 |
 |---|---|
-| 无 GPU/基准报告 | 云端冒烟后归档日志，正式评测后填写结果 |
+| GPU 工程报告已发布，基准结果缺失 | 先完成 Base/SFT/DPO 同条件生成验证，再报告质量分数 |
 | 玩具数据不具备正式语义质量 | 仅检查链路，构建并抽检真实数据 |
-| SFT 与纯文本 DPO 模板不同 | 正式数据统一格式，多轮长度统计需调整 |
-| mask 仅首条、早于 Trainer 初始化 | 补实际 batch labels、结束符与全量统计 |
-| 未知字段告警过滤 | 正式运行先做接口校验，不能静默忽略 |
+| 中文小集范围有限 | 真实阅读理解题、规则偏好；不能代表通用能力或人工偏好 |
+| 模板与 GPU 实际监督已检查，生成行为仍需验收 | 用 merged 重新加载，检查自由生成和 EOS 停止 |
+| 未知字段直接失败 | 先运行 API 校验，按当前依赖修正配置 |
 | warmup 和 checkpoint 推断按单卡 | 多卡需要重新计算；原始 config 不等于最终参数 |
 | dtype 由入口签名探测 | 通用签名可能不足以判断，加载时核对真实 dtype |
 | 参考来源按路径判断 | 记录 SFT merged 来源和 hash |
@@ -453,15 +530,16 @@ OOM 时降低 batch/长度并按需增加累积；不停输出时检查结束符
 | 阶段 | 优先工作 | 进入下一阶段的验收条件 |
 |---|---|---|
 | 本地准备 | 统一模板与结束符，抽检真实小数据，确定验证/测试划分和评分标准 | 数据语义、监督方案和评测边界明确 |
-| GPU 工程冒烟 | 玩具 SFT → 合并 → DPO → 重新加载与生成 | 实际 batch labels 正确，产物可加载，生成能合理停止 |
+| GPU 工程验收 | 中文小集 SFT→DPO 的训练/恢复/导出已完成；补 merged 重新加载与生成 | 结构检查之外，实际生成能合理停止 |
 | 小型真实闭环 | 数千条真实 SFT、数百对真实偏好、独立评测 | 生成第一张真实结果表，记录错误案例、耗时和费用 |
 | 主实验与优先消融 | 按预算扩大数据，先比较 β、数据量、分差和长度控制 | 固定 SFT 起点，数据与评测可追溯，主要结论有统计支持 |
 | 拓展实验 | 按结果选择噪声、来源、损失变体和迭代 DPO | 有明确假设、对照和资源预算 |
 
-当前训练入口尚未接入 `resume_from_checkpoint`，长任务前需补齐并验证恢复流程；存在 checkpoint 不等于重跑命令会自动续训。采样和 judge 也需缓存、失败重试和断点续跑，减少重复计算及 API 开销。
+训练入口已接入 `resume_from_checkpoint`，校验完整状态与运行契约；需显式传参，不会自动续训。生成评测支持匹配元数据后的逐题续跑。详见 [中文小数据与恢复验收](docs/10-中文小数据与恢复验收.md)；未来采样和 judge 仍需缓存与失败重试。
 
-- [ ] 构建真实 SFT 数据、过滤统计和数据卡。
-- [ ] 完成云端接口检查、玩具 GPU 冒烟与重新加载。
+- [x] 准备真实中文 pilot、分组隔离、来源和数据卡；正式主实验数据仍待扩充。
+- [x] 完成中文小集 GPU 接口检查、两阶段训练、第 2→16 步恢复与导出结构检查。
+- [ ] 完成 merged 重新加载与 Base/SFT/DPO 同条件生成评测。
 - [ ] 实现采样、规则校验、judge 缓存/复评及偏好配对。
 - [ ] 实现客观评测、双向 judge、统计和 checkpoint 选择。
 - [ ] 完成主实验与 β/数据量/长度优先消融。
@@ -494,7 +572,7 @@ OOM 时降低 batch/长度并按需增加累积；不停输出时检查结束符
 <a id="git"></a>
 ## 13. Git 管理与协作
 
-.gitignore 保留代码、配置、文档、结果和两个小型玩具数据，排除 outputs、权重、正式/采样数据、环境、日志、凭据与本地工具记录。.gitattributes 统一文本为 LF；figures/.gitkeep 保留空图表目录。轻量 CI 在 main push、PR 和手工触发时运行，不安装训练栈、不调用 API。
+.gitignore 保留代码、配置、文档、结果、玩具数据和带归因/许可的中文 pilot；排除 outputs、权重、源缓存、正式/采样大数据、环境、日志和凭据。.gitattributes 统一 LF；轻量 CI 运行标准库完整性与单元测试，不安装训练栈、不调用 API。
 
 ```bash
 git status
@@ -528,8 +606,12 @@ git push -u origin feat/preference-pipeline
 | [06 消融与日志](docs/06-消融矩阵与实验日志.md) | 优先级、压力测试和日志模板 |
 | [07 产出与问答](docs/07-产出包装与面试Q&A.md) | 简历/报告模板和算法追问，示例不是实绩 |
 | [08 上云手册](docs/08-上云操作手册.md) | 克隆、依赖、模型下载、校验和冒烟 |
+| [11 CUDA 12.4 镜像适配](docs/11-CUDA12.4镜像适配.md) | 仅有 PyTorch 2.5.1 镜像时的独立环境、版本和验收 |
 | [09 文件详解](docs/09-工作区文件详解.md) | 每个文件职责、依赖、阅读顺序与 Git 范围 |
+| [10 中文小数据与恢复验收](docs/10-中文小数据与恢复验收.md) | 真实中文数据、显式模板、评测协议、完整恢复及验收命令 |
 | [实验记录约定](experiments/README.md) | EXP/NEG 命名和运行归档 |
+| [真实 GPU 实验报告](experiments/2026-10-16-gpu-pilot/README.md) | 中文 SFT/DPO 训练、恢复、指标口径、图表、复现与下一步 |
+| [自动批处理手册](docs/12-自动检查与云端批处理.md) | 国内源安装、一键训练、日志、错误处理和恢复 |
 
 - [DPO 原论文](https://arxiv.org/abs/2305.18290)
 - [LoRA 原论文](https://arxiv.org/abs/2106.09685)

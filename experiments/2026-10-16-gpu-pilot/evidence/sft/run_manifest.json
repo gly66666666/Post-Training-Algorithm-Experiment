@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "stage": "sft",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "data_sha256": "e518b4a0518d3a29e945bb653ac5359d29d43f38d6cee17d4d02335c4bbf4914",
+  "n_samples": 128,
+  "template": {
+    "template_sha256": "3d43167ba9a9965d4e14e536a682757e7242cdff21bded8c8ff26269e203e2fa",
+    "eos_token": "<|im_end|>",
+    "pad_token": "<|endoftext|>",
+    "template_path": "templates/qwen_chat.jinja"
+  },
+  "peft": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "effective_training": {
+    "max_length": 1536,
+    "packing": false,
+    "assistant_only_loss": true,
+    "dataset_num_proc": null,
+    "bf16": true,
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 4,
+    "num_train_epochs": 1,
+    "learning_rate": 0.0001,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.03,
+    "gradient_checkpointing": true,
+    "logging_steps": 1,
+    "eval_strategy": "steps",
+    "eval_steps": 8,
+    "per_device_eval_batch_size": 1,
+    "save_strategy": "steps",
+    "save_steps": 8,
+    "save_total_limit": 3,
+    "report_to": [],
+    "seed": 42,
+    "data_seed": 42,
+    "save_only_model": false,
+    "eos_token": "<|im_end|>"
+  },
+  "seed": 42,
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "transformers": "4.56.2",
+    "trl": "0.22.2",
+    "peft": "0.17.1",
+    "accelerate": "1.10.1",
+    "datasets": "3.6.0"
+  },
+  "tokenization_contract": "explicit_qwen_no_truncation_v2",
+  "validation_sha256": "059dc45ee6533042f638bbd990852fceff3e5be9bfbc5384c3f4ceb79218c7e1",
+  "model_dtype": "bfloat16",
+  "attention": "sdpa",
+  "model_files": null
+}

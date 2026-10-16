@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import glob
+import argparse
 import inspect
 import sys
 from pathlib import Path
@@ -52,6 +53,9 @@ def lint_section(cfg_cls, section: dict, where: str) -> list[str]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", action="append", help="Check a specific YAML; repeat for multiple files")
+    options = parser.parse_args()
     print("=" * 60)
     print("版本")
     print("=" * 60)
@@ -80,9 +84,10 @@ def main() -> int:
     print("=" * 60)
     print("2) configs/*.yaml 字段校验")
     print("=" * 60)
-    files = sorted(glob.glob("configs/*.yaml"))
+    files = options.config or sorted(glob.glob("configs/*.yaml"))
     if not files:
         print("  没找到 configs/*.yaml（请在本仓库根目录运行）")
+        fail += 1
     for path in files:
         cfg = load_yaml(path)
         is_dpo = "dpo" in cfg
@@ -101,6 +106,9 @@ def main() -> int:
 
         # 真正实例化一次，触发 dataclass 的 __post_init__ 校验
         try:
+            if is_dpo:
+                from dpo_compat import validate_dpo_loss
+                validate_dpo_loss(section)
             kw = {k: v for k, v in section.items() if k in cls.__dataclass_fields__ or k in HANDLED}
             kw = resolve_warmup(cls, kw, n_samples=1000)   # v5 起要把 ratio 换成 steps
             if not torch.cuda.is_available():
@@ -127,7 +135,7 @@ def main() -> int:
     has = "return_assistant_tokens_mask" in params
     print(f"{OK if has else BAD} 支持：{has}")
     if not has:
-        print("       01_sft.py 的 mask 自检会降级跳过，不影响训练，但少了一道校验")
+        print("       严格 mask 校验需要此接口；请修复版本后再训练")
         fail += 1
 
     print()
@@ -146,7 +154,7 @@ def main() -> int:
 
     print()
     print("=" * 60)
-    print("结论：" + ("全部通过，可以上云跑冒烟" if fail == 0 else f"发现 {fail} 处问题，先修再上云"))
+    print("结论：" + ("接口通过；仍需 tokenizer 模板检查和真实训练验收" if fail == 0 else f"发现 {fail} 处问题，先修再上云"))
     print("=" * 60)
     return 1 if fail else 0
 
