@@ -21,3 +21,7 @@ jobs:
         run: python scripts/00_check_repo.py
       - name: Test data contracts, evaluation and checkpoint guards
         run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Validate next-session Linux launcher without GPU or network
+        run: |
+          bash -n start_next_session.sh
+          bash start_next_session.sh --plan-only

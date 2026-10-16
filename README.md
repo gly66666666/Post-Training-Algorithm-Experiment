@@ -25,6 +25,12 @@
 
 2026-10-16 补充 CUDA 12.4 独立依赖方案：保留平台 PyTorch 2.5.1 镜像，在虚拟环境安装 PyTorch 2.6.0 与配套训练库。本地 CPU 直接运行生产入口的 SFT/DPO 恢复对照均通过；同时检查旧版 TRL 的 prompt 截断、额外 EOS 和不支持的消融，详见 [适配验收记录](experiments/2026-10-16-cu124-compatibility.md)。真实 Linux GPU 两阶段运行与恢复已通过，本轮实际环境和边界见 [GPU 实验报告](experiments/2026-10-16-gpu-pilot/README.md)；此前 CPU 参数差异为 0 的证据不等于 GPU 连续/恢复等价性实验。
 
+**下一次完整会话已准备（2026-10-17）：** [明早操作手册](docs/13-next-session.md) · [本地审核结果](results/next-session-preparation/data-audit.json) · [语义问题与预声明口径](results/next-session-preparation/assistant-review-notes.md) · [准备验收记录](experiments/2026-10-17-next-session-preparation.json)。这些是已完成的本地准备；下面四组新 GPU 实验及独立生成分数仍待执行。
+
+`bash start_next_session.sh` 默认在一次租机会话中依次完成 **原三模型评测 → 四组 DPO 训练对照 → 七模型统一比较 → 128 条训练候选采样 → 完整报告与快速结果备份**。复用已有环境、模型和缓存，避免反复安装；同一模型的已有预测通过契约检查后复用。先在本机双击 `prepare_local.cmd`，服务器的旧模型路径与备份恢复两种用法见操作手册。
+
+本地全量来源/答案位置核验已覆盖 296 条；另外准备两组各 60 对、共享 56 对的数据对照。数据清洗与 3 道验证题的答案口径来自 AI 初审，原始六份数据保持冻结、原始主指标保留。48 道最终测试默认不执行。新增训练日志记录分段实际样本/步数/token，服务器默认 90 分钟流程时限并保存失败进度；该时限不等于控制台自动关机。
+
 仓库：[gly66666666/Post-Training-Algorithm-Experiment](https://github.com/gly66666666/Post-Training-Algorithm-Experiment)
 
 ## 阅读导航
@@ -144,6 +150,8 @@ Post-Training-Algorithm-Experiment/
 ├── requirements.gen.txt              # 采样/评测依赖声明
 ├── requirements.analysis.txt         # CPU 报告重建：numpy / matplotlib / Markdown
 ├── start_cloud_cn.sh                 # 国内源环境安装与中文训练入口
+├── start_next_session.sh             # 一次完成评测、训练对照、候选与报告
+├── prepare_local.cmd                 # Windows 本地只检查批处理
 ├── configs/
 │   ├── smoke_sft.yaml                # 500 条玩具 SFT
 │   ├── smoke_dpo.yaml                # 200 对玩具 DPO
@@ -152,7 +160,10 @@ Post-Training-Algorithm-Experiment/
 │   ├── dpo_rpo.yaml                  # DPO + chosen NLL
 │   ├── dpo_sigmoid_norm.yaml         # 长度归一化对照
 │   ├── mini_zh_sft.yaml              # 中文真实小数据 SFT
-│   └── mini_zh_dpo.yaml              # 中文规则偏好 DPO
+│   ├── mini_zh_dpo.yaml              # 中文规则偏好 DPO
+│   ├── next_session.json             # 三模型固定生成评测计划
+│   ├── eval_answer_review.json       # 预声明辅助答案口径
+│   └── next_dpo_*.yaml               # 四组下一轮训练对照
 ├── scripts/
 │   ├── 00_check_repo.py              # 无训练依赖的仓库检查
 │   ├── 00_lint_config.py             # 真实 Trainer/Config API 检查
@@ -178,7 +189,8 @@ Post-Training-Algorithm-Experiment/
 │   ├── toy_sft.jsonl
 │   ├── toy_pref.jsonl
 │   ├── mini_zh.md                    # 来源、许可、标签和用途
-│   └── mini_zh/                      # 六份真实小数据、manifest、许可
+│   ├── mini_zh/                      # 六份真实小数据、manifest、许可
+│   └── mini_zh_ablation/             # 两组各 60 对的等量数据对照
 ├── templates/qwen_chat.jinja          # 训练与评测共用模板
 ├── tests/                            # 单元测试与可选 CPU 训练恢复验收
 ├── docs/
@@ -191,11 +203,16 @@ Post-Training-Algorithm-Experiment/
 │   ├── 07-产出包装与面试Q&A.md
 │   ├── 08-上云操作手册.md
 │   ├── 09-工作区文件详解.md
-│   └── 10-中文小数据与恢复验收.md
+│   ├── 10-中文小数据与恢复验收.md
+│   ├── 11-CUDA12.4镜像适配.md
+│   ├── 12-自动检查与云端批处理.md
+│   └── 13-next-session.md            # 明天一次租机的完整操作手册
 ├── experiments/README.md             # 实验命名和日志约定
 ├── experiments/2026-10-16-gpu-pilot/  # 已完成报告、HTML、脱敏证据和验收记录
 ├── results/2026-10-16-gpu-pilot/      # 实测 JSON / CSV，与计划表分开
 ├── figures/2026-10-16-gpu-pilot/      # 7 组真实结果 PNG / SVG
+├── results/next-session-preparation/ # 本地审核、风险说明与 80 对复核表
+├── experiments/2026-10-17-next-session-preparation.json # 新入口本地验收
 ├── results/ablation.csv               # 25 个计划实验，指标待填写
 └── figures/.gitkeep                   # 保留图表目录
 ```
@@ -203,7 +220,7 @@ Post-Training-Algorithm-Experiment/
 | 脚本 | 具体行为 | 边界 |
 |---|---|---|
 | [00_check_repo.py](scripts/00_check_repo.py) | AST 检查、JSONL 结构、字符长度、CSV 列数与唯一 ID | 不导入 torch，不判断答案语义 |
-| [00_lint_config.py](scripts/00_lint_config.py) | 打印版本；检查 Trainer 参数、8 份 dataclass 配置、tokenizer mask API 和 LoRA 类型 | 不保证模型模板或 GPU 可用 |
+| [00_lint_config.py](scripts/00_lint_config.py) | 打印版本；检查 Trainer 参数、12 份 dataclass 配置、tokenizer mask API 和 LoRA 类型 | 不保证模型模板或 GPU 可用 |
 | [00_make_toy.py](scripts/00_make_toy.py) | seed=42，写 500 条 SFT 和 200 个偏好对 | 重跑覆盖两个玩具文件 |
 | [01_sft.py](scripts/01_sft.py) | 全量数据/token/mask → 实际 batch → SFTTrainer → 恢复/导出 | 失败即停止；只支持单进程 |
 | [05_dpo.py](scripts/05_dpo.py) | conversational 偏好 → 字符/token 报告 → DPOTrainer → 恢复/导出 | delta_score 不自动加权，标签来源需另行审计 |
@@ -497,7 +514,7 @@ git rev-parse HEAD
 
 当前没有可宣称的能力提升或通用失败结论。真实 GPU 训练耗时与假设单价的费用估算已发布在实验报告中；实际账单仍未采集，上表能力指标仍为“未测”。
 
-[ablation.csv](results/ablation.csv) 有 25 行计划，覆盖 β、规模、分差、loss、噪声、rank、学习率、来源、长度、mask 和迭代 DPO；并非每一行已有可运行 YAML，目前有 8 份训练配置。
+[ablation.csv](results/ablation.csv) 有 25 行计划，覆盖 β、规模、分差、loss、噪声、rank、学习率、来源、长度、mask 和迭代 DPO；并非每一行已有可运行 YAML，目前有 12 份训练配置，其中新增 4 份为下一轮预声明对照。
 
 每次尽量只改一个因素，固定 SFT 起点、评测、seed 和解码。分差改变会改变数据量；来源比较需控制数量、类别和长度。badcase 保留问题、双方输出、理由、标签和频次，分析事实错误、过度拒答、长度膨胀、重复、格式/推理退化等实际出现的现象。
 
@@ -611,6 +628,7 @@ git push -u origin feat/preference-pipeline
 | [10 中文小数据与恢复验收](docs/10-中文小数据与恢复验收.md) | 真实中文数据、显式模板、评测协议、完整恢复及验收命令 |
 | [实验记录约定](experiments/README.md) | EXP/NEG 命名和运行归档 |
 | [真实 GPU 实验报告](experiments/2026-10-16-gpu-pilot/README.md) | 中文 SFT/DPO 训练、恢复、指标口径、图表、复现与下一步 |
+| [下一次完整租机会话](docs/13-next-session.md) | 一次执行评测、四组训练、七模型对照、候选采样与备份 |
 | [自动批处理手册](docs/12-自动检查与云端批处理.md) | 国内源安装、一键训练、日志、错误处理和恢复 |
 
 - [DPO 原论文](https://arxiv.org/abs/2305.18290)

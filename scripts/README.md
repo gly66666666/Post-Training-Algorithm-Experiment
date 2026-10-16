@@ -37,7 +37,7 @@ python scripts/00_check_template.py --data data/mini_zh/sft_train.jsonl --kind s
 python scripts/00_check_template.py --data data/mini_zh/pref_train.jsonl --kind preference --report outputs/pref-template-check.json
 ```
 
-接口检查覆盖 8 份 Config；模板检查只需 tokenizer、不加载模型权重。SFT/DPO/生成共用 templates/qwen_chat.jinja，监督 assistant 内容和结束符，EOS=<|im_end|>、pad=<|endoftext|>。未知配置键、无监督或超长数据直接报错。
+接口检查覆盖 12 份 Config；模板检查只需 tokenizer、不加载模型权重。SFT/DPO/生成共用 templates/qwen_chat.jinja，监督 assistant 内容和结束符，EOS=<|im_end|>、pad=<|endoftext|>。未知配置键、无监督或超长数据直接报错。
 
 ## 3. 冒烟与中文 pilot
 
@@ -113,3 +113,21 @@ python scripts/analyze_gpu_pilot.py
 ```
 
 小型证据已在 `experiments/2026-10-16-gpu-pilot/evidence/`，图表与汇总分别写入同名的 `figures/` 和 `results/` 子目录。原始权重、环境、完整检查点和压缩包不进入 Git。若需要从原 ZIP 重建证据，先确认文件下载结束，再运行 `python scripts/prepare_gpu_pilot_evidence.py /path/to/backup.zip --output experiments/2026-10-16-gpu-pilot/evidence`；会完整读取备份进行 CRC，耗时取决于磁盘速度。
+
+## 9. 下一次完整服务器会话
+
+先阅读 [明早操作手册](../docs/13-next-session.md)。`bash start_next_session.sh --check-only` 只做离线检查，`bash start_next_session.sh --plan-only` 打印计划；默认实际入口 `bash start_next_session.sh` 一次运行评测、四组 DPO 训练、七模型对照、训练集候选采样和快速备份。旧模型/环境/缓存可显式复用，或通过 `--archive` 精确恢复原 merged 文件。最终测试默认不执行。
+
+| 新文件 | 职责 |
+|---|---|
+| prepare_next_session.py | 296 条来源/答案位置/摘要核验，80 对审阅表，两组等量数据对照，小源码包 |
+| run_next_session.py | 单次环境准备、任务顺序、会话时限、日志、恢复、报告与备份 |
+| eval_suite.py | 三模型/七模型同条件生成、缓存契约、主/辅助评分、配对比较、CSV/图表/HTML |
+| observed_entry.py / experiment_telemetry.py | 原生产入口的可选观察层；实际训练行数/步数/token、分段 loss、进程峰值与来源记录 |
+| build_preference_candidates.py | 训练集逐题固定 seed 采样，断点续跑，产生待审候选，不自动生成获批偏好标签 |
+| report_next_session.py | 实际训练与生成证据的统一中文报告、训练对照图、阶段耗时和机器汇总 |
+| restore_experiment.py | 只恢复两份原始 merged，审查 ZIP 路径、清单、CRC，保留冲突文件 |
+| backup_run.py | 默认快速小结果 ZIP；显式选择目录时保留完整恢复状态 |
+| tests/check_next_session_cpu.py | 真实 Trainer + 微型随机 CPU 模型，验证观察、恢复、生成、缓存、采样；不代表 1.5B 质量 |
+
+已发布的 2026-10-16 报告继续使用原始训练来源摘要；新增观察层没有改写原 SFT/DPO 核心入口或历史证据。新实验使用独立目录和配置。

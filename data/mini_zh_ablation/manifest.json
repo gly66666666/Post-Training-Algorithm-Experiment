@@ -1,0 +1,30 @@
+{
+  "source_sha256": "86aff0c617d46651bfc1091389c151781c6724edb90c8399bc00e9ef9165e456",
+  "source_rows": 64,
+  "files": {
+    "pref_filtered60.jsonl": {
+      "rows": 60,
+      "sha256": "a5c784ce838906333645422ff27c084c4a1e72bf6c1fda15587e9d50071ae614"
+    },
+    "pref_control60.jsonl": {
+      "rows": 60,
+      "sha256": "8c7e87ddaffdb1c750cf1f46d22ad4224ba1c5a98b7d9833f82685693eb8bee3"
+    }
+  },
+  "excluded_ambiguous_ids": [
+    "cmrc2018-TRAIN_2054_QUERY_0",
+    "cmrc2018-TRAIN_2663_QUERY_0",
+    "cmrc2018-TRAIN_2038_QUERY_1",
+    "cmrc2018-TRAIN_2424_QUERY_3"
+  ],
+  "equal_size_control_excluded_ids": [
+    "cmrc2018-TRAIN_1722_QUERY_0",
+    "cmrc2018-TRAIN_2053_QUERY_1",
+    "cmrc2018-TRAIN_3715_QUERY_1",
+    "cmrc2018-TRAIN_40_QUERY_0"
+  ],
+  "shared_pairs": 56,
+  "optimizer_steps_at_effective_batch_4": 15,
+  "scope": "Assistant context review identified potentially valid/partial/ambiguous negatives. Candidate filtering, not human-approved preferences. Compare two 60-pair sets; do not attribute 60-vs-64 differences solely to quality.",
+  "labels": "Original rule_constructed answers preserved; frozen six datasets unchanged"
+}

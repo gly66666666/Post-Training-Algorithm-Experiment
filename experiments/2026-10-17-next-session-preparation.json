@@ -1,0 +1,154 @@
+{
+  "date": "2026-10-17",
+  "scope": "Completed local preparation and tiny CPU engineering checks; all new real 1.5B GPU experiments remain pending",
+  "local_tests": {
+    "total": 81,
+    "passed": 80,
+    "skipped": 1,
+    "reason": "Linux-only child process test skipped on Windows",
+    "source": "Independent source-bundle check-only execution, including package regression tests"
+  },
+  "python_syntax_files": 38,
+  "config_api_checks": {
+    "new_dpo_configs": 4,
+    "torch": "2.6.0+cpu",
+    "transformers": "4.56.2",
+    "trl": "0.22.2",
+    "peft": "0.17.1",
+    "passed": true
+  },
+  "cpu_integration": {
+    "scope": "Tiny RANDOM CPU models and synthetic two-row QA; engineering only, no real 1.5B quality scores",
+    "training_recovery": {
+      "sft": {
+        "segments": 2,
+        "gradient_accumulation_steps": 2,
+        "executed_optimizer_steps": [
+          2,
+          2
+        ],
+        "processed_examples": [
+          4,
+          4
+        ],
+        "returned_step_loss_matches_segment_reconstruction": true,
+        "sft_supervised_tokens": 56
+      },
+      "dpo": {
+        "segments": 2,
+        "gradient_accumulation_steps": 2,
+        "executed_optimizer_steps": [
+          2,
+          2
+        ],
+        "processed_examples": [
+          4,
+          4
+        ],
+        "returned_step_loss_matches_segment_reconstruction": true,
+        "sft_supervised_tokens": 0
+      }
+    },
+    "generation_models": 3,
+    "rows_per_model": 2,
+    "repeated_run_prediction_rows_unchanged": true,
+    "cross_suite_cache_bytes_identical": true,
+    "sampled_training_candidates": 4,
+    "candidate_rerun_did_not_duplicate": true,
+    "report_files_present": true
+  },
+  "launchers": {
+    "windows_cmd_executed_exit": 0,
+    "bash_syntax_passed": true,
+    "bash_plan_only_executed_exit": 0,
+    "check_only_installs_or_trains": false
+  },
+  "data_audit": {
+    "schema_version": 1,
+    "scope": "Automated provenance/span/hash/isolation audit; not human semantic preference approval",
+    "source_blob_verification": true,
+    "counts": {
+      "records": 296,
+      "source_verified_records": 296,
+      "preference_pairs": 80,
+      "length_ratio_ge_2": 13,
+      "possible_answer_type_shortcut": 2,
+      "long_gold": 4,
+      "multiple_gold_aliases": 2
+    },
+    "split_counts": {
+      "pref_train.jsonl": 64,
+      "sft_train.jsonl": 128,
+      "pref_validation.jsonl": 16,
+      "sft_validation.jsonl": 16,
+      "eval_validation.jsonl": 24,
+      "eval_test.jsonl": 48
+    },
+    "all_six_data_hashes_unchanged": true,
+    "training_preference": {
+      "n": 64,
+      "chosen_mean_characters": 13.015625,
+      "rejected_mean_characters": 13.625,
+      "flagged_pairs": 15
+    },
+    "semantic_review": "80 rule-labelled pairs exported for review; automatic flags do not invalidate labels",
+    "final_test": "48 rows structurally checked only; no predictions, checkpoint selection or tuning"
+  },
+  "data_controls": {
+    "filtered_pairs": 60,
+    "equal_size_control_pairs": 60,
+    "shared_pairs": 56,
+    "updates_each": 15,
+    "labels": "Rule-constructed with AI-assisted candidate filtering; not human-approved"
+  },
+  "original_archive_preflight": {
+    "selected_merged_members": 20,
+    "selected_bytes": 6206690812,
+    "original_model_identities_match_published_inventory": true,
+    "selected_crc_during_real_restore": "Pending server execution; this local preflight checks directory/manifest/identity only"
+  },
+  "report_checks": {
+    "actual_tiny_cpu_results_used_for_smoke": true,
+    "png_svg_generated": true,
+    "real_model_quality_numbers_published": false,
+    "offline_html_images_embedded_and_loaded": 2,
+    "offline_html_tables": 2,
+    "horizontal_overflow": false,
+    "visual_inspection": "Passed on tiny synthetic CPU results; preview is not published as a real model result"
+  },
+  "planned_gpu_session": {
+    "default_task": "full",
+    "baseline_models": 3,
+    "new_dpo_training_controls": 4,
+    "models_compared": 7,
+    "validation_questions_per_model": 24,
+    "additional_predictions_after_reuse": 96,
+    "training_candidate_samples": 128,
+    "max_session_minutes": 90,
+    "auto_shutdown": false
+  },
+  "not_executed": [
+    "Actual 1.5B independent generation",
+    "Four real GPU DPO controls",
+    "Real 128-sample candidate generation",
+    "48-question final test",
+    "Peak VRAM measurement on new session",
+    "Actual billing"
+  ],
+  "original_training_sources_modified": false,
+  "source_bundle": {
+    "preflight_zip_crc_passed": true,
+    "extracted_project_first_check_only": "passed",
+    "extracted_project_repeated_check_only": "passed",
+    "missing_dependency_regression_test": true,
+    "contains_models": false
+  },
+  "publication_audit": {
+    "repository_files_checked": 165,
+    "local_links_checked": 60,
+    "sensitive_findings": 0,
+    "unexpected_large_files": 0,
+    "original_training_source_hashes_unchanged": 41,
+    "original_training_index_hashes_unchanged": 41
+  }
+}

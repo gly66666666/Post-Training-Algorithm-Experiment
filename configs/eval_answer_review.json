@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "data_sha256": "fa71649f18b98a1f45465530c862bc0ce034d6ca8e3274fb976957b873c9856d",
+  "scope": "Predeclared AI-assisted answer review, not human approval or official CMRC correction. Secondary metrics only; original primary metrics retained. No final-test changes.",
+  "changes": {
+    "cmrc2018-DEV_1878_QUERY_0": {
+      "reviewed": [
+        "广州市和番禺区共建共管"
+      ],
+      "reason": "问题询问管理体制；全日制描述办学形式，与材料中实行的体制不对应。",
+      "context_quote": "实行广州市和番禺区共建共管的体制。",
+      "original": [
+        "广州市和番禺区共建共管",
+        "全日制"
+      ]
+    },
+    "cmrc2018-DEV_198_QUERY_0": {
+      "reviewed": [
+        "兽脚亚目阿贝力龙科",
+        "阿贝力龙科"
+      ],
+      "reason": "问题只询问科；允许省略更高分类阶元。",
+      "context_quote": "属于兽脚亚目阿贝力龙科",
+      "original": [
+        "兽脚亚目阿贝力龙科"
+      ]
+    },
+    "cmrc2018-DEV_541_QUERY_0": {
+      "reviewed": [
+        "晋朝敦煌人",
+        "敦煌",
+        "敦煌人"
+      ],
+      "reason": "籍贯问题允许只输出地点，与最短答案指令一致。",
+      "context_quote": "字幼安，晋朝敦煌人。",
+      "original": [
+        "晋朝敦煌人"
+      ]
+    }
+  }
+}

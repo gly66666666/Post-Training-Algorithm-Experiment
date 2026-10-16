@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "split": "validation",
+  "data": "data/mini_zh/eval_validation.jsonl",
+  "seed": 42,
+  "max_new_tokens": 64,
+  "max_input_tokens": 1536,
+  "bootstrap": 2000,
+  "models": [
+    {
+      "label": "base",
+      "model": "Qwen/Qwen2.5-1.5B",
+      "remote": true,
+      "revision": "8faed761d45a263340a0528343f099c05c9a4323"
+    },
+    {
+      "label": "sft",
+      "model": "outputs/sft-mini-zh/merged",
+      "remote": false
+    },
+    {
+      "label": "dpo",
+      "model": "outputs/dpo-mini-zh/merged",
+      "remote": false
+    }
+  ],
+  "comparisons": [
+    [
+      "base",
+      "sft"
+    ],
+    [
+      "sft",
+      "dpo"
+    ]
+  ],
+  "scope": "Evaluate already-trained models; final test requires explicit --final-test; synthetic fixtures are tests only"
+}

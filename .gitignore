@@ -64,3 +64,9 @@ runs/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Small predeclared data controls, derived from the licensed frozen pilot.
+!data/mini_zh_ablation/
+!data/mini_zh_ablation/*.jsonl
+!data/mini_zh_ablation/manifest.json
+!data/mini_zh_ablation/README.md

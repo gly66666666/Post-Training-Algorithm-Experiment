@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "Automated provenance/span/hash/isolation audit; not human semantic preference approval",
+  "source_blob_verification": true,
+  "counts": {
+    "records": 296,
+    "source_verified_records": 296,
+    "preference_pairs": 80,
+    "length_ratio_ge_2": 13,
+    "possible_answer_type_shortcut": 2,
+    "long_gold": 4,
+    "multiple_gold_aliases": 2
+  },
+  "split_counts": {
+    "pref_train.jsonl": 64,
+    "sft_train.jsonl": 128,
+    "pref_validation.jsonl": 16,
+    "sft_validation.jsonl": 16,
+    "eval_validation.jsonl": 24,
+    "eval_test.jsonl": 48
+  },
+  "all_six_data_hashes_unchanged": true,
+  "training_preference": {
+    "n": 64,
+    "chosen_mean_characters": 13.015625,
+    "rejected_mean_characters": 13.625,
+    "flagged_pairs": 15
+  },
+  "semantic_review": "80 rule-labelled pairs exported for review; automatic flags do not invalidate labels",
+  "final_test": "48 rows structurally checked only; no predictions, checkpoint selection or tuning"
+}
