@@ -39,7 +39,7 @@
 
 本机双击 `prepare_local.cmd`。服务器执行 **`bash start_reading_cloud.sh`**（`bash start_next_session.sh`、`bash start_cloud_cn.sh` 默认同样进入扩容版），一次完成：国内源安装/复用环境 → 新训 3072 条 SFT → 同一起点的三组 1536 对 DPO 对照 → 五模型各 256 题生成评测 → 分 CMRC/DRCD 报告与原始/繁简辅助分数 → 自动轻量结果和完整模型备份。此次从固定 Base 新训，**不需要上传旧 7.5 GiB 模型包**。
 
-默认 180 分钟流程时限；不会自动关机。完整模型 ZIP 会另占磁盘空间，空间不足会明确失败并保留模型。512 道最终测试只在显式 `--task evaluate --final-test` 时生成。完整命令、失败续跑、保存及退出见 [操作说明](docs/14-reading-cloud.md)。
+默认环境/训练/评测子进程预算 180 分钟，完整备份另需时间；不会自动关机。完整模型 ZIP 会另占磁盘空间，空间不足会明确失败并保留模型。512 道最终测试只在显式 `--task evaluate --final-test` 时生成。完整命令、失败续跑、保存及退出见 [操作说明](docs/14-reading-cloud.md)。
 
 旧小集上的四组 DPO 消融和候选采样保留为历史预实验方案：[旧 mini 操作说明](docs/13-next-session.md)。使用 `bash start_next_session.sh --pilot` 执行；其数据规模及预期指标不能当作扩容版结果。
 
