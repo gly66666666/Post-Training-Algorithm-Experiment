@@ -1,0 +1,6 @@
+﻿model,metric_version,n,bootstrap_unit,bootstrap_repetitions,seed,em,char_f1,em_ci95,char_f1_ci95,mean_output_characters
+base,mini_zh_normalized_em_char_f1_v1,256,paragraph_group,2000,42,0.0,4.491211336473688,"[0.0, 0.0]","[3.8747209422209883, 5.200528809873838]",96.8046875
+sft,mini_zh_normalized_em_char_f1_v1,256,paragraph_group,2000,42,0.0,6.611858881441636,"[0.0, 0.0]","[5.666657079462877, 7.761019583213896]",179.87890625
+dpo,mini_zh_normalized_em_char_f1_v1,256,paragraph_group,2000,42,0.0,5.295706687892214,"[0.0, 0.0]","[4.72611465840247, 5.899362290361103]",203.7734375
+dpo-lr1e5,mini_zh_normalized_em_char_f1_v1,256,paragraph_group,2000,42,0.0,5.081151935662056,"[0.0, 0.0]","[4.367472579452268, 5.9201401207664865]",244.79296875
+dpo-steps768,mini_zh_normalized_em_char_f1_v1,256,paragraph_group,2000,42,0.0,4.815428807393927,"[0.0, 0.0]","[4.168713205317706, 5.599676781377796]",249.8359375

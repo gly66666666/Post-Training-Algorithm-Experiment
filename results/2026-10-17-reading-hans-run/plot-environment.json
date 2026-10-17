@@ -1,0 +1,8 @@
+{
+  "matplotlib": "3.10.7",
+  "numpy": "2.2.6",
+  "markdown": "3.7",
+  "chinese_font": "Microsoft YaHei",
+  "png_svg_pairs": 8,
+  "html_images_embedded": true
+}

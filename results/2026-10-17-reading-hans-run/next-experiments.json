@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "status": "planned_not_executed",
+  "final_test_used_for_debugging": false,
+  "priorities": [
+    "Verify complete models without running inference",
+    "16-32 validation prompt EOS/raw-token and adapter/merged diagnosis",
+    "8-32 training-example overfit with actual collator EOS audit",
+    "SFT generation quality gate before DPO",
+    "Human review plus generated-tail negatives; freeze new data",
+    "Controlled DPO and multi-seed evaluation",
+    "One frozen 512-question final test after selection"
+  ],
+  "avoid": [
+    "Do not treat reference-prefix rate as EM",
+    "Do not silently trim outputs or increase token limit to claim repair",
+    "Do not automatically rent GPUs, buy storage, or delete cloud checkpoints"
+  ]
+}

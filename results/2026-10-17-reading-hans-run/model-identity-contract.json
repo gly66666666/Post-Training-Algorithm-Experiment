@@ -1,0 +1,10 @@
+{
+  "run_id": "20261017-102118-cf7c00",
+  "data_manifest_sha256": "9b1128eb448376d6bccd03b3a93a484c4ed8cdff820190ad8d455ffd42572831",
+  "merged_weight_sha256": {
+    "sft": "6b4061dcae397ce4be2b592b17a13fcf811d1c21dc7aaf102dd588db58f7cc12",
+    "dpo": "6d7758570d00724e9e08cc11d7cd0791110d2e562a56d59a84b4f4d3d9ba8240",
+    "dpo-lr1e5": "7d28a124f7d6419b6aded9f4ffd04dfb3f2065223bb33d462268e706f2d3adee",
+    "dpo-steps768": "6f4e350e43948174930e4d84f16a4b815bec47f409b260e9b4c1309932087fb4"
+  }
+}

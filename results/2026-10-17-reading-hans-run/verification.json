@@ -1,0 +1,12 @@
+{
+  "results_full_crc_and_manifest_sha": true,
+  "members": 287,
+  "results_archive_sha256": "66a0e4b553b433630a562105e6487c81527ebc3f0b31d65b9dd6c9951f34f969",
+  "all_imported_evidence_hashes_checked": true,
+  "training_canonical_row_digests_match": true,
+  "final_step_and_sample_accounting_match": true,
+  "generation_data_template_seed_decoding_match": true,
+  "all_scores_and_grouped_cis_recomputed_and_matched": true,
+  "model_archive_independent_verification": false,
+  "model_quality_acceptance": false
+}

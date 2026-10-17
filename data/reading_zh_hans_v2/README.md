@@ -39,7 +39,7 @@ CMRC2018 固定提交 `c0eb1b6ba219847457e6af3180da722bbeb656af`，归因 [CMRC2
 
 默认 `bash start_reading_cloud.sh` 从固定 Base 新训 SFT→三组 DPO→五模型同题生成→分来源报告→完整备份；新输出目录 `outputs/reading-hans-session`。旧扩容版 checkpoint、预测或数据契约不可混用。国内源和完整命令见 [上云说明](../../docs/14-reading-cloud.md)。
 
-主 EM/字符 F1 使用冻结简体答案和未经转换的模型输出。辅助 t2s 分数另列，同时报告原始输出中仍可转换的繁体题数和简体输出比例；不能以辅助分数代替文字合规。简体比例不代表回答正确，空输出也可能通过文字检查。指标为项目自定义，不称官方榜单成绩。本版本真实 GPU 训练与质量结果尚未产生。
+主 EM/字符 F1 使用冻结简体答案和未经转换的模型输出。辅助 t2s 分数另列，同时报告原始输出中仍可转换的繁体题数和简体输出比例；不能以辅助分数代替文字合规。简体比例不代表回答正确，空输出也可能通过文字检查。指标为项目自定义，不称官方榜单成绩。本版本已完成真实RTX 3090运行：SFT/三组DPO和五模型256题生成对照。全模型EM=0、全部输出到达64-token上限，结束/重复问题尚未修复；详见[真实报告](../../experiments/2026-10-17-reading-hans-run/README.md)。这不改变本冻结数据的JSONL和manifest字节。
 
 ```bash
 python scripts/prepare_reading_zh.py --audit --script-audit

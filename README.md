@@ -4,28 +4,29 @@
 
 基于 **Qwen2.5-1.5B Base + LoRA**，构建“监督微调 → 自建偏好数据 → DPO → 独立评测 → 消融分析”的实验流水线，研究小模型偏好优化的收益、数据质量影响与失败条件。
 
-**当前状态（2026-10-17）：真实 1.5B 单卡 GPU 工程实验已完成，独立生成效果待测。** 在 RTX 4090（预检可见显存 47.37 GiB）上，128 条中文 SFT 与 64 对规则偏好的两个阶段各训练 16 个优化器步，从第 2 步保存并恢复，完成 adapter/merged 导出与结构检查。48 道最终测试题尚未生成预测。主实验的自采样、judge 和通用基准仍待实现。
+**当前状态（2026-10-17）：扩容全简体数据上的单卡 GPU 训练、恢复和五模型生成对照已完成；生成质量未通过。** 本轮实际为 **RTX 3090 24GB**，3072条SFT、1536对规则偏好，SFT与主DPO各384步，另有学习率和768步对照。五模型共1280条预测全部用满64-token上限，EM均为0；SFT有较多正确答案前缀，但随后重复，DPO没有改善结束行为。不能把工程成功或99.22%的教师强制偏好排序分数当作可用回答。
 
-本次真实结果：[完整中文实验报告](experiments/2026-10-16-gpu-pilot/README.md) · [离线 HTML 报告（下载后打开）](experiments/2026-10-16-gpu-pilot/report.html) · [汇总 JSON](results/2026-10-16-gpu-pilot/summary.json) · [校验记录](experiments/2026-10-16-gpu-pilot/verification.json)。附 7 组 PNG/SVG 图、CSV 和可重建脚本；原始模型与检查点保存在备份中，不进 Git。
+本轮结果：[完整中文实验报告](experiments/2026-10-17-reading-hans-run/README.md) · [独立离线HTML](experiments/2026-10-17-reading-hans-run/report.html) · [汇总JSON](results/2026-10-17-reading-hans-run/summary.json) · [逐题CSV](results/2026-10-17-reading-hans-run/per-question.csv) · [后续实验计划](results/2026-10-17-reading-hans-run/next-experiments.json)。含8组PNG/SVG、同条件评分与配对置信区间重算、真实训练与设备曲线、可重建分析脚本。
 
-| 本轮实测 | 结果及边界 |
-|---|---|
-| SFT 验证 loss | 第 8→16 步：2.8103→2.6945；教师强制 token 准确率同时从 75.25% 降至 71.78%，不能替代生成评测 |
-| DPO 最终验证排序 | 9/16（56.25%），区间较宽；尚无中文问答或人工偏好收益证据 |
-| 恢复后的损失统计 | 框架 DPO 汇总 0.6064；补齐前两步、按完整 16 步重构约 0.6930，接近 ln(2) |
-| 端到端耗时 | 成功流程 19 分 44 秒；四段 Trainer 调用累计 54.3273 秒，准备、下载、加载和导出占多数 |
-| 恢复与备份 | 两阶段均恢复至第 16 步；最终 adapter 与对应 checkpoint 文件一致；283 个 ZIP 成员 CRC 通过 |
-| 尚未完成 | Base/SFT/DPO 同条件生成对比、EM/字符 F1、完整 merged 推理、GPU 连续/恢复等价性对照、峰值显存和实际账单 |
+| 本轮模型（同256题生成验证） | EM | 字符F1 | 触及64-token上限 |
+|---|---:|---:|---:|
+| Base | 0 | 4.4912 | 256/256 |
+| SFT | 0 | 6.6119 | 256/256 |
+| DPO，lr=5e-6，384步 | 0 | 5.2957 | 256/256 |
+| DPO，lr=1e-5，384步 | 0 | 5.0812 | 256/256 |
+| DPO，lr=5e-6，768步 | 0 | 4.8154 | 256/256 |
 
-![SFT 与 DPO 验证指标（小样本区间）](figures/2026-10-16-gpu-pilot/validation_metrics.png)
+![独立生成验证与配对差值](figures/2026-10-17-reading-hans-run/01-quality.png)
 
-**后续使用扩容版训练与独立评测：** 新数据与旧 mini 结果分开记录，完整上云命令见下方。旧 48 题最终测试保持冻结。
+**优先工作：定位答案结束/EOS、重复和adapter/merged一致性，建立SFT生成质量门，再做DPO。** 64token可能截断个别较长答案，但已有大量答案前缀后持续重复，不能直接靠加长上限修复。512道最终测试尚未运行，保持冻结。轻量结果ZIP已完整校验；完整模型下载仍需独立校验，状态由每20分钟监控继续处理。
+
+前轮128条SFT/64对规则偏好、每阶段16步的RTX 4090工程预实验保留为历史记录：[2026-10-16报告](experiments/2026-10-16-gpu-pilot/README.md)。它没有独立生成结果，不能与本轮分数直接当作算法提升比较；CPU连续/恢复参数差异为0也不证明本轮GPU等价性。
 
 2026-10-15 基础工程验收通过 19 项标准库测试、8 份 API 配置检查、真实 tokenizer 检查和 CPU 参考后端的 SFT/DPO 恢复对照；连续/恢复到第 4 步的 adapter 参数差异均为 0。具体环境、证据和验证边界见 [工程验收记录](experiments/2026-10-15-engineering-verification.md)。
 
 2026-10-16 补充 CUDA 12.4 独立依赖方案：保留平台 PyTorch 2.5.1 镜像，在虚拟环境安装 PyTorch 2.6.0 与配套训练库。本地 CPU 直接运行生产入口的 SFT/DPO 恢复对照均通过；同时检查旧版 TRL 的 prompt 截断、额外 EOS 和不支持的消融，详见 [适配验收记录](experiments/2026-10-16-cu124-compatibility.md)。真实 Linux GPU 两阶段运行与恢复已通过，本轮实际环境和边界见 [GPU 实验报告](experiments/2026-10-16-gpu-pilot/README.md)；此前 CPU 参数差异为 0 的证据不等于 GPU 连续/恢复等价性实验。
 
-**全简体扩容版已准备（2026-10-17，真实新 GPU 结果待运行）：** [一键上云完整操作说明](docs/14-reading-cloud.md) · [数据卡和来源](data/reading_zh_hans_v2/README.md) · [冻结数据清单](data/reading_zh_hans_v2/manifest.json) · [简体升级与验收说明](experiments/2026-10-17-reading-hans-preparation.md) · [全量自动审核/验收](experiments/2026-10-17-reading-hans-preparation.json)。
+**全简体扩容版已运行（2026-10-17，生成质量问题待修复）：** [一键上云完整操作说明](docs/14-reading-cloud.md) · [数据卡和来源](data/reading_zh_hans_v2/README.md) · [冻结数据清单](data/reading_zh_hans_v2/manifest.json) · [简体升级与验收说明](experiments/2026-10-17-reading-hans-preparation.md) · [全量自动审核/验收](experiments/2026-10-17-reading-hans-preparation.json)。
 
 | 新数据 | CMRC2018 简体 | DRCD 已转简体 | 总量 |
 |---|---:|---:|---:|
@@ -37,7 +38,7 @@
 
 全部 5632 条的材料、问题、全部参考答案、chosen/rejected 及 1664 对审核表统一转为简体；固定 OpenCC tw2s 0.1.7 并重复转换到稳定。重新核对原始与转换后答案跨度、来源、哈希和跨集合隔离，旧 296 条 mini 材料全部排除。CMRC/DRCD 来源与原始版本继续分别保留。新冻结版本 `reading_zh_hans_v2` 不混用旧版检查点，默认输出改为 `outputs/reading-hans-session`。偏好是经过来源、跨度、别名、长度、问法等自动风险审核的规则负例，**没有逐条人工偏好批准**；完整复核表和各来源许可证随数据提供。
 
-当前正式训练请使用本段的全简体入口；后文旧 mini 命令保留为历史工程示例。
+复现本轮请使用本段全简体入口；下一轮应先按[真实结果报告](experiments/2026-10-17-reading-hans-run/README.md)的P0诊断与质量门计划修复问题。后文旧mini命令保留为历史工程示例。
 
 本机双击 `prepare_local.cmd`。服务器执行 **`bash start_reading_cloud.sh`**（`bash start_next_session.sh`、`bash start_cloud_cn.sh` 默认同样进入扩容版），一次完成：国内源安装/复用环境 → 新训 3072 条 SFT → 同一起点的三组 1536 对 DPO 对照 → 五模型各 256 题生成评测 → 分 CMRC/DRCD 报告、主/辅助分数及繁体输出统计 → 自动轻量结果和完整模型备份。此次从固定 Base 新训，**不需要上传旧 7.5 GiB 模型包**。
 
