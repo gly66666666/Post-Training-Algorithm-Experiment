@@ -25,3 +25,8 @@ jobs:
         run: |
           bash -n start_next_session.sh
           bash start_next_session.sh --plan-only
+          bash -n start_reading_cloud.sh
+          bash start_reading_cloud.sh --plan-only
+          python scripts/prepare_reading_zh.py --audit
+          bash -n start_cloud_cn.sh
+          bash start_cloud_cn.sh --plan-only

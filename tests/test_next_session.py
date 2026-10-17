@@ -175,7 +175,7 @@ class NextSessionTests(unittest.TestCase):
         p=self.root/'source.zip';bundle(SCRIPTS.parent,p)
         with zipfile.ZipFile(p) as z:
             names=set(z.namelist())
-            for name in ('data/toy_sft.jsonl','data/toy_pref.jsonl','results/ablation.csv','scripts/training_runtime.py','scripts/report_next_session.py','configs/eval_answer_review.json'):
+            for name in ('data/toy_sft.jsonl','data/toy_pref.jsonl','results/ablation.csv','scripts/training_runtime.py','scripts/report_next_session.py','configs/eval_answer_review.json','scripts/run_reading_session.py','scripts/report_reading_session.py','data/reading_zh_v1/sft_train.jsonl','data/reading_zh_v1/pref_train.jsonl','data/reading_zh_v1/preference-review.csv','requirements.reading.txt','configs/reading_session.json'):
                 self.assertIn('Post-Training-Algorithm-Experiment/'+name,names)
             self.assertIsNone(z.testzip())
 

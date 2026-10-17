@@ -70,3 +70,11 @@ desktop.ini
 !data/mini_zh_ablation/*.jsonl
 !data/mini_zh_ablation/manifest.json
 !data/mini_zh_ablation/README.md
+
+# Frozen expanded reading data, attribution and full automated review table.
+!data/reading_zh_v1/
+!data/reading_zh_v1/*.jsonl
+!data/reading_zh_v1/*.json
+!data/reading_zh_v1/*.md
+!data/reading_zh_v1/*.txt
+!data/reading_zh_v1/*.csv

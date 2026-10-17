@@ -1,0 +1,56 @@
+{
+  "base_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "template_file_sha256": "3a7db68a5a213384b5b6dc2bd63762586fc749c408e318cc8bab34e8a04fb585",
+  "data_manifest_sha256": "528bbf0c6ba2f311c42f50471e63ac165b8c1fb3b68208d6840909ca3154212a",
+  "reports": {
+    "pref_train.jsonl": {
+      "ok": true,
+      "rows": 1536,
+      "max_tokens": 693,
+      "mean_tokens": 404.82,
+      "min_supervised_tokens": null,
+      "truncated_rows": 0
+    },
+    "sft_train.jsonl": {
+      "ok": true,
+      "rows": 3072,
+      "max_tokens": 743,
+      "mean_tokens": 399.11,
+      "min_supervised_tokens": 2,
+      "truncated_rows": 0
+    },
+    "pref_validation.jsonl": {
+      "ok": true,
+      "rows": 128,
+      "max_tokens": 705,
+      "mean_tokens": 429.32,
+      "min_supervised_tokens": null,
+      "truncated_rows": 0
+    },
+    "sft_validation.jsonl": {
+      "ok": true,
+      "rows": 128,
+      "max_tokens": 635,
+      "mean_tokens": 406.73,
+      "min_supervised_tokens": 2,
+      "truncated_rows": 0
+    },
+    "eval_validation.jsonl": {
+      "ok": true,
+      "rows": 256,
+      "max_tokens": 663,
+      "mean_tokens": 398.22,
+      "min_supervised_tokens": null,
+      "truncated_rows": 0
+    },
+    "eval_test.jsonl": {
+      "ok": true,
+      "rows": 512,
+      "max_tokens": 672,
+      "mean_tokens": 394.71,
+      "min_supervised_tokens": null,
+      "truncated_rows": 0
+    }
+  },
+  "scope": "Actual tokenizer on all six datasets; rejects truncation; no model weights loaded"
+}

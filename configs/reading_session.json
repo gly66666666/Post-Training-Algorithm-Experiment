@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "data_dir": "data/reading_zh_v1",
+  "data_manifest_sha256": "528bbf0c6ba2f311c42f50471e63ac165b8c1fb3b68208d6840909ca3154212a",
+  "base_model": "Qwen/Qwen2.5-1.5B",
+  "base_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "max_input_tokens": 1536,
+  "max_new_tokens": 64,
+  "seed": 42,
+  "training": [
+    {
+      "name": "sft",
+      "stage": "sft",
+      "steps": 384,
+      "learning_rate": 0.0001,
+      "resume_smoke": true
+    },
+    {
+      "name": "dpo",
+      "stage": "dpo",
+      "steps": 384,
+      "learning_rate": 5e-06,
+      "resume_smoke": true
+    },
+    {
+      "name": "dpo-lr1e5",
+      "stage": "dpo",
+      "steps": 384,
+      "learning_rate": 1e-05,
+      "resume_smoke": false
+    },
+    {
+      "name": "dpo-steps768",
+      "stage": "dpo",
+      "steps": 768,
+      "learning_rate": 5e-06,
+      "resume_smoke": false
+    }
+  ],
+  "predeclared_secondary_metric": "OpenCC t2s 0.1.7 conversion of predictions and gold, then the unchanged project EM/character F1 scorer; native script scores retained",
+  "scope": "Expanded Chinese reading QA experiment; actual new GPU results pending"
+}

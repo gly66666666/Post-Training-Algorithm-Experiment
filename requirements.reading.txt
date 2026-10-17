@@ -1,0 +1,2 @@
+# Data preparation and predeclared secondary traditional/simplified scoring.
+opencc-python-reimplemented==0.1.7

@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# One command: install the cu124 environment, check it, then run Chinese SFT -> DPO.
+# Default expanded CMRC + DRCD workflow. Use --pilot for the historical mini pipeline.
 set -Eeuo pipefail
 TASK_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+if [[ "${1:-}" != "--pilot" ]]; then
+  exec bash "$TASK_ROOT/start_reading_cloud.sh" "$@"
+fi
+shift
 if [[ ! -f "$TASK_ROOT/scripts/run_cloud.sh" ]]; then
   printf '[failed] Full project not found next to this launcher: %s\n' "$TASK_ROOT" >&2
   printf 'Extract the complete archive into /hy-tmp, then run its project/start_cloud_cn.sh.\n' >&2

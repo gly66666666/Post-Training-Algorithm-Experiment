@@ -19,17 +19,29 @@
 
 ![SFT 与 DPO 验证指标（小样本区间）](figures/2026-10-16-gpu-pilot/validation_metrics.png)
 
-**下一步先补评测，再决定是否扩大训练：** 固定同一模板与 greedy 解码，让 Base、SFT、DPO 各生成 24 道验证题，检查结束符和错误案例，再评分与配对比较。48 题最终测试保留到方案确定后。详见报告中的命令、局限和租机/备份建议。
+**后续使用扩容版训练与独立评测：** 新数据与旧 mini 结果分开记录，完整上云命令见下方。旧 48 题最终测试保持冻结。
 
 2026-10-15 基础工程验收通过 19 项标准库测试、8 份 API 配置检查、真实 tokenizer 检查和 CPU 参考后端的 SFT/DPO 恢复对照；连续/恢复到第 4 步的 adapter 参数差异均为 0。具体环境、证据和验证边界见 [工程验收记录](experiments/2026-10-15-engineering-verification.md)。
 
 2026-10-16 补充 CUDA 12.4 独立依赖方案：保留平台 PyTorch 2.5.1 镜像，在虚拟环境安装 PyTorch 2.6.0 与配套训练库。本地 CPU 直接运行生产入口的 SFT/DPO 恢复对照均通过；同时检查旧版 TRL 的 prompt 截断、额外 EOS 和不支持的消融，详见 [适配验收记录](experiments/2026-10-16-cu124-compatibility.md)。真实 Linux GPU 两阶段运行与恢复已通过，本轮实际环境和边界见 [GPU 实验报告](experiments/2026-10-16-gpu-pilot/README.md)；此前 CPU 参数差异为 0 的证据不等于 GPU 连续/恢复等价性实验。
 
-**下一次完整会话已准备（2026-10-17）：** [明早操作手册](docs/13-next-session.md) · [本地审核结果](results/next-session-preparation/data-audit.json) · [语义问题与预声明口径](results/next-session-preparation/assistant-review-notes.md) · [准备验收记录](experiments/2026-10-17-next-session-preparation.json)。这些是已完成的本地准备；下面四组新 GPU 实验及独立生成分数仍待执行。
+**扩容版已准备（2026-10-17，真实新 GPU 结果待运行）：** [一键上云完整操作说明](docs/14-reading-cloud.md) · [数据卡和来源](data/reading_zh_v1/README.md) · [冻结数据清单](data/reading_zh_v1/manifest.json) · [全量自动审核/验收](experiments/2026-10-17-reading-preparation.json)。
 
-`bash start_next_session.sh` 默认在一次租机会话中依次完成 **原三模型评测 → 四组 DPO 训练对照 → 七模型统一比较 → 128 条训练候选采样 → 完整报告与快速结果备份**。复用已有环境、模型和缓存，避免反复安装；同一模型的已有预测通过契约检查后复用。先在本机双击 `prepare_local.cmd`，服务器的旧模型路径与备份恢复两种用法见操作手册。
+| 新数据 | CMRC2018 简体 | DRCD 原繁体 | 总量 |
+|---|---:|---:|---:|
+| SFT 训练 | 1024 | 2048 | 3072 |
+| 偏好训练 | 512 | 1024 | 1536 对 |
+| SFT 验证 / 偏好验证 | 各 64 | 各 64 | 各 128 |
+| 生成验证 | 128 | 128 | 256 |
+| 最终测试 | 256 | 256 | 512 |
 
-本地全量来源/答案位置核验已覆盖 296 条；另外准备两组各 60 对、共享 56 对的数据对照。数据清洗与 3 道验证题的答案口径来自 AI 初审，原始六份数据保持冻结、原始主指标保留。48 道最终测试默认不执行。新增训练日志记录分段实际样本/步数/token，服务器默认 90 分钟流程时限并保存失败进度；该时限不等于控制台自动关机。
+全部 5632 条核对原始来源和答案跨度；以 OpenCC 繁简归一化材料进行跨来源分组，实际文本保留简繁体；旧 296 条 mini 材料全部排除。偏好是经过来源、跨度、别名、长度、问法等自动风险审核的规则负例，**没有逐条人工偏好批准**；完整复核表和各来源许可证随数据提供。
+
+本机双击 `prepare_local.cmd`。服务器执行 **`bash start_reading_cloud.sh`**（`bash start_next_session.sh`、`bash start_cloud_cn.sh` 默认同样进入扩容版），一次完成：国内源安装/复用环境 → 新训 3072 条 SFT → 同一起点的三组 1536 对 DPO 对照 → 五模型各 256 题生成评测 → 分 CMRC/DRCD 报告与原始/繁简辅助分数 → 自动轻量结果和完整模型备份。此次从固定 Base 新训，**不需要上传旧 7.5 GiB 模型包**。
+
+默认 180 分钟流程时限；不会自动关机。完整模型 ZIP 会另占磁盘空间，空间不足会明确失败并保留模型。512 道最终测试只在显式 `--task evaluate --final-test` 时生成。完整命令、失败续跑、保存及退出见 [操作说明](docs/14-reading-cloud.md)。
+
+旧小集上的四组 DPO 消融和候选采样保留为历史预实验方案：[旧 mini 操作说明](docs/13-next-session.md)。使用 `bash start_next_session.sh --pilot` 执行；其数据规模及预期指标不能当作扩容版结果。
 
 仓库：[gly66666666/Post-Training-Algorithm-Experiment](https://github.com/gly66666666/Post-Training-Algorithm-Experiment)
 
@@ -150,7 +162,8 @@ Post-Training-Algorithm-Experiment/
 ├── requirements.gen.txt              # 采样/评测依赖声明
 ├── requirements.analysis.txt         # CPU 报告重建：numpy / matplotlib / Markdown
 ├── start_cloud_cn.sh                 # 国内源环境安装与中文训练入口
-├── start_next_session.sh             # 一次完成评测、训练对照、候选与报告
+├── start_reading_cloud.sh            # 扩容训练、评测、对照与双备份
+├── start_next_session.sh             # 默认扩容版；--pilot 保留小集流程
 ├── prepare_local.cmd                 # Windows 本地只检查批处理
 ├── configs/
 │   ├── smoke_sft.yaml                # 500 条玩具 SFT
@@ -277,7 +290,7 @@ python -m pip freeze > env_gen.lock.txt
 <a id="quickstart"></a>
 ## 5. 本地检查与云端冒烟
 
-从零安装并执行中文 SFT→DPO 可运行 `bash start_cloud_cn.sh`；`bash start_cloud_cn.sh --check-only` 安装后只检查。云端已完成 CUDA 12.4 环境安装时，可运行 `bash scripts/run_cloud.sh` 自动检查并执行 SFT 第 2 步保存/恢复；加 `--with-dpo` 继续 DPO，加 `--check-only` 只检查。支持已有检查点恢复、完成结果验证及分步日志，见 [自动检查与云端批处理](docs/12-自动检查与云端批处理.md)。
+从零安装并执行中文 SFT→DPO 可运行 `bash start_cloud_cn.sh --pilot`；`bash start_cloud_cn.sh --pilot --check-only` 安装后只检查。云端已完成 CUDA 12.4 环境安装时，可运行 `bash scripts/run_cloud.sh` 自动检查并执行 SFT 第 2 步保存/恢复；加 `--with-dpo` 继续 DPO，加 `--check-only` 只检查。支持已有检查点恢复、完成结果验证及分步日志，见 [自动检查与云端批处理](docs/12-自动检查与云端批处理.md)。
 
 自动批处理已复核常见异常：中断/超时清理、检查点空文件与分片、只检查模式、状态不一致和最终 adapter 核对。默认使用清华 PyPI、上海交大 PyTorch cu124 与 HF-Mirror，可用 `--pypi-index`、`--torch-index`、`--hf-endpoint` 切换，仅影响本次子进程。历史批处理验收的 54 项标准库测试中 53 项通过、1 项 Linux 专用测试在 Windows 跳过；真实 CPU SFT/DPO 恢复参数差异均为 0。覆盖范围与人工处理边界见 [批处理手册](docs/12-自动检查与云端批处理.md)，证据见 [批处理验收 JSON](experiments/2026-10-16-cloud-batch-verification.json)。
 

@@ -1,5 +1,7 @@
 # 明天一次租机：评测、训练、对照与备份
 
+> 本页保留旧 mini 流程。当前扩容版使用 [CMRC + DRCD 操作说明](14-reading-cloud.md)，默认入口已切换；执行本页旧流程需加 `--pilot`。
+
 更新：2026-10-17。本页是可执行的下一次会话方案；新增四组真实 GPU 训练和真实生成分数尚未执行。已有实验见 [真实 GPU 报告](../experiments/2026-10-16-gpu-pilot/README.md)。
 
 ## 1. 明早先看什么
@@ -12,11 +14,11 @@
 - 60 对数据对照：[数据说明](../data/mini_zh_ablation/README.md)。
 - 本地验证范围：[准备验收记录](../experiments/2026-10-17-next-session-preparation.json)。
 
-本机可双击根目录 `prepare_local.cmd` 再检查一次；需要可调用的 Python 3.11+。它只检查和准备，不安装 GPU 环境，不训练。Linux 对应 `bash start_next_session.sh --check-only`。
+本机可双击根目录 `prepare_local.cmd` 再检查一次；需要可调用的 Python 3.11+。它只检查和准备，不安装 GPU 环境，不训练。Linux 对应 `bash start_next_session.sh --pilot --check-only`。
 
 ## 2. 默认一次租机做完的工作
 
-`bash start_next_session.sh` 默认是 **full**，按依赖顺序执行：
+`bash start_next_session.sh --pilot` 默认是 **full**，按依赖顺序执行：
 
 1. 检查源码、全部离线测试、冻结数据、60 对数据对照；核对小型源码包清单（若存在）。
 2. 复用符合要求的 `.venv-cu124`，缺少环境才创建安装；普通包走清华源，cu124 torch 走交大源，模型走 HF-Mirror。补齐分析依赖，检查 CUDA/BF16。
@@ -59,7 +61,7 @@
 mkdir -p /hy-tmp/next-session
 python -m zipfile -e /hy-tmp/posttrain-next-session-ready.zip /hy-tmp/next-session
 cd /hy-tmp/next-session/Post-Training-Algorithm-Experiment
-bash start_next_session.sh --check-only
+bash start_next_session.sh --pilot --check-only
 ```
 
 解压命令必须有“压缩包”和“输出目录”两个参数。运行入口旁边应有 `scripts/`、`configs/`、`data/`，不要只上传一两个脚本。也可以在新目录克隆 GitHub 项目，使用同一入口。
@@ -77,7 +79,7 @@ ls /hy-tmp/Post-Training-Algorithm-Experiment/.venv-cu124/bin/python
 在刚解压的新源码目录运行：
 
 ```bash
-bash start_next_session.sh \
+bash start_next_session.sh --pilot \
   --model-root /hy-tmp/Post-Training-Algorithm-Experiment \
   --python /hy-tmp/Post-Training-Algorithm-Experiment/.venv-cu124/bin/python \
   --cache-root /hy-tmp/Post-Training-Algorithm-Experiment/.cache
@@ -90,7 +92,7 @@ bash start_next_session.sh \
 把原备份上传或从自己已登录的云存储下载到 `/hy-tmp`。账号密码留在平台登录流程中，不写入脚本或 GitHub。
 
 ```bash
-bash start_next_session.sh \
+bash start_next_session.sh --pilot \
   --archive /hy-tmp/posttrain-fast-20261016-131841-f73793.zip
 ```
 
@@ -151,7 +153,7 @@ python scripts/eval_suite.py aggregate --output outputs/imports/next-session-res
 先看原始主分数、辅助分数、置信区间、停止行为、逐题差异与候选质量，再决定哪些方案值得重复随机种子。单次对照不证明普遍提升。48 题最终测试仍默认不执行；方案确定后才单独运行：
 
 ```bash
-bash start_next_session.sh --task evaluate --final-test
+bash start_next_session.sh --pilot --task evaluate --final-test
 ```
 
 需要恢复或复用路径时，附加情况 A/B 的参数。这个命令默认比较原 Base/SFT/DPO。若要测试入围的新模型，先复制 `configs/next_session.json` 到 `outputs/next-session/final-selected-plan.json`，根据验证结果填写选中的模型目录，再添加 `--plan outputs/next-session/final-selected-plan.json --final-test`；使用 `--task evaluate`，不在最终测试上反复挑最佳模型。

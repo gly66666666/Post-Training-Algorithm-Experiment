@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "files": {
+    "pref_train.jsonl": {
+      "rows": 1536,
+      "kind": "preference",
+      "sha256": "da815a2c358b8e6c948c3c7e95f8e4ec477c6b8684b2e63f5160a047c5688e06",
+      "by_source": {
+        "cmrc2018": 512,
+        "drcd": 1024
+      }
+    },
+    "sft_train.jsonl": {
+      "rows": 3072,
+      "kind": "sft",
+      "sha256": "856ce1db926d2d86495860a479ddee28329128b5b82ebbf082033042e2a8e229",
+      "by_source": {
+        "cmrc2018": 1024,
+        "drcd": 2048
+      }
+    },
+    "pref_validation.jsonl": {
+      "rows": 128,
+      "kind": "preference",
+      "sha256": "a4b76437fcc2de62ed6281573df9786af2624bf0d1c45895c0116b06874e1027",
+      "by_source": {
+        "cmrc2018": 64,
+        "drcd": 64
+      }
+    },
+    "sft_validation.jsonl": {
+      "rows": 128,
+      "kind": "sft",
+      "sha256": "683b462d03a12bae933684e3ee1a738cc65dd8008cbf79a363e32138e3663fc9",
+      "by_source": {
+        "cmrc2018": 64,
+        "drcd": 64
+      }
+    },
+    "eval_validation.jsonl": {
+      "rows": 256,
+      "kind": "eval",
+      "sha256": "7c518a7fa2236066748d421ede342426f27747f126dc1c76eb8d6ff185cc60e4",
+      "by_source": {
+        "cmrc2018": 128,
+        "drcd": 128
+      }
+    },
+    "eval_test.jsonl": {
+      "rows": 512,
+      "kind": "eval",
+      "sha256": "dbbaff53f9b8c7e7d4bb77cecc90f6f384ae69d38cf63984ddf0e7a04487d060",
+      "by_source": {
+        "cmrc2018": 256,
+        "drcd": 256
+      }
+    }
+  },
+  "counts": {
+    "source_verified": 5632,
+    "records": 5632
+  },
+  "full_source_verification": true,
+  "review_scope": "automated_provenance_span_risk_review_passed",
+  "human_preference_approval": false,
+  "pilot_and_official_holdout_exclusion_verified": true
+}

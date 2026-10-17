@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Default: evaluate + two training controls + comparison + training-only candidates.
+# Default: expanded CMRC + DRCD. Use --pilot for the frozen small-data workflow.
 set -Eeuo pipefail
 TASK_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 for TASK_FILE in scripts/run_next_session.py scripts/eval_suite.py scripts/observed_entry.py \
@@ -18,4 +18,8 @@ cd "$TASK_ROOT"
 TASK_BOOTSTRAP="${BOOTSTRAP_PYTHON:-python}"
 if ! command -v "$TASK_BOOTSTRAP" >/dev/null 2>&1; then TASK_BOOTSTRAP=python3; fi
 TASK_IMAGE_PYTHON="$("$TASK_BOOTSTRAP" -c 'import sys; print(getattr(sys, "_base_executable", None) or sys.executable)')"
-exec "$TASK_IMAGE_PYTHON" -u scripts/run_next_session.py "$@"
+if [[ "${1:-}" == "--pilot" ]]; then
+  shift
+  exec "$TASK_IMAGE_PYTHON" -u scripts/run_next_session.py "$@"
+fi
+exec "$TASK_IMAGE_PYTHON" -u scripts/run_reading_session.py "$@"

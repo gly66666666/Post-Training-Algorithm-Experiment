@@ -1,0 +1,13 @@
+﻿file,kind,source,rows
+pref_train.jsonl,preference,cmrc2018,512
+pref_train.jsonl,preference,drcd,1024
+sft_train.jsonl,sft,cmrc2018,1024
+sft_train.jsonl,sft,drcd,2048
+pref_validation.jsonl,preference,cmrc2018,64
+pref_validation.jsonl,preference,drcd,64
+sft_validation.jsonl,sft,cmrc2018,64
+sft_validation.jsonl,sft,drcd,64
+eval_validation.jsonl,eval,cmrc2018,128
+eval_validation.jsonl,eval,drcd,128
+eval_test.jsonl,eval,cmrc2018,256
+eval_test.jsonl,eval,drcd,256

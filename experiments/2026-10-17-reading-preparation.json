@@ -1,0 +1,160 @@
+{
+  "date": "2026-10-17",
+  "scope": "Expanded data and local engineering preparation; new real 1.5B GPU experiment remains unexecuted",
+  "data": {
+    "status": "passed",
+    "files": {
+      "pref_train.jsonl": {
+        "rows": 1536,
+        "kind": "preference",
+        "sha256": "da815a2c358b8e6c948c3c7e95f8e4ec477c6b8684b2e63f5160a047c5688e06",
+        "by_source": {
+          "cmrc2018": 512,
+          "drcd": 1024
+        }
+      },
+      "sft_train.jsonl": {
+        "rows": 3072,
+        "kind": "sft",
+        "sha256": "856ce1db926d2d86495860a479ddee28329128b5b82ebbf082033042e2a8e229",
+        "by_source": {
+          "cmrc2018": 1024,
+          "drcd": 2048
+        }
+      },
+      "pref_validation.jsonl": {
+        "rows": 128,
+        "kind": "preference",
+        "sha256": "a4b76437fcc2de62ed6281573df9786af2624bf0d1c45895c0116b06874e1027",
+        "by_source": {
+          "cmrc2018": 64,
+          "drcd": 64
+        }
+      },
+      "sft_validation.jsonl": {
+        "rows": 128,
+        "kind": "sft",
+        "sha256": "683b462d03a12bae933684e3ee1a738cc65dd8008cbf79a363e32138e3663fc9",
+        "by_source": {
+          "cmrc2018": 64,
+          "drcd": 64
+        }
+      },
+      "eval_validation.jsonl": {
+        "rows": 256,
+        "kind": "eval",
+        "sha256": "7c518a7fa2236066748d421ede342426f27747f126dc1c76eb8d6ff185cc60e4",
+        "by_source": {
+          "cmrc2018": 128,
+          "drcd": 128
+        }
+      },
+      "eval_test.jsonl": {
+        "rows": 512,
+        "kind": "eval",
+        "sha256": "dbbaff53f9b8c7e7d4bb77cecc90f6f384ae69d38cf63984ddf0e7a04487d060",
+        "by_source": {
+          "cmrc2018": 256,
+          "drcd": 256
+        }
+      }
+    },
+    "counts": {
+      "source_verified": 5632,
+      "records": 5632
+    },
+    "full_source_verification": true,
+    "review_scope": "automated_provenance_span_risk_review_passed",
+    "human_preference_approval": false,
+    "pilot_and_official_holdout_exclusion_verified": true
+  },
+  "independent_rebuild_identical": true,
+  "real_tokenizer": {
+    "rows": 5632,
+    "maximum_tokens": 743,
+    "truncated_rows": 0,
+    "native_tokenizer_definition_matches_original_gpu_export": true,
+    "local_file_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "archived_file_sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+    "normalized_definition_sha256": "fed5e76390e763627561da1e1962ecdffd6c8ae1bf30f6eccd47d007ae1a3f2c",
+    "note": "Raw serialization differs (old/new merges representation and default ignore_merges); native tokenizers 0.22.1 reserialization yields identical full definitions"
+  },
+  "config_api": {
+    "configs": 4,
+    "torch": "2.6.0+cpu",
+    "transformers": "4.56.2",
+    "trl": "0.22.2",
+    "peft": "0.17.1",
+    "passed": true
+  },
+  "unit_tests": {
+    "total": 90,
+    "passed": 89,
+    "skipped": 1,
+    "skip_reason": "Linux-only child process test on Windows"
+  },
+  "cpu_integration": {
+    "scope": "Tiny RANDOM CPU models, synthetic two-row evaluation; not real 1.5B quality evidence",
+    "new_runner_training_and_resume": {
+      "sft": {
+        "executed_optimizer_steps": [
+          2,
+          2
+        ],
+        "processed_examples": [
+          4,
+          4
+        ],
+        "completed_rerun_added_training_calls": false
+      },
+      "dpo": {
+        "executed_optimizer_steps": [
+          2,
+          2
+        ],
+        "processed_examples": [
+          4,
+          4
+        ],
+        "completed_rerun_added_training_calls": false
+      }
+    },
+    "final_export_repair_without_optimizer_updates": true,
+    "actual_generation_models": 3,
+    "rows_per_model": 2,
+    "source_breakdowns": 2,
+    "cached_prediction_rerun": true,
+    "offline_html_images_embedded": true
+  },
+  "preference_review": {
+    "automatically_checked_pairs": 1664,
+    "human_approved_pairs": 0,
+    "assistant_context_spot_reviewed_pairs": 8
+  },
+  "new_gpu_training_or_generation_executed": false,
+  "planned_training_steps": {
+    "sft": 384,
+    "dpo": 384,
+    "dpo-lr1e5": 384,
+    "dpo-steps768": 768
+  },
+  "original_pilot_files_unchanged": true,
+  "limitations": [
+    "Automatic risk review does not prove semantic correctness of every pair",
+    "Single-seed planned controls; no new model quality claims",
+    "No actual GPU memory/time/billing measurements for expanded data yet"
+  ],
+  "launchers": {
+    "windows_cmd_executed_exit": 0,
+    "bash_syntax_checked": 3,
+    "all_three_default_to_expanded_data": true,
+    "legacy_pilot_plan_passed": true
+  },
+  "clean_git_tree_snapshot_checks_passed": true,
+  "publication_scan": {
+    "files_checked": 37,
+    "largest_bytes": 6128018,
+    "sensitive_pattern_matches": 0,
+    "model_weights_included": false
+  }
+}
