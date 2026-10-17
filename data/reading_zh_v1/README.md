@@ -1,4 +1,6 @@
-# CMRC + DRCD 阅读理解数据 v1
+# CMRC + DRCD 阅读理解数据 v1（历史混合简繁版）
+
+本版已由 [全简体 v2](../reading_zh_hans_v2/README.md) 替代，不再用于默认训练或新版上云包。以下为历史版本说明，原数据保持冻结。
 
 固定来源：CMRC2018 `c0eb1b6ba219847457e6af3180da722bbeb656af`；DRCD `b944790de5af02c5fbb7cd9cb1473d27d169eebf`。归因：[CMRC2018 authors](https://github.com/ymcui/cmrc2018)、[Delta Research Center / DRCD](https://github.com/DRCKnowledgeTeam/DRCD)。
 

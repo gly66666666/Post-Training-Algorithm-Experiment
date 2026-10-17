@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "files": {
+    "pref_train.jsonl": {
+      "rows": 1536,
+      "kind": "preference",
+      "sha256": "244f2a6ba12cc455f4186ad2ce52c6feaf724ebb29230c9facb3ce2d9214b05a",
+      "by_source": {
+        "cmrc2018": 512,
+        "drcd": 1024
+      }
+    },
+    "sft_train.jsonl": {
+      "rows": 3072,
+      "kind": "sft",
+      "sha256": "82930039a3d4ec240205e4c581e51d8b07be1dc9a2b05ed8659a059e22d3bb02",
+      "by_source": {
+        "cmrc2018": 1024,
+        "drcd": 2048
+      }
+    },
+    "pref_validation.jsonl": {
+      "rows": 128,
+      "kind": "preference",
+      "sha256": "7e2c16835e668d8b5607b92545444aeeeb5733a4afad981c41818b0aecb39f35",
+      "by_source": {
+        "cmrc2018": 64,
+        "drcd": 64
+      }
+    },
+    "sft_validation.jsonl": {
+      "rows": 128,
+      "kind": "sft",
+      "sha256": "b62fdecf5f9dd31e1c1c5666bba502e74b0fc6a1a7d3d4ef61057767b4639f80",
+      "by_source": {
+        "cmrc2018": 64,
+        "drcd": 64
+      }
+    },
+    "eval_validation.jsonl": {
+      "rows": 256,
+      "kind": "eval",
+      "sha256": "2f616111eeb3b937cb6d6f412d7005b2c60d33211d99c056d208ad39a406a705",
+      "by_source": {
+        "cmrc2018": 128,
+        "drcd": 128
+      }
+    },
+    "eval_test.jsonl": {
+      "rows": 512,
+      "kind": "eval",
+      "sha256": "bc967e9836f29543021adac1d02bbd0ecac10f7632c5aa1d8b2b62f748f2a7d4",
+      "by_source": {
+        "cmrc2018": 256,
+        "drcd": 256
+      }
+    }
+  },
+  "counts": {
+    "simplified_text_fields_verified": 20491,
+    "source_verified": 5632,
+    "records": 5632,
+    "simplified_review_fields_verified": 8320
+  },
+  "full_source_verification": true,
+  "review_scope": "automated_provenance_span_risk_review_passed",
+  "human_preference_approval": false,
+  "pilot_and_official_holdout_exclusion_verified": true,
+  "full_simplified_script_verification": true,
+  "script_standard": "OpenCC tw2s 0.1.7 fixed point; original sources and offsets independently verified when --source-audit"
+}

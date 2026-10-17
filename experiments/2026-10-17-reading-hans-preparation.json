@@ -1,0 +1,177 @@
+{
+  "date": "2026-10-17",
+  "scope": "All-Simplified CMRC/DRCD data and cloud readiness; new real GPU training not executed",
+  "data_version": "reading_zh_hans_v2",
+  "training_script": "Hans",
+  "transform": {
+    "version": "opencc_tw2s_spans_v1",
+    "engine": "opencc-python-reimplemented",
+    "engine_version": "0.1.7",
+    "configuration": "tw2s",
+    "target_script": "Hans",
+    "passes": "Iterate tw2s to a fixed point, at most four passes including stability check; reject non-convergence",
+    "scope": "CMRC and DRCD context/question/all gold/chosen/rejected/review text",
+    "span_policy": "Accept only exact original span and whole-context == converted prefix + converted answer + converted suffix; otherwise reject",
+    "source_policy": "Raw pinned sources untouched; retain source IDs, original offsets and canonical text digests",
+    "selection": "Re-select deterministically after conversion and preference risk review; v1 membership is historical, not a fixed comparison set"
+  },
+  "data_manifest_sha256": "9b1128eb448376d6bccd03b3a93a484c4ed8cdff820190ad8d455ffd42572831",
+  "frozen_rows": 5632,
+  "sft_train": 3072,
+  "preference_train": 1536,
+  "data_and_review_script_checks": {
+    "simplified_text_fields_verified": 20491,
+    "source_verified": 5632,
+    "records": 5632,
+    "simplified_review_fields_verified": 8320
+  },
+  "conversion_summary": {
+    "records": 5632,
+    "changed_materials": 3943,
+    "changed_questions": 4425,
+    "changed_gold_rows": 2224,
+    "changed_gold_offsets": 0,
+    "materials_needing_multiple_passes": 189,
+    "remaining_non_simplified_text_fields": 0,
+    "changed_rejected_rows": 749,
+    "changed_rejected_questions": 1327,
+    "changed_rejected_offsets": 0
+  },
+  "membership_vs_historical_v1": {
+    "eval_test": {
+      "same_question_ids_as_v1": 436,
+      "added": 76,
+      "removed": 76
+    },
+    "eval_validation": {
+      "same_question_ids_as_v1": 193,
+      "added": 63,
+      "removed": 63
+    },
+    "pref_train": {
+      "same_question_ids_as_v1": 1259,
+      "added": 277,
+      "removed": 277
+    },
+    "pref_validation": {
+      "same_question_ids_as_v1": 94,
+      "added": 34,
+      "removed": 34
+    },
+    "sft_train": {
+      "same_question_ids_as_v1": 2592,
+      "added": 480,
+      "removed": 480
+    },
+    "sft_validation": {
+      "same_question_ids_as_v1": 88,
+      "added": 40,
+      "removed": 40
+    }
+  },
+  "original_sources_and_spans_verified": true,
+  "converted_spans_and_dedup_recomputed": true,
+  "raw_sources_not_modified": true,
+  "historical_v1_data_not_modified": true,
+  "independent_rebuild": {
+    "status": "passed",
+    "version": "reading_zh_hans_v2",
+    "offline": true,
+    "independently_rebuilt_files": 10,
+    "all_generated_bytes_identical": true,
+    "scope": "Six JSONLs, frozen manifest, full review CSV and two source notices; data card maintained separately"
+  },
+  "unit_tests": {
+    "total": 98,
+    "passed": 97,
+    "skipped_linux_only_on_windows": 1,
+    "failures": 0
+  },
+  "actual_tokenizer": {
+    "all_six_sets": true,
+    "maximum_tokens": 682,
+    "limit": 1536,
+    "truncated_rows": 0,
+    "minimum_sft_supervised_tokens": 2
+  },
+  "training_config_api": {
+    "sft": true,
+    "dpo": true,
+    "dpo-lr1e5": true,
+    "dpo-steps768": true,
+    "local_profile": "torch 2.6.0+cpu; transformers 4.56.2; TRL 0.22.2; PEFT 0.17.1; local API check uses CPU flags, not GPU performance evidence"
+  },
+  "launchers": {
+    "repository": {
+      "exit_code": 0
+    },
+    "start_reading_cloud.sh-syntax": {
+      "exit_code": 0
+    },
+    "start_reading_cloud.sh-plan": {
+      "exit_code": 0,
+      "data_version": "reading_zh_hans_v2",
+      "training_script": "Hans"
+    },
+    "start_next_session.sh-syntax": {
+      "exit_code": 0
+    },
+    "start_next_session.sh-plan": {
+      "exit_code": 0,
+      "data_version": "reading_zh_hans_v2",
+      "training_script": "Hans"
+    },
+    "start_cloud_cn.sh-syntax": {
+      "exit_code": 0
+    },
+    "start_cloud_cn.sh-plan": {
+      "exit_code": 0,
+      "data_version": "reading_zh_hans_v2",
+      "training_script": "Hans"
+    },
+    "windows-batch": {
+      "exit_code": 0
+    }
+  },
+  "cpu_engineering": {
+    "scope": "Tiny RANDOM CPU models: SFT/DPO 4 steps each with step-2 resume, three models x two synthetic generation rows; engineering only, no actual 1.5B quality evidence",
+    "new_runner_training_and_resume": {
+      "sft": {
+        "executed_optimizer_steps": [
+          2,
+          2
+        ],
+        "processed_examples": [
+          4,
+          4
+        ],
+        "completed_rerun_added_training_calls": false
+      },
+      "dpo": {
+        "executed_optimizer_steps": [
+          2,
+          2
+        ],
+        "processed_examples": [
+          4,
+          4
+        ],
+        "completed_rerun_added_training_calls": false
+      }
+    },
+    "final_export_repair_without_optimizer_updates": true,
+    "actual_generation_models": 3,
+    "rows_per_model": 2,
+    "source_breakdowns": 2,
+    "cached_prediction_rerun": true,
+    "offline_html_images_embedded": true,
+    "final_report_tw2s_output_script_check": true,
+    "auxiliary_t2s_scores_separate": true,
+    "raw_predictions_preserved": true
+  },
+  "real_gpu_experiment_executed": false,
+  "human_preference_approval": false,
+  "cloud_source_package": "outputs/packages/posttrain-reading-hans-ready.zip",
+  "old_expanded_mixed_script_data_in_active_bundle": false,
+  "next_action": "Upload fresh source ZIP into a fresh server directory and run bash start_reading_cloud.sh; reuse environment/cache only, not old mixed-script checkpoints"
+}

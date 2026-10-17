@@ -1,0 +1,36 @@
+{
+  "scope": "Tiny RANDOM CPU models: SFT/DPO 4 steps each with step-2 resume, three models x two synthetic generation rows; engineering only, no actual 1.5B quality evidence",
+  "new_runner_training_and_resume": {
+    "sft": {
+      "executed_optimizer_steps": [
+        2,
+        2
+      ],
+      "processed_examples": [
+        4,
+        4
+      ],
+      "completed_rerun_added_training_calls": false
+    },
+    "dpo": {
+      "executed_optimizer_steps": [
+        2,
+        2
+      ],
+      "processed_examples": [
+        4,
+        4
+      ],
+      "completed_rerun_added_training_calls": false
+    }
+  },
+  "final_export_repair_without_optimizer_updates": true,
+  "actual_generation_models": 3,
+  "rows_per_model": 2,
+  "source_breakdowns": 2,
+  "cached_prediction_rerun": true,
+  "offline_html_images_embedded": true,
+  "final_report_tw2s_output_script_check": true,
+  "auxiliary_t2s_scores_separate": true,
+  "raw_predictions_preserved": true
+}

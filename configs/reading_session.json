@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "data_dir": "data/reading_zh_v1",
-  "data_manifest_sha256": "528bbf0c6ba2f311c42f50471e63ac165b8c1fb3b68208d6840909ca3154212a",
+  "data_dir": "data/reading_zh_hans_v2",
+  "data_manifest_sha256": "9b1128eb448376d6bccd03b3a93a484c4ed8cdff820190ad8d455ffd42572831",
   "base_model": "Qwen/Qwen2.5-1.5B",
   "base_revision": "8faed761d45a263340a0528343f099c05c9a4323",
   "max_input_tokens": 1536,
@@ -37,6 +37,8 @@
       "resume_smoke": false
     }
   ],
-  "predeclared_secondary_metric": "OpenCC t2s 0.1.7 conversion of predictions and gold, then the unchanged project EM/character F1 scorer; native script scores retained",
-  "scope": "Expanded Chinese reading QA experiment; actual new GPU results pending"
+  "predeclared_secondary_metric": "Fixed-point OpenCC t2s 0.1.7 prediction/gold normalization is auxiliary only; primary scores use frozen Simplified gold and raw predictions; output-script compliance uses the same fixed-point tw2s policy as training data",
+  "scope": "All-Simplified CMRC + converted DRCD reading QA; distinct version, new GPU experiment pending",
+  "text_transform": "opencc_tw2s_spans_v1",
+  "training_script": "Hans"
 }

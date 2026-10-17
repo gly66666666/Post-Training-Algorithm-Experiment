@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 """Pinned CMRC + DRCD reading data; conservative automated review, never human approval."""
 from collections import Counter
+from functools import lru_cache
 import argparse
 import base64
 import csv
@@ -16,7 +17,16 @@ import urllib.request
 from data_contracts import ROOT, audit_splits, digest, file_sha256, normalized, read_jsonl, require, write_jsonl
 from training_runtime import write_json
 
-VERSION = 'reading_zh_v1'
+VERSION = 'reading_zh_hans_v2'
+TRANSFORM = {
+    'version': 'opencc_tw2s_spans_v1', 'engine': 'opencc-python-reimplemented',
+    'engine_version': '0.1.7', 'configuration': 'tw2s', 'target_script': 'Hans',
+    'passes': 'Iterate tw2s to a fixed point, at most four passes including stability check; reject non-convergence',
+    'scope': 'CMRC and DRCD context/question/all gold/chosen/rejected/review text',
+    'span_policy': 'Accept only exact original span and whole-context == converted prefix + converted answer + converted suffix; otherwise reject',
+    'source_policy': 'Raw pinned sources untouched; retain source IDs, original offsets and canonical text digests',
+    'selection': 'Re-select deterministically after conversion and preference risk review; v1 membership is historical, not a fixed comparison set',
+}
 DRCD_REVISION = 'b944790de5af02c5fbb7cd9cb1473d27d169eebf'
 DRCD_FILES = {
     'train.json': ('DRCD_training.json', '35480d22ed6449adeb1bece5ae27d0889bf8b7af'),
@@ -82,12 +92,53 @@ def fetch_drcd(cache, offline=False):
     return records
 
 
-def make_fold():
+def make_converter(configuration='tw2s'):
     from importlib.metadata import version
     require(version('opencc-python-reimplemented') == '0.1.7', 'Preparation requires pinned OpenCC 0.1.7')
     from opencc import OpenCC
-    convert = OpenCC('t2s').convert
+    convert = OpenCC(configuration).convert
+    return lru_cache(maxsize=16384)(lambda text: simplified_fixed_point(text, convert))
+
+
+def simplified_fixed_point(text, convert):
+    for _ in range(4):
+        following = convert(text)
+        if following == text: return text
+        text = following
+    raise ValueError('Simplified conversion did not converge within four passes')
+
+
+def make_fold():
+    convert = make_converter()
     return lambda text: normalized(convert(text))
+
+
+def remap_span(context, answer, start, convert, converted_context=None):
+    """Prove the new offset by segment composition; never guess a repeated occurrence."""
+    require(isinstance(start, int) and start >= 0 and context[start:start+len(answer)] == answer, 'Original answer span differs')
+    whole = convert(context) if converted_context is None else converted_context
+    prefix, target, suffix = convert(context[:start]), convert(answer), convert(context[start+len(answer):])
+    require(whole == prefix+target+suffix and bool(target), 'Conversion crosses answer boundary; ambiguous span')
+    position = len(prefix)
+    require(whole[position:position+len(target)] == target, 'Converted answer span differs')
+    return target, position
+
+
+def visible_texts(row):
+    """Every model-facing/answer/reviewer text, excluding raw provenance digests."""
+    for field in ('messages', 'prompt', 'chosen', 'rejected'):
+        for message in row.get(field, []): yield message['content']
+    for field in ('answers', 'gold_answers'):
+        yield from row.get(field, [])
+    if 'rejected_source_question' in row: yield row['rejected_source_question']
+
+
+def official_holdout_groups(cache, fold):
+    groups = set()
+    for source, split in [('cmrc2018','dev'),('drcd','dev'),('drcd','test')]:
+        for article in json.loads((Path(cache)/source/(split+'.json')).read_text(encoding='utf-8'))['data']:
+            groups.update(digest(fold(p['context'])) for p in article['paragraphs'])
+    return groups
 
 
 def answer_kind(text):
@@ -117,7 +168,7 @@ def review_pair(question, other_question, gold_answers, rejected, fold=normalize
     return sorted(set(flags))
 
 
-def source_groups(path, source, split, fold, counts):
+def source_groups(path, source, split, fold, counts, convert=None):
     groups = {}
     for article in json.loads(Path(path).read_text(encoding='utf-8'))['data']:
         for paragraph in article['paragraphs']:
@@ -135,10 +186,31 @@ def source_groups(path, source, split, fold, counts):
                 if not answers: counts['invalid_or_long_answer'] += 1; continue
                 qas.append({'qid': qa['id'], 'question': qa['question'], 'answers': answers, 'starts': starts})
             if not qas: continue
+            source_context_digest = digest(context)
+            if convert:
+                converted = convert(context); converted_qas = []
+                if converted != context: counts[source+'_converted_contexts'] += 1
+                for qa in qas:
+                    transformed = []; starts = []; source_starts = []; source_hashes = []
+                    for answer, start in zip(qa['answers'], qa['starts']):
+                        try: target, position = remap_span(context, answer, start, convert, converted)
+                        except ValueError:
+                            counts['conversion_boundary_rejected_answers'] += 1; continue
+                        if target in transformed:
+                            counts['conversion_collapsed_answer_aliases'] += 1; continue
+                        transformed.append(target); starts.append(position); source_starts.append(start); source_hashes.append(digest(answer))
+                        if position != start: counts['conversion_remapped_offsets'] += 1
+                    if not transformed: continue
+                    converted_qas.append({'qid':qa['qid'], 'question':convert(qa['question']), 'answers':transformed, 'starts':starts,
+                        'source_starts':source_starts, 'source_answer_sha256s':source_hashes,
+                        'source_question_sha256':digest(qa['question'])})
+                if not converted_qas: continue
+                context, qas = converted, converted_qas
+                require(all(convert(t)==t for q in qas for t in [context,q['question'],*q['answers']]), 'Conversion is not idempotent')
             gid = digest(fold(context))
             if gid in groups: counts['duplicate_source_paragraph'] += 1; continue
             groups[gid] = {'context': context, 'qas': qas, 'group_id': gid, 'source': source, 'split': split,
-                           'article_id': str(article.get('id', article.get('title', '')))}
+                           'article_id': str(article.get('id', article.get('title', ''))), 'source_context_sha256':source_context_digest}
     return groups
 
 
@@ -164,8 +236,11 @@ def row_for(group, qa, kind, other=None):
            'source_name': source, 'source_revision': revision, 'source_split': group['split'],
            'source_question_id': str(qa['qid']), 'source_article_id': group['article_id'],
            'license': 'CC-BY-SA-4.0' if source == 'cmrc2018' else 'CC-BY-SA-3.0',
-           'language': 'zh', 'script': 'Hans' if source == 'cmrc2018' else 'Hant',
-           'category': 'extractive_qa', 'seed': 42, 'gold_answer_starts': qa['starts']}
+           'language': 'zh', 'script': 'Hans', 'source_script': 'Hans' if source == 'cmrc2018' else 'Hant',
+           'text_transform':TRANSFORM['version'], 'text_transform_sha256':digest(TRANSFORM),
+           'source_context_sha256':group['source_context_sha256'], 'source_question_sha256':qa['source_question_sha256'],
+           'source_gold_answer_starts':qa['source_starts'], 'source_answer_sha256s':qa['source_answer_sha256s'],
+           'category': 'extractive_qa', 'seed': 42, 'gold_answers':qa['answers'], 'gold_answer_starts': qa['starts']}
     messages = [{'role': 'user', 'content': prompt}]
     if kind == 'sft': row['messages'] = messages+[{'role': 'assistant', 'content': qa['answers'][0]}]
     elif kind == 'eval': row.update(messages=messages, answers=qa['answers'], metric='normalized_em,char_f1')
@@ -173,7 +248,8 @@ def row_for(group, qa, kind, other=None):
         row.update(prompt=messages, chosen=[{'role': 'assistant', 'content': qa['answers'][0]}],
                    rejected=[{'role': 'assistant', 'content': other['answers'][0]}], gold_answers=qa['answers'],
                    rejected_source_question_id=str(other['qid']), rejected_source_question=other['question'],
-                   rejected_answer_start=other['starts'][0], label_origin='rule_constructed',
+                   rejected_answer_start=other['starts'][0], rejected_source_answer_start=other['source_starts'][0],
+                   rejected_source_answer_sha256=other['source_answer_sha256s'][0], label_origin='rule_constructed',
                    label_method=POLICY['version'], review_status=POLICY['review_status'],
                    human_reviewed=False, review_policy_sha256=digest(POLICY))
     return row
@@ -182,12 +258,12 @@ def row_for(group, qa, kind, other=None):
 def build(destination, cache, offline=False):
     destination, cache = Path(destination), Path(cache)
     require(not destination.exists() or not any(destination.iterdir()), 'Refusing to overwrite an existing data version')
-    fold = make_fold(); cmrc = cmrc_module(); counters = Counter()
+    convert = make_converter(); fold = lambda text: normalized(convert(text)); cmrc = cmrc_module(); counters = Counter()
     sources = {'cmrc2018': cmrc.fetch_sources(cache/'cmrc2018', offline=offline), 'drcd': fetch_drcd(cache/'drcd', offline)}
     pools = {}
     for source, splits in [('cmrc2018', ('train', 'dev')), ('drcd', ('train', 'dev', 'test'))]:
         for split in splits:
-            pools[(source, split)] = source_groups(cache/source/(split+'.json'), source, split, fold, counters)
+            pools[(source, split)] = source_groups(cache/source/(split+'.json'), source, split, fold, counters, convert)
     # Protect all frozen pilot material, including its final test. The expanded version is independent.
     pilot_groups = set()
     for path in (ROOT/'data/mini_zh').glob('*.jsonl'):
@@ -196,7 +272,7 @@ def build(destination, cache, offline=False):
             material = text.split('\n\n材料：', 1)[1].rsplit('\n\n问题：', 1)[0]
             pilot_groups.add(digest(fold(material)))
     # If a normalized paragraph occurs in any official holdout, exclude it from training.
-    holdout = set().union(*(set(v) for (source, split), v in pools.items() if split != 'train'))
+    holdout = official_holdout_groups(cache, fold)
     used = set(pilot_groups); prepared = {}; reviews = []; eligibility = {}
     for key, values in pools.items():
         eligibility['/'.join(key)] = len(values)
@@ -237,7 +313,8 @@ def build(destination, cache, offline=False):
             writer.writerow({k: "'"+v if isinstance(v, str) and v.startswith(('=', '+', '-', '@')) else v for k, v in row.items()})
     manifest = {'schema_version': 1, 'version': VERSION, 'seed': 42, 'files': files, 'sources': sources,
         'review_policy': POLICY, 'review_policy_sha256': digest(POLICY),
-        'grouping': 'One QA per paragraph; OpenCC t2s 0.1.7 + NFKC/whitespace/case normalization for group IDs only; original text unchanged',
+        'text_transform':TRANSFORM, 'text_transform_sha256':digest(TRANSFORM),
+        'grouping': 'One QA per paragraph; all model-visible text converted with OpenCC tw2s 0.1.7; group IDs use converted context + NFKC/whitespace/case normalization',
         'pilot_isolation': 'All 296 frozen pilot paragraphs excluded; original datasets not modified',
         'holdout_policy': 'Official dev/test paragraphs excluded from training; CMRC dev split by paragraph into validation/final test; DRCD official test used only for final test',
         'eligible_source_paragraphs': eligibility, 'filter_counts': dict(counters),
@@ -249,17 +326,19 @@ def build(destination, cache, offline=False):
     return manifest
 
 
-def audit(folder, verify_sources=False, cache=None):
+def audit(folder, verify_sources=False, cache=None, verify_script=False):
     folder = Path(folder); manifest = json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
     require(manifest['version'] == VERSION and manifest['review_policy_sha256'] == digest(POLICY), 'Data/review policy version changed')
     require(manifest['review_policy'] == POLICY, 'Review policy content changed')
-    fold = make_fold() if verify_sources else normalized
+    require(manifest.get('text_transform') == TRANSFORM and manifest.get('text_transform_sha256') == digest(TRANSFORM), 'Simplified transform policy differs')
+    convert = make_converter() if verify_sources or verify_script else None
+    fold = (lambda text: normalized(convert(text))) if convert else normalized
     pools = {}; splits = {}; counts = Counter()
     if verify_sources:
         cache = Path(cache); cmrc_module().fetch_sources(cache/'cmrc2018', offline=True); fetch_drcd(cache/'drcd', True)
         for source, split in [('cmrc2018','train'),('cmrc2018','dev'),('drcd','train'),('drcd','dev'),('drcd','test')]:
-            pools[(source, split)] = source_groups(cache/source/(split+'.json'), source, split, fold, Counter())
-        holdout=set().union(*(set(values) for (source,split),values in pools.items() if split!='train'))
+            pools[(source, split)] = source_groups(cache/source/(split+'.json'), source, split, fold, Counter(), convert)
+        holdout=official_holdout_groups(cache, fold)
         pilot=set()
         for path in (ROOT/'data/mini_zh').glob('*.jsonl'):
             for row in read_jsonl(path):
@@ -275,11 +354,19 @@ def audit(folder, verify_sources=False, cache=None):
             source = row['source_name']; require(row['source_split'] == next(s for n,s,_ in selections if n == source), 'Official split differs')
             require(row['source_revision']==(cmrc_module().REVISION if source=='cmrc2018' else DRCD_REVISION), 'Source revision differs')
             expected = 'CC-BY-SA-4.0' if source == 'cmrc2018' else 'CC-BY-SA-3.0'
-            require(row['license'] == expected and row['script'] == ('Hans' if source == 'cmrc2018' else 'Hant'), 'License/script differs')
+            require(row['license'] == expected and row['script'] == 'Hans' and row['source_script'] == ('Hans' if source == 'cmrc2018' else 'Hant'), 'License/script differs')
             text = row['prompt' if kind == 'preference' else 'messages'][0]['content']
             material, question = text.split('\n\n材料：', 1)[1].rsplit('\n\n问题：', 1)
             require(row['prompt_hash'] == digest(normalized(text)), 'Prompt digest differs')
+            require(row['group_id'] == digest(normalized(material)), 'Simplified material group digest differs')
+            require(row['text_transform']==TRANSFORM['version'] and row['text_transform_sha256']==digest(TRANSFORM), 'Row transform differs')
+            require(len(row['gold_answers'])==len(row['gold_answer_starts'])==len(row['source_gold_answer_starts'])==len(row['source_answer_sha256s']), 'Answer provenance lengths differ')
+            require(all(material[start:start+len(answer)]==answer for answer,start in zip(row['gold_answers'],row['gold_answer_starts'])), 'Converted gold span differs')
+            if convert:
+                for value in visible_texts(row):
+                    require(convert(value)==value, 'Traditional/unstable text in '+row['id']);counts['simplified_text_fields_verified'] += 1
             answers = row['gold_answers'] if kind == 'preference' else row['answers'] if kind == 'eval' else [row['messages'][-1]['content']]
+            require(all(a in row['gold_answers'] for a in answers), 'Gold aliases differ')
             require(all(a in material for a in answers), 'Gold answer not in material')
             if kind == 'preference':
                 require(row['label_origin'] == 'rule_constructed' and row['human_reviewed'] is False, 'Misrepresented preference origin')
@@ -291,26 +378,53 @@ def audit(folder, verify_sources=False, cache=None):
                 require(row['source_split']!='train' or row['group_id'] not in holdout, 'Official holdout material leaked into training')
                 group = pools[(source,row['source_split'])][row['group_id']]
                 qa = next(q for q in group['qas'] if str(q['qid']) == row['source_question_id'])
-                require(group['context'] == material and qa['question'] == question and set(answers) <= set(qa['answers']), 'Source QA differs')
+                require(group['context'] == material and qa['question'] == question and row['gold_answers'] == qa['answers'], 'Source QA differs')
+                for field, value in [('gold_answer_starts',qa['starts']),('source_gold_answer_starts',qa['source_starts']),
+                    ('source_answer_sha256s',qa['source_answer_sha256s']),('source_question_sha256',qa['source_question_sha256']),
+                    ('source_context_sha256',group['source_context_sha256'])]:
+                    require(row[field]==value, 'Converted source provenance differs: '+field)
                 if kind == 'preference':
                     other = next(q for q in group['qas'] if str(q['qid']) == row['rejected_source_question_id'])
-                    require(other['question'] == row['rejected_source_question'] and row['rejected'][0]['content'] in other['answers'], 'Negative source QA differs')
+                    require(other['question'] == row['rejected_source_question'] and row['rejected'][0]['content'] == other['answers'][0], 'Negative source QA differs')
+                    require(row['rejected_answer_start']==other['starts'][0] and row['rejected_source_answer_start']==other['source_starts'][0] and
+                        row['rejected_source_answer_sha256']==other['source_answer_sha256s'][0], 'Negative converted provenance differs')
                 counts['source_verified'] += 1
             counts['records'] += 1
         splits[name] = rows
+    expected_reviews = {}
+    for split in ('pref_train','pref_validation'):
+        for row in splits[split]:
+            material, question = row['prompt'][0]['content'].split('\n\n材料：',1)[1].rsplit('\n\n问题：',1)
+            expected_reviews[(split,row['id'])] = {'question':question,'context':material,'chosen':row['chosen'][0]['content'],
+                'rejected':row['rejected'][0]['content'],'rejected_source_question':row['rejected_source_question'],
+                'source':row['source'],'script':'Hans','automated_review':POLICY['review_status'],'human_decision':'','human_notes':''}
+    seen_reviews = set()
+    with (folder/'preference-review.csv').open(encoding='utf-8-sig',newline='') as handle:
+        for record in csv.DictReader(handle):
+            key = (record['split'],record['id'])
+            require(key in expected_reviews and key not in seen_reviews, 'Missing/duplicate/unknown review row')
+            seen_reviews.add(key)
+            for field,value in expected_reviews[key].items():
+                safe_value = "'"+value if value.startswith(('=','+','-','@')) else value
+                require(record[field]==safe_value, 'Review CSV differs from frozen row: '+field)
+            if convert:
+                for field in ('question','chosen','rejected','rejected_source_question','context'):
+                    require(convert(record[field])==record[field], 'Traditional review CSV text');counts['simplified_review_fields_verified'] += 1
+    require(seen_reviews==set(expected_reviews), 'Review CSV incomplete')
     audit_splits(splits)
     return {'status': 'passed', 'files': manifest['files'], 'counts': dict(counts), 'full_source_verification': verify_sources,
             'review_scope': POLICY['review_status'], 'human_preference_approval': False,
-            'pilot_and_official_holdout_exclusion_verified':verify_sources}
+            'pilot_and_official_holdout_exclusion_verified':verify_sources, 'full_simplified_script_verification':bool(convert),
+            'script_standard':'OpenCC tw2s 0.1.7 fixed point; original sources and offsets independently verified when --source-audit'}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--out-dir', type=Path, default=ROOT/'data/reading_zh_v1')
+    ap.add_argument('--out-dir', type=Path, default=ROOT/('data/'+VERSION))
     ap.add_argument('--cache-dir', type=Path, default=ROOT/'data/source_cache')
-    ap.add_argument('--audit', action='store_true'); ap.add_argument('--source-audit', action='store_true'); ap.add_argument('--offline', action='store_true')
+    ap.add_argument('--audit', action='store_true'); ap.add_argument('--source-audit', action='store_true'); ap.add_argument('--script-audit', action='store_true'); ap.add_argument('--offline', action='store_true')
     args = ap.parse_args()
-    result = audit(args.out_dir, args.source_audit, args.cache_dir) if args.audit else build(args.out_dir,args.cache_dir,args.offline)
+    result = audit(args.out_dir, args.source_audit, args.cache_dir, args.script_audit) if args.audit else build(args.out_dir,args.cache_dir,args.offline)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

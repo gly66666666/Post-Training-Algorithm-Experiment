@@ -25,9 +25,9 @@
 
 2026-10-16 补充 CUDA 12.4 独立依赖方案：保留平台 PyTorch 2.5.1 镜像，在虚拟环境安装 PyTorch 2.6.0 与配套训练库。本地 CPU 直接运行生产入口的 SFT/DPO 恢复对照均通过；同时检查旧版 TRL 的 prompt 截断、额外 EOS 和不支持的消融，详见 [适配验收记录](experiments/2026-10-16-cu124-compatibility.md)。真实 Linux GPU 两阶段运行与恢复已通过，本轮实际环境和边界见 [GPU 实验报告](experiments/2026-10-16-gpu-pilot/README.md)；此前 CPU 参数差异为 0 的证据不等于 GPU 连续/恢复等价性实验。
 
-**扩容版已准备（2026-10-17，真实新 GPU 结果待运行）：** [一键上云完整操作说明](docs/14-reading-cloud.md) · [数据卡和来源](data/reading_zh_v1/README.md) · [冻结数据清单](data/reading_zh_v1/manifest.json) · [全量自动审核/验收](experiments/2026-10-17-reading-preparation.json)。
+**全简体扩容版已准备（2026-10-17，真实新 GPU 结果待运行）：** [一键上云完整操作说明](docs/14-reading-cloud.md) · [数据卡和来源](data/reading_zh_hans_v2/README.md) · [冻结数据清单](data/reading_zh_hans_v2/manifest.json) · [简体升级与验收说明](experiments/2026-10-17-reading-hans-preparation.md) · [全量自动审核/验收](experiments/2026-10-17-reading-hans-preparation.json)。
 
-| 新数据 | CMRC2018 简体 | DRCD 原繁体 | 总量 |
+| 新数据 | CMRC2018 简体 | DRCD 已转简体 | 总量 |
 |---|---:|---:|---:|
 | SFT 训练 | 1024 | 2048 | 3072 |
 | 偏好训练 | 512 | 1024 | 1536 对 |
@@ -35,9 +35,11 @@
 | 生成验证 | 128 | 128 | 256 |
 | 最终测试 | 256 | 256 | 512 |
 
-全部 5632 条核对原始来源和答案跨度；以 OpenCC 繁简归一化材料进行跨来源分组，实际文本保留简繁体；旧 296 条 mini 材料全部排除。偏好是经过来源、跨度、别名、长度、问法等自动风险审核的规则负例，**没有逐条人工偏好批准**；完整复核表和各来源许可证随数据提供。
+全部 5632 条的材料、问题、全部参考答案、chosen/rejected 及 1664 对审核表统一转为简体；固定 OpenCC tw2s 0.1.7 并重复转换到稳定。重新核对原始与转换后答案跨度、来源、哈希和跨集合隔离，旧 296 条 mini 材料全部排除。CMRC/DRCD 来源与原始版本继续分别保留。新冻结版本 `reading_zh_hans_v2` 不混用旧版检查点，默认输出改为 `outputs/reading-hans-session`。偏好是经过来源、跨度、别名、长度、问法等自动风险审核的规则负例，**没有逐条人工偏好批准**；完整复核表和各来源许可证随数据提供。
 
-本机双击 `prepare_local.cmd`。服务器执行 **`bash start_reading_cloud.sh`**（`bash start_next_session.sh`、`bash start_cloud_cn.sh` 默认同样进入扩容版），一次完成：国内源安装/复用环境 → 新训 3072 条 SFT → 同一起点的三组 1536 对 DPO 对照 → 五模型各 256 题生成评测 → 分 CMRC/DRCD 报告与原始/繁简辅助分数 → 自动轻量结果和完整模型备份。此次从固定 Base 新训，**不需要上传旧 7.5 GiB 模型包**。
+当前正式训练请使用本段的全简体入口；后文旧 mini 命令保留为历史工程示例。
+
+本机双击 `prepare_local.cmd`。服务器执行 **`bash start_reading_cloud.sh`**（`bash start_next_session.sh`、`bash start_cloud_cn.sh` 默认同样进入扩容版），一次完成：国内源安装/复用环境 → 新训 3072 条 SFT → 同一起点的三组 1536 对 DPO 对照 → 五模型各 256 题生成评测 → 分 CMRC/DRCD 报告、主/辅助分数及繁体输出统计 → 自动轻量结果和完整模型备份。此次从固定 Base 新训，**不需要上传旧 7.5 GiB 模型包**。
 
 默认环境/训练/评测子进程预算 180 分钟，完整备份另需时间；不会自动关机。完整模型 ZIP 会另占磁盘空间，空间不足会明确失败并保留模型。512 道最终测试只在显式 `--task evaluate --final-test` 时生成。完整命令、失败续跑、保存及退出见 [操作说明](docs/14-reading-cloud.md)。
 

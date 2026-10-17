@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "version": "reading_zh_hans_v2",
+  "offline": true,
+  "independently_rebuilt_files": 10,
+  "all_generated_bytes_identical": true,
+  "scope": "Six JSONLs, frozen manifest, full review CSV and two source notices; data card maintained separately"
+}

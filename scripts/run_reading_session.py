@@ -12,7 +12,7 @@ import uuid
 
 from backup_run import pack
 from data_contracts import ROOT, digest, file_sha256, require
-from prepare_reading_zh import audit
+from prepare_reading_zh import VERSION, audit
 from run_next_session import BudgetRunner, gpu_samples, setup_python, verify_source_bundle
 from run_cloud_pipeline import (configure_sources, DEFAULT_HF_ENDPOINT, DEFAULT_PYPI_INDEX, DEFAULT_TORCH_INDEX,
     disk_check, ensure_no_manual_training, https_source, inspect_stage, nonnegative_finite,
@@ -21,8 +21,9 @@ from training_runtime import write_json
 
 
 def validate_reading_plan(plan):
-    require(plan.get('schema_version')==1 and plan.get('data_dir')=='data/reading_zh_v1', 'Unexpected reading plan/data version')
+    require(plan.get('schema_version')==1 and plan.get('data_dir')=='data/'+VERSION, 'Unexpected reading plan/data version')
     require(file_sha256(ROOT/plan['data_dir']/'manifest.json')==plan['data_manifest_sha256'], 'Reading manifest changed')
+    require(plan.get('training_script')=='Hans' and plan.get('text_transform')=='opencc_tw2s_spans_v1', 'Expected all-Simplified plan')
     require(plan['base_revision']=='8faed761d45a263340a0528343f099c05c9a4323', 'Base model revision changed')
     require([(j['name'],j['stage'],j['steps']) for j in plan['training']]==[
         ('sft','sft',384),('dpo','dpo',384),('dpo-lr1e5','dpo',384),('dpo-steps768','dpo',768)], 'Unexpected reading jobs')
@@ -34,7 +35,7 @@ def description(plan, args):
         'sft_rows':3072,'preference_pairs':1536,'preference_review':'Automatic provenance/span/risk checks; not human preference approval',
         'training':plan['training'] if args.task=='full' else plan['training'][:1] if args.task=='sft' else [],
         'evaluation_rows_per_model':512 if args.final_test else 256,'models':2 if args.task=='sft' else 5,
-        'source_breakdown':['cmrc2018 / simplified','drcd / original traditional'],
+        'data_version':VERSION,'training_script':'Hans','source_breakdown':['cmrc2018 / simplified','drcd / converted to simplified'],
         'fresh_base_start':True,'original_pilot_archive_required':False,
         'max_session_minutes':args.max_session_minutes,'automatic_instance_shutdown':False,'backup_mode':args.backup_mode,
         'final_test':args.final_test}
@@ -68,7 +69,7 @@ def train_job(job, output, python, runner, minimum_free):
 
 def evaluation_plan(plan, output, final_test=False, sft_only=False):
     labels=['sft'] if sft_only else [job['name'] for job in plan['training']]
-    return {'schema_version':1,'split':'test' if final_test else 'validation',
+    return {'schema_version':1,'data_version':VERSION,'training_script':'Hans','split':'test' if final_test else 'validation',
         'data':plan['data_dir']+('/eval_test.jsonl' if final_test else '/eval_validation.jsonl'),
         'seed':42,'max_new_tokens':64,'max_input_tokens':1536,'bootstrap':2000,
         'models':[{'label':'base','model':plan['base_model'],'revision':plan['base_revision'],'remote':True}]+
@@ -81,7 +82,7 @@ def backups(output, mode, stamp):
     result=ROOT.parent/('reading-results-'+stamp+'.zip');pack(ROOT,result,result_root=output)
     full=None
     if mode=='full' and (output/'training').is_dir():
-        folders=[output/'training',output/'configs',ROOT/'data/reading_zh_v1']
+        folders=[output/'training',output/'configs',ROOT/('data/'+VERSION)]
         bytes_needed=sum(p.stat().st_size for folder in folders for p in folder.rglob('*') if p.is_file())
         require(shutil.disk_usage(ROOT).free>bytes_needed+2*2**30,
                 'Small results saved, but full backup needs more free disk. Preserve models and use --backup-mode results or a larger disk.')
@@ -97,7 +98,7 @@ def main():
     ap.add_argument('--check-only',action='store_true');ap.add_argument('--plan-only',action='store_true')
     ap.add_argument('--final-test',action='store_true')
     ap.add_argument('--plan',type=Path,default=ROOT/'configs/reading_session.json')
-    ap.add_argument('--output-root',type=Path,default=ROOT/'outputs/reading-session')
+    ap.add_argument('--output-root',type=Path,default=ROOT/'outputs/reading-hans-session')
     ap.add_argument('--cache-root',type=Path,default=ROOT/'.cache');ap.add_argument('--env-dir',default='.venv-cu124');ap.add_argument('--python')
     ap.add_argument('--setup',choices=['auto','always','never'],default='auto')
     ap.add_argument('--pypi-index',type=https_source,default=os.environ.get('CLOUD_PYPI_INDEX_URL',DEFAULT_PYPI_INDEX))
@@ -136,6 +137,7 @@ def main():
             require(os.name=='posix','Actual GPU session requires Linux; use --check-only locally')
             disk_check(ROOT,args.min_free_gb);python=setup_python(args,runner,environment,sources)
             runner.step('reading-dependencies',[str(python),'-m','pip','install','--index-url',sources['pypi_index'],'--timeout','60','--retries','3','-r','requirements.reading.txt'])
+            runner.step('full-simplified-text-audit',[str(python),'scripts/prepare_reading_zh.py','--audit','--script-audit'])
             runner.step('reading-pip-check',[str(python),'-m','pip','check'])
             freeze=runner.step('environment-lock',[str(python),'-m','pip','freeze'],capture=True)
             (runner.log_dir/'environment.lock.txt').write_text(freeze,encoding='utf-8',newline='\n')

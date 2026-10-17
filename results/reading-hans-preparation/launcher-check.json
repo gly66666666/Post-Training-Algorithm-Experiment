@@ -1,0 +1,32 @@
+{
+  "repository": {
+    "exit_code": 0
+  },
+  "start_reading_cloud.sh-syntax": {
+    "exit_code": 0
+  },
+  "start_reading_cloud.sh-plan": {
+    "exit_code": 0,
+    "data_version": "reading_zh_hans_v2",
+    "training_script": "Hans"
+  },
+  "start_next_session.sh-syntax": {
+    "exit_code": 0
+  },
+  "start_next_session.sh-plan": {
+    "exit_code": 0,
+    "data_version": "reading_zh_hans_v2",
+    "training_script": "Hans"
+  },
+  "start_cloud_cn.sh-syntax": {
+    "exit_code": 0
+  },
+  "start_cloud_cn.sh-plan": {
+    "exit_code": 0,
+    "data_version": "reading_zh_hans_v2",
+    "training_script": "Hans"
+  },
+  "windows-batch": {
+    "exit_code": 0
+  }
+}

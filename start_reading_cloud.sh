@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 TASK_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 cd "$TASK_ROOT"
-for TASK_FILE in scripts/run_reading_session.py scripts/prepare_reading_zh.py scripts/reading_checks.py scripts/report_reading_session.py configs/reading_session.json data/reading_zh_v1/manifest.json requirements.reading.txt; do
+for TASK_FILE in scripts/run_reading_session.py scripts/prepare_reading_zh.py scripts/reading_checks.py scripts/report_reading_session.py configs/reading_session.json data/reading_zh_hans_v2/manifest.json requirements.reading.txt; do
   if [[ ! -f "$TASK_FILE" ]]; then printf '[failed] Missing %s; extract the complete reading source ZIP.\n' "$TASK_FILE" >&2; exit 2; fi
 done
 TASK_BOOTSTRAP="${BOOTSTRAP_PYTHON:-python}"

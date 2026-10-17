@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "version": "reading_zh_hans_v2",
+  "seed": 42,
+  "files": {
+    "pref_train.jsonl": {
+      "rows": 1536,
+      "kind": "preference",
+      "sha256": "244f2a6ba12cc455f4186ad2ce52c6feaf724ebb29230c9facb3ce2d9214b05a",
+      "by_source": {
+        "cmrc2018": 512,
+        "drcd": 1024
+      }
+    },
+    "sft_train.jsonl": {
+      "rows": 3072,
+      "kind": "sft",
+      "sha256": "82930039a3d4ec240205e4c581e51d8b07be1dc9a2b05ed8659a059e22d3bb02",
+      "by_source": {
+        "cmrc2018": 1024,
+        "drcd": 2048
+      }
+    },
+    "pref_validation.jsonl": {
+      "rows": 128,
+      "kind": "preference",
+      "sha256": "7e2c16835e668d8b5607b92545444aeeeb5733a4afad981c41818b0aecb39f35",
+      "by_source": {
+        "cmrc2018": 64,
+        "drcd": 64
+      }
+    },
+    "sft_validation.jsonl": {
+      "rows": 128,
+      "kind": "sft",
+      "sha256": "b62fdecf5f9dd31e1c1c5666bba502e74b0fc6a1a7d3d4ef61057767b4639f80",
+      "by_source": {
+        "cmrc2018": 64,
+        "drcd": 64
+      }
+    },
+    "eval_validation.jsonl": {
+      "rows": 256,
+      "kind": "eval",
+      "sha256": "2f616111eeb3b937cb6d6f412d7005b2c60d33211d99c056d208ad39a406a705",
+      "by_source": {
+        "cmrc2018": 128,
+        "drcd": 128
+      }
+    },
+    "eval_test.jsonl": {
+      "rows": 512,
+      "kind": "eval",
+      "sha256": "bc967e9836f29543021adac1d02bbd0ecac10f7632c5aa1d8b2b62f748f2a7d4",
+      "by_source": {
+        "cmrc2018": 256,
+        "drcd": 256
+      }
+    }
+  },
+  "sources": {
+    "cmrc2018": {
+      "train.json": {
+        "url": "https://raw.githubusercontent.com/ymcui/cmrc2018/c0eb1b6ba219847457e6af3180da722bbeb656af/squad-style-data/cmrc2018_train.json",
+        "revision": "c0eb1b6ba219847457e6af3180da722bbeb656af",
+        "sha256": "5497aa2f81908e31d6b0e27d99b1f90ab63a8f58fa92fffe5d17cf62eba0c212",
+        "git_blob_sha1": "cd56f7d38f6f4a6f92df2616479bbf134a37bebf"
+      },
+      "dev.json": {
+        "url": "https://raw.githubusercontent.com/ymcui/cmrc2018/c0eb1b6ba219847457e6af3180da722bbeb656af/squad-style-data/cmrc2018_dev.json",
+        "revision": "c0eb1b6ba219847457e6af3180da722bbeb656af",
+        "sha256": "e9ff74231f05c230c6fa88b84441ee334d97234cbb610991cd94b82db00c7f1f",
+        "git_blob_sha1": "94c1f2df14a669b0b7b836665d6339a34df8aa97"
+      },
+      "LICENCE": {
+        "url": "https://raw.githubusercontent.com/ymcui/cmrc2018/c0eb1b6ba219847457e6af3180da722bbeb656af/LICENCE",
+        "revision": "c0eb1b6ba219847457e6af3180da722bbeb656af",
+        "sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
+        "git_blob_sha1": "3b7b82d0da2db857eda1a798dbd908ea136f07b5"
+      },
+      "README_CN.md": {
+        "url": "https://raw.githubusercontent.com/ymcui/cmrc2018/c0eb1b6ba219847457e6af3180da722bbeb656af/README_CN.md",
+        "revision": "c0eb1b6ba219847457e6af3180da722bbeb656af",
+        "sha256": "421ca4845266722ea07d1f234f7aa5002a6f58a461ae7b4bbeb937a01d94427a",
+        "git_blob_sha1": "ec2f9e56a67b25bd5cb7335b4daeaf4126f3e4f6"
+      }
+    },
+    "drcd": {
+      "train.json": {
+        "url": "https://raw.githubusercontent.com/DRCKnowledgeTeam/DRCD/b944790de5af02c5fbb7cd9cb1473d27d169eebf/DRCD_training.json",
+        "revision": "b944790de5af02c5fbb7cd9cb1473d27d169eebf",
+        "git_blob_sha1": "35480d22ed6449adeb1bece5ae27d0889bf8b7af",
+        "sha256": "5e6268091ab98f0bb858f03c77fba85e23b31e49a91638e4f22d0d8ec703f79a"
+      },
+      "dev.json": {
+        "url": "https://raw.githubusercontent.com/DRCKnowledgeTeam/DRCD/b944790de5af02c5fbb7cd9cb1473d27d169eebf/DRCD_dev.json",
+        "revision": "b944790de5af02c5fbb7cd9cb1473d27d169eebf",
+        "git_blob_sha1": "daa42e47130e8d5b907b87e75cecc8fb807fd4f5",
+        "sha256": "e236df03861ba241bd7b29628cd48b3b8e339c60137e041a4358b5320ed61928"
+      },
+      "test.json": {
+        "url": "https://raw.githubusercontent.com/DRCKnowledgeTeam/DRCD/b944790de5af02c5fbb7cd9cb1473d27d169eebf/DRCD_test.json",
+        "revision": "b944790de5af02c5fbb7cd9cb1473d27d169eebf",
+        "git_blob_sha1": "341eda001e27a375f14e6b40976b2492b925eae2",
+        "sha256": "d9de0b4d247a8391ac8daee6c02c2c8272b75562a1e2377b50ae04ecc09a7438"
+      },
+      "README.md": {
+        "url": "https://raw.githubusercontent.com/DRCKnowledgeTeam/DRCD/b944790de5af02c5fbb7cd9cb1473d27d169eebf/README.md",
+        "revision": "b944790de5af02c5fbb7cd9cb1473d27d169eebf",
+        "git_blob_sha1": "59f5599b2bebca5d42d77542cbbcdda16937774c",
+        "sha256": "df7c740cbe95a8bc7affc8aa0dd01736fc3becf5fe18fb82a7eefe451f3c3520"
+      }
+    }
+  },
+  "review_policy": {
+    "version": "same_context_swap_conservative_v2",
+    "answer_chars": [
+      2,
+      24
+    ],
+    "maximum_length_ratio": 2.0,
+    "maximum_question_bigram_jaccard": 0.6,
+    "maximum_answer_character_overlap": 0.7,
+    "ambiguous_question_pattern": "哪些|哪幾|哪几|分別|分别|各自|包括|包含|以及|之一|或是|或者",
+    "label_origin": "rule_constructed",
+    "review_status": "automated_provenance_span_risk_review_passed",
+    "human_reviewed": false,
+    "limitations": "Gold comes from human QA spans; rejected is another QA answer. Rules reduce risk but do not prove semantic invalidity. No human preference approval."
+  },
+  "review_policy_sha256": "76c2784a98fb76709d13db5a6a4a351fef921a2e8adb7ce01544cdf66f5c3519",
+  "text_transform": {
+    "version": "opencc_tw2s_spans_v1",
+    "engine": "opencc-python-reimplemented",
+    "engine_version": "0.1.7",
+    "configuration": "tw2s",
+    "target_script": "Hans",
+    "passes": "Iterate tw2s to a fixed point, at most four passes including stability check; reject non-convergence",
+    "scope": "CMRC and DRCD context/question/all gold/chosen/rejected/review text",
+    "span_policy": "Accept only exact original span and whole-context == converted prefix + converted answer + converted suffix; otherwise reject",
+    "source_policy": "Raw pinned sources untouched; retain source IDs, original offsets and canonical text digests",
+    "selection": "Re-select deterministically after conversion and preference risk review; v1 membership is historical, not a fixed comparison set"
+  },
+  "text_transform_sha256": "ac8dc4572123c6fa4c996d3b6d588ea22f41b9b5308e01b4dfb5e9edf4c3271e",
+  "grouping": "One QA per paragraph; all model-visible text converted with OpenCC tw2s 0.1.7; group IDs use converted context + NFKC/whitespace/case normalization",
+  "pilot_isolation": "All 296 frozen pilot paragraphs excluded; original datasets not modified",
+  "holdout_policy": "Official dev/test paragraphs excluded from training; CMRC dev split by paragraph into validation/final test; DRCD official test used only for final test",
+  "eligible_source_paragraphs": {
+    "cmrc2018/train": 1956,
+    "cmrc2018/dev": 699,
+    "drcd/train": 7556,
+    "drcd/dev": 930,
+    "drcd/test": 949
+  },
+  "filter_counts": {
+    "paragraph_length_or_language": 1156,
+    "invalid_or_long_answer": 1118,
+    "cmrc2018_converted_contexts": 461,
+    "drcd_converted_contexts": 9437,
+    "duplicate_source_paragraph": 2,
+    "conversion_boundary_rejected_answers": 3,
+    "length_imbalance": 8466,
+    "answer_boundary_or_uncertainty": 4676,
+    "answer_length": 3298,
+    "answer_type_shortcut": 9154,
+    "ambiguous_plural_question": 1304,
+    "answer_in_question": 940,
+    "gold_alias_overlap": 425,
+    "possible_answer_alias": 824,
+    "similar_questions": 36
+  },
+  "review_csv_sha256": "e2def0bf8fb36a1827a450f77f0103cc415514e99b6763d928d9b82d5ffbbf69",
+  "licenses": {
+    "cmrc2018": "CC-BY-SA-4.0",
+    "drcd": "CC-BY-SA-3.0"
+  },
+  "scope": "Chinese reading-comprehension data, not general chat alignment; automatic review is not human preference approval"
+}

@@ -8,6 +8,7 @@ from pathlib import Path
 from data_contracts import ROOT, read_jsonl, require
 from eval_suite import aggregate, offline_html, safe_csv, scorer
 from training_runtime import write_json
+from prepare_reading_zh import make_converter
 
 
 def source_scores(data, predictions, seed=42, bootstrap=2000, convert=None):
@@ -22,21 +23,35 @@ def source_scores(data, predictions, seed=42, bootstrap=2000, convert=None):
     return result
 
 
+def script_compliance(data, predictions, convert):
+    """Raw predictions remain authoritative; count outputs that the training tw2s policy would change."""
+    sources={r['id']:r['source_name'] for r in data};result={}
+    for source in sorted(set(sources.values())):
+        rows=[r for r in predictions if sources.get(r['id'])==source]
+        changed=[r['id'] for r in rows if convert(r['output'])!=r['output']]
+        result[source]={'n':len(rows),'non_simplified_outputs':len(changed),'non_simplified_ids':changed,
+            'simplified_output_rate_percent':100*(len(rows)-len(changed))/len(rows) if rows else None,
+            'criterion':'Raw output equals fixed-point OpenCC tw2s 0.1.7 conversion; empty/incorrect outputs can still satisfy script criterion'}
+    return result
+
+
 def build(output,evaluation,plots=True,bootstrap_override=None):
     output,evaluation=Path(output),Path(evaluation);quality=aggregate(evaluation)
     report=evaluation/'source-report';report.mkdir(parents=True,exist_ok=True)
     plan=json.loads((evaluation/'plan.json').read_text(encoding='utf-8'))
     data=read_jsonl(ROOT/plan['data'],'eval');bootstrap=bootstrap_override or plan['bootstrap']
-    from opencc import OpenCC
-    convert=OpenCC('t2s').convert
-    by_source={};secondary={};table=[];paired=[]
+    convert=make_converter('t2s');script_convert=make_converter()
+    by_source={};secondary={};compliance={};table=[];paired=[]
     for model in plan['models']:
         label=model['label'];predictions=read_jsonl(evaluation/(label+'.jsonl'))
         by_source[label]=source_scores(data,predictions,plan['seed'],bootstrap)
         secondary[label]=source_scores(data,predictions,plan['seed'],bootstrap,convert)
+        compliance[label]=script_compliance(data,predictions,script_convert)
         for source,record in by_source[label].items():
             table.append({'model':label,'source':source,'n':record['n'],'em':record['em'],'char_f1':record['char_f1'],
                 'em_ci95':record['em_ci95'],'char_f1_ci95':record['char_f1_ci95'],
+                'non_simplified_outputs':compliance[label][source]['non_simplified_outputs'],
+                'simplified_output_rate_percent':compliance[label][source]['simplified_output_rate_percent'],
                 'secondary_t2s_em':secondary[label][source]['em'],'secondary_t2s_char_f1':secondary[label][source]['char_f1']})
     for left,right in plan['comparisons']:
         for source in by_source[left]:
@@ -70,10 +85,11 @@ def build(output,evaluation,plots=True,bootstrap_override=None):
             'resume_nodes':sorted({c['restored_start_global_step'] for c in calls if c.get('restored_start_global_step')})}
     if training:safe_csv(report/'training-summary.csv',training)
     result={'scope':'Actual saved reading predictions and training evidence; custom metrics, not official CMRC/DRCD leaderboard scores',
-        'generation':quality,'by_source':by_source,'secondary_opencc_t2s':secondary,'source_comparisons':paired,'training':training,
+        'training_script':'Hans','data_version':plan.get('data_version','synthetic_fixture'),
+        'output_script_compliance':compliance,'generation':quality,'by_source':by_source,'secondary_opencc_t2s':secondary,'source_comparisons':paired,'training':training,
         'limits':['Preference labels passed automatic provenance/span/risk checks, not human preference approval',
             'Single seed; paragraph bootstrap does not remove pretraining contamination or all article-level dependence',
-            'Secondary OpenCC t2s scoring is declared in advance; primary native-script metrics remain unchanged',
+            'Secondary OpenCC t2s scoring is declared in advance; primary Simplified-gold/raw-prediction metrics remain unchanged',
             'Sparse logged loss averages are descriptive; not exact full-run or token-weighted loss',
             'No automatic best-checkpoint selection on final test; intervals not adjusted for multiple comparisons']}
     write_json(report/'reading-summary.json',result)
@@ -91,7 +107,7 @@ def build(output,evaluation,plots=True,bootstrap_override=None):
                 ax.bar(x,values,width=.34,label=source,yerr=errors,capsize=3)
             ax.set(xticks=range(len(labels)),xticklabels=labels,ylabel='Score (%)',ylim=(0,100),title=key+' by source')
             ax.tick_params(axis='x',rotation=25);ax.legend();ax.grid(axis='y',alpha=.2)
-        fig.suptitle(f"Actual reading generation | {plan['split']} | n={len(data)} | native script")
+        fig.suptitle(f"Actual reading generation | {plan['split']} | n={len(data)} | Simplified gold; raw predictions")
         fig.savefig(report/'source-quality.png',dpi=180);fig.savefig(report/'source-quality.svg');plt.close(fig)
         if histories:
             fig,axes=plt.subplots(2,2,figsize=(12,8),layout='constrained')
@@ -106,10 +122,14 @@ def build(output,evaluation,plots=True,bootstrap_override=None):
                     if axes[row,col].get_legend_handles_labels()[0]:axes[row,col].legend()
             fig.savefig(report/'reading-training.png',dpi=180);fig.savefig(report/'reading-training.svg');plt.close(fig)
     text='# CMRC + DRCD 阅读理解实验结果\n\n'
-    text+=f"实际生成集合：{plan['split']}；每模型 {len(data)} 题。原始文本保留简/繁体，来源分别报告。\n\n"
-    text+='| 模型 | 来源 | n | 原始 EM | 原始字符 F1 | 辅助繁简归一 EM | 辅助字符 F1 |\n|---|---|---:|---:|---:|---:|---:|\n'
+    text+=f"实际生成集合：{plan['split']}；每模型 {len(data)} 题。正式数据的材料、问题、答案与偏好全部已转为简体，CMRC/DRCD 来源分别报告。\n\n"
+    text+='| 模型 | 来源 | n | 主 EM | 主字符 F1 | 辅助繁简归一 EM | 辅助字符 F1 |\n|---|---|---:|---:|---:|---:|---:|\n'
     for r in table:text+=f"| {r['model']} | {r['source']} | {r['n']} | {r['em']:.2f} | {r['char_f1']:.2f} | {r['secondary_t2s_em']:.2f} | {r['secondary_t2s_char_f1']:.2f} |\n"
-    text+='\n原始主分数保留；OpenCC t2s 是预先声明的辅助口径，不修改原答案，不增加事后别名，不作为官方成绩。整体区间见评测目录；分来源区间与配对差值见 CSV/JSON。\n\n'
+    text+='\n主分数使用冻结简体答案与未经转换的模型预测。OpenCC t2s 仅为预先声明的辅助口径，不覆盖原始预测、不作为官方成绩；另统计仍输出繁体的题数，文字合规不等于回答正确。整体区间见评测目录；分来源区间与配对差值见 CSV/JSON。\n\n'
+    text+='| 模型 | 来源 | 输出题数 | 含可转换繁体的输出 | 简体输出比例 |\n|---|---|---:|---:|---:|\n'
+    for label, sources in compliance.items():
+        for source,r in sources.items():text+=f"| {label} | {source} | {r['n']} | {r['non_simplified_outputs']} | {r['simplified_output_rate_percent']:.2f}% |\n"
+    text+='\n'
     if plots:text+='![实际生成分来源结果](source-quality.png)\n\n'
     text+='## 实际训练与恢复\n\n| 模型 | 阶段 | 数据条/对数 | 完成步数 | 计划步数 | Trainer 累计秒 |\n|---|---|---:|---:|---:|---:|\n'
     for r in training:text+=f"| {r['model']} | {r['stage']} | {r['rows']} | {r['optimizer_steps']} | {r['planned_steps']} | {r['trainer_call_seconds']:.2f} |\n"

@@ -105,7 +105,7 @@ def audit(repo=ROOT, cache=None):
 def bundle(repo, output):
     repo,output=Path(repo),Path(output)
     require(not output.exists(), f'Bundle already exists: {output}; choose a new filename')
-    files = [p for name in ('scripts','tests','configs','templates','docs','.github','data/mini_zh','data/mini_zh_ablation','data/reading_zh_v1','experiments','figures','results') for p in (repo/name).rglob('*')
+    files = [p for name in ('scripts','tests','configs','templates','docs','.github','data/mini_zh','data/mini_zh_ablation','data/reading_zh_hans_v2','experiments','figures','results') for p in (repo/name).rglob('*')
              if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ('.pyc','.log')]
     files += [repo/'README.md',repo/'.gitattributes',repo/'.gitignore',repo/'data/mini_zh.md',repo/'data/toy_sft.jsonl',repo/'data/toy_pref.jsonl']
     files += list(repo.glob('requirements*.txt'))+list(repo.glob('*.sh'))+list(repo.glob('*.cmd'))
