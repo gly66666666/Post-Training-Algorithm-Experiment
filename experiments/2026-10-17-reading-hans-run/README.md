@@ -138,6 +138,16 @@ Base有248/256条照抄指令前缀，提示预训练续写模型尚未适应当
 
 **目前不支持的解释：** 没有OOM/输入被截断的证据；繁体并非全局EM=0的主要解释（SFT原始输出0条仍可转简体）；单纯把64上限加大不是修复；训练loss下降不能证明回答质量好。
 
+### 用实际tokenizer核算64-token预算
+
+| 集合 | 条数 | 答案别名数 | 最长答案token | 最长答案含EOS | 全部可放入64 |
+| --- | --- | --- | --- | --- | --- |
+| sft_train | 3072 | 3072 | 33 | 34 | True |
+| sft_validation | 128 | 128 | 14 | 15 | True |
+| eval_validation | 256 | 297 | 16 | 17 | True |
+
+核算使用本次真实导出的tokenizer，验证其文件SHA；没有加载语言模型。256道生成验证题的297个参考别名最长16token，加EOS是17；训练答案最长含EOS34token。**64token足以容纳所有参考答案及结束符，因此全体失败不能归因于标准答案放不下。** 这不保证模型的任意绕行输出都能在64内完成；应修复最短答案和结束行为，而非把绕行当正常要求。详见[长度核算JSON](../../results/2026-10-17-reading-hans-run/reference-token-lengths.json)。
+
 ![重复统计基于归一化字符三元组；参考答案前缀是用金标准作诊断，不是新评测指标。](../../figures/2026-10-17-reading-hans-run/03-diagnostics.png)
 
 重复统计基于归一化字符三元组；参考答案前缀是用金标准作诊断，不是新评测指标。
@@ -243,6 +253,8 @@ CUDA allocated峰值是活跃张量，reserved包含缓存，设备采样又包�
 ```powershell
 python -m pip install -r requirements.analysis.txt opencc-python-reimplemented==0.1.7
 python scripts/analyze_reading_run.py --archive "D:/download/reading-results-20261017-102118-cf7c00.zip"
+python scripts/audit_reading_answer_tokens.py --archive "D:/download/reading-results-20261017-102118-cf7c00.zip"
+# 长度核算生成后，再执行上面的analyze命令将其合入报告
 python scripts/watch_reading_model.py
 python -m unittest discover -s tests -p "test_reading_analysis.py"
 ```

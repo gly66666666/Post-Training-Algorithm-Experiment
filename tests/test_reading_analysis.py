@@ -17,6 +17,8 @@ from archive_evidence import inspect_entries,verify_archive,import_small,signatu
 from analyze_reading_run import diagnostics,unique_history,wilson,save_csv
 from inspect_reading_models import bind_identity,tensor_header,inspect,STEPS
 from watch_reading_model import observe
+from audit_reading_answer_tokens import measure
+from types import SimpleNamespace
 
 ROOT='outputs/reading-hans-session/'
 STAGES=('sft','dpo','dpo-lr1e5','dpo-steps768')
@@ -149,6 +151,17 @@ class ReadingEvidenceTests(unittest.TestCase):
 
 
 class DiagnosticTests(unittest.TestCase):
+    def test_answer_budget_includes_eos_and_keeps_alias_counts(self):
+        class TinyTokenizer:
+            def encode(self,text,add_special_tokens=False):
+                return SimpleNamespace(ids=list(range(len(text.removesuffix('<|im_end|>'))+int(text.endswith('<|im_end|>')))))
+        result=measure([['a'*64],['b','c'*63]],TinyTokenizer())
+        self.assertEqual(result['rows'],2);self.assertEqual(result['answer_aliases'],3)
+        self.assertEqual(result['max_answer_plus_eos_tokens'],65)
+        self.assertEqual(result['rows_with_no_reference_fitting_64_including_eos'],1)
+        self.assertFalse(result['all_reference_aliases_fit_64_including_eos'])
+        with self.assertRaises(ValueError):measure([],TinyTokenizer())
+
     def test_reference_prefix_does_not_mean_exact_match(self):
         norm=lambda t:''.join(t.split())
         d=diagnostics('150分钟内GuidIdGuidIdGuidId',['150分钟内'],norm)

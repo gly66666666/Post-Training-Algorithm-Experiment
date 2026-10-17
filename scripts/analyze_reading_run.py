@@ -95,7 +95,7 @@ def collect_training(imported,rows_by_name):
         examples=sum(c['processed_examples'] for c in calls)
         require(examples==updates*batch,'Actual rows/effective batch accounting differs')
         require(len({c['final_global_step'] for c in calls})==len(calls),'Duplicate telemetry segment')
-        tokens={k:sum(c['tokens'].get(k,0) for c in calls) for k in set().union(*(set(c['tokens']) for c in calls))}
+        tokens={k:sum(c['tokens'].get(k,0) for c in calls) for k in sorted(set().union(*(set(c['tokens']) for c in calls)))}
         final=evaluations[-1]
         row={'model':name,'stage':stage,'rows':len(source),'effective_batch':batch,'learning_rate':effective['learning_rate'],
             'optimizer_steps':updates,'epochs':state['epoch'],'processed_examples':examples,'resume_nodes':[c['restored_start_global_step'] for c in calls if c['restored_start_global_step']],
@@ -165,7 +165,7 @@ def analyze(archive,import_root=None,render=True):
         if p.is_file() and record['sha256']:require(file_sha256(p)==record['sha256'],'Imported evidence modified: '+record['path'])
     source=imported/'outputs/reading-hans-session';contract=load(source/'reading_contract.json')
     require(file_sha256(ROOT/'data/reading_zh_hans_v2/manifest.json')==contract['data_manifest_sha256'],'Wrong frozen dataset version')
-    rows_by_name={p.stem:read_jsonl(p) for p in (ROOT/'data/reading_zh_hans_v2').glob('*.jsonl')}
+    rows_by_name={p.stem:read_jsonl(p) for p in sorted((ROOT/'data/reading_zh_hans_v2').glob('*.jsonl'))}
     data=rows_by_name['eval_validation'];eval_plan=load(source/'validation/plan.json');suite=load(source/'validation/suite_contract.json')
     require(suite['data_sha256']==file_sha256(ROOT/eval_plan['data']),'Validation data hash differs')
     evaluation=scorer();convert=make_converter();all_scores={};by_source=[];diagnostic_rows=[];question_rows=[];predictions={};detail={}
@@ -218,7 +218,7 @@ def analyze(archive,import_root=None,render=True):
     training,curves,calls,train_metadata=collect_training(source,rows_by_name)
     run,steps=compact_steps(source);start=datetime.fromisoformat(run['started_utc']);end=datetime.fromisoformat(run['finished_utc'])
     gpu_samples,gpu_stats=collect_gpu(source/'runs'/RUN/'device-wide-gpu.csv',start)
-    phase={k:sum(r['seconds'] for r in steps if r['category']==k) for k in {r['category'] for r in steps}}
+    phase={k:sum(r['seconds'] for r in steps if r['category']==k) for k in sorted({r['category'] for r in steps})}
     generation=[]
     for label in LABELS:
         runtime=load(source/'validation'/(label+'.runtime.json'))
@@ -254,7 +254,14 @@ def analyze(archive,import_root=None,render=True):
             'No invoice or current instance hourly rate supplied; cost is rate times measured-duration lower bound, not a bill']}
     output=ROOT/'results'/EXPERIMENT;output.mkdir(parents=True,exist_ok=True)
     identity={'run_id':RUN,'data_manifest_sha256':contract['data_manifest_sha256'], 'merged_weight_sha256':{n:load(source/'validation'/(n+'.meta.json'))['weights']['model.safetensors'] for n in STAGES}}
+    identity['tokenizer_sha256']=load(source/'validation/sft.meta.json')['weights']['tokenizer.json']
     write_json(output/'model-identity-contract.json',identity)
+    token_audit_path=output/'reference-token-lengths.json'
+    if token_audit_path.exists():
+        token_audit=load(token_audit_path)
+        require(token_audit['tokenizer_sha256']==identity['tokenizer_sha256'],'Reference-length tokenizer differs')
+        require(all(file_sha256(ROOT/'data/reading_zh_hans_v2'/(k+'.jsonl'))==v for k,v in token_audit['data_file_sha256s'].items()),'Reference-length data differs')
+        summary['reference_token_lengths']=token_audit
     watch_path=ROOT/'outputs/reading-hans-model-watch-state.json'
     if watch_path.exists():
         watch=load(watch_path)

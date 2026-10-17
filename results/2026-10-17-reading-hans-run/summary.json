@@ -568,8 +568,8 @@
       "last_eval_logp_chosen": -12.475662231445312,
       "last_eval_logp_rejected": -64.02397918701172,
       "tokens": {
-        "prompt_attention_mask_nonpad_tokens": 561026,
         "chosen_attention_mask_nonpad_tokens": 9090,
+        "prompt_attention_mask_nonpad_tokens": 561026,
         "rejected_attention_mask_nonpad_tokens": 9309
       },
       "trainer_internal_preparation_residual_seconds": 661.7101243109562,
@@ -1213,11 +1213,11 @@
     }
   ],
   "phase_seconds": {
+    "generation": 1900.0,
     "report": 12.0,
-    "training_checks": 38.0,
-    "training_entries": 3999.0,
     "setup_and_preflight": 689.0,
-    "generation": 1900.0
+    "training_checks": 38.0,
+    "training_entries": 3999.0
   },
   "started_utc": "2026-10-17T10:21:18+00:00",
   "training_and_eval_finished_utc": "2026-10-17T12:11:57.547713+00:00",
@@ -1272,5 +1272,47 @@
     "Bootstrap CIs are exploratory and not adjusted for multiple comparisons; all-zero EM bootstrap interval is degenerate",
     "Trainer outer call duration includes reference preprocessing; process-wide/device-wide memory and pure Trainer metrics have different scopes",
     "No invoice or current instance hourly rate supplied; cost is rate times measured-duration lower bound, not a bill"
-  ]
+  ],
+  "reference_token_lengths": {
+    "kind": "tokenizer_only_reference_length_audit",
+    "tokenizer_sha256": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+    "tokenizers_version": "0.22.1",
+    "tokenizer_eos_id": 151645,
+    "budget": 64,
+    "model_inference_executed": false,
+    "data_file_sha256s": {
+      "sft_train": "82930039a3d4ec240205e4c581e51d8b07be1dc9a2b05ed8659a059e22d3bb02",
+      "sft_validation": "b62fdecf5f9dd31e1c1c5666bba502e74b0fc6a1a7d3d4ef61057767b4639f80",
+      "eval_validation": "2f616111eeb3b937cb6d6f412d7005b2c60d33211d99c056d208ad39a406a705"
+    },
+    "splits": {
+      "sft_train": {
+        "rows": 3072,
+        "answer_aliases": 3072,
+        "max_answer_tokens": 33,
+        "max_answer_plus_eos_tokens": 34,
+        "rows_with_no_reference_fitting_64_including_eos": 0,
+        "all_reference_aliases_fit_64_including_eos": true,
+        "mean_answer_tokens": 3.3649088541666665
+      },
+      "sft_validation": {
+        "rows": 128,
+        "answer_aliases": 128,
+        "max_answer_tokens": 14,
+        "max_answer_plus_eos_tokens": 15,
+        "rows_with_no_reference_fitting_64_including_eos": 0,
+        "all_reference_aliases_fit_64_including_eos": true,
+        "mean_answer_tokens": 2.9375
+      },
+      "eval_validation": {
+        "rows": 256,
+        "answer_aliases": 297,
+        "max_answer_tokens": 16,
+        "max_answer_plus_eos_tokens": 17,
+        "rows_with_no_reference_fitting_64_including_eos": 0,
+        "all_reference_aliases_fit_64_including_eos": true,
+        "mean_answer_tokens": 3.063973063973064
+      }
+    }
+  }
 }

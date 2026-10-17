@@ -177,6 +177,8 @@ Base有248/256条照抄指令前缀，提示预训练续写模型尚未适应当
 4. DPO目标与数据失配：规则负例过于简单、分布外生成失控、训练强度等都可能加重退化。本轮增大学习率/步数没有生成收益，不能据此推断所有DPO无效或唯一是过拟合。
 
 **目前不支持的解释：** 没有OOM/输入被截断的证据；繁体并非全局EM=0的主要解释（SFT原始输出0条仍可转简体）；单纯把64上限加大不是修复；训练loss下降不能证明回答质量好。''')
+    if 'reference_token_lengths' in s:
+        audit=s['reference_token_lengths'];add('### 用实际tokenizer核算64-token预算\n\n'+table(['集合','条数','答案别名数','最长答案token','最长答案含EOS','全部可放入64'],[[k,v['rows'],v['answer_aliases'],v['max_answer_tokens'],v['max_answer_plus_eos_tokens'],v['all_reference_aliases_fit_64_including_eos']] for k,v in audit['splits'].items()])+'\n\n核算使用本次真实导出的tokenizer，验证其文件SHA；没有加载语言模型。256道生成验证题的297个参考别名最长16token，加EOS是17；训练答案最长含EOS34token。**64token足以容纳所有参考答案及结束符，因此全体失败不能归因于标准答案放不下。** 这不保证模型的任意绕行输出都能在64内完成；应修复最短答案和结束行为，而非把绕行当正常要求。详见[长度核算JSON](../../results/'+EXPERIMENT+'/reference-token-lengths.json)。')
     add(picture('03-diagnostics','重复统计基于归一化字符三元组；参考答案前缀是用金标准作诊断，不是新评测指标。'))
     example_id=next(r['id'] for r in questions if r['model']=='sft')
     ex=[r for r in questions if r['id']==example_id]
@@ -237,6 +239,8 @@ CUDA allocated峰值是活跃张量，reserved包含缓存，设备采样又包�
 ```powershell
 python -m pip install -r requirements.analysis.txt opencc-python-reimplemented==0.1.7
 python scripts/analyze_reading_run.py --archive "D:/download/reading-results-20261017-102118-cf7c00.zip"
+python scripts/audit_reading_answer_tokens.py --archive "D:/download/reading-results-20261017-102118-cf7c00.zip"
+# 长度核算生成后，再执行上面的analyze命令将其合入报告
 python scripts/watch_reading_model.py
 python -m unittest discover -s tests -p "test_reading_analysis.py"
 ```
