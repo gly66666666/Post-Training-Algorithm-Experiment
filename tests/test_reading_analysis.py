@@ -124,6 +124,18 @@ class ReadingEvidenceTests(unittest.TestCase):
         with patch('watch_reading_model.verify_archive',side_effect=AssertionError('Must not rescan')):
             self.assertEqual(observe(sp,(path,),identity_path=ip)['status'],'verified')
 
+    def test_integrity_failure_is_cached_until_source_changes(self):
+        path=self.root/'models.zip';identity=make_zip(path,'models',bad_hash=True)
+        ip=self.root/'identity.json';ip.write_text(json.dumps(identity));sp=self.root/'state.json'
+        with patch('watch_reading_model.ROOT',self.root):
+            result=observe(sp,(path,),minimum_seconds=0,identity_path=ip)
+            self.assertEqual(result['status'],'integrity_failed')
+            with patch('watch_reading_model.verify_archive',side_effect=AssertionError('Must not rescan unchanged failed file')):
+                self.assertEqual(observe(sp,(path,),minimum_seconds=0,identity_path=ip)['status'],'integrity_failed')
+            previous=signature(path);make_zip(path,'models')
+            os.utime(path,ns=(path.stat().st_atime_ns,previous['mtime_ns']+2000000))
+            self.assertEqual(observe(sp,(path,),minimum_seconds=0,identity_path=ip)['status'],'verified')
+
     def test_preallocated_incomplete_file_is_not_complete(self):
         path=self.root/'download.oss.temp';path.write_bytes(b'PK\x03\x04'+bytes(10000))
         ip=self.root/'identity.json';ip.write_text('{}');sp=self.root/'state.json'

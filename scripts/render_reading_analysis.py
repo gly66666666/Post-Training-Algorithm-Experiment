@@ -129,6 +129,14 @@ def render_report(s,curves,questions,data,gpu):
 
 ## 2. 证据、完整性与可验证边界''')
     model_boundary='已独立核对完整模型ZIP的全部CRC/成员SHA及评测权重身份，四组最终adapter与对应checkpoint一致；详见汇总中的model_verification。未执行新的模型推理。' if 'model_verification' in s else '当前轻量包提供配置和服务器导出检查日志，尚不能在本机独立复算每个完整权重文件。模型下载完成并通过完整验证后，定时任务会补充权重与checkpoint证据。'
+    if s.get('model_download_check',{}).get('status')=='integrity_failed':
+        failure=s['model_download_check']
+        model_boundary=('**本地模型包完整性校验失败，不能当作可恢复备份。** '+
+            '在两次间隔至少60秒的稳定观测、目录可读并成功取得Windows拒绝写共享的只读句柄后，读取成员触发：`'+failure['reason']+'`。'+
+            '这是本次检查遇到的首个失败成员，不意味着其他成员已全部通过；没有继续完整权重头检查或新的模型推理。'+
+            '可能是下载未完成/暂停或文件损坏，现有证据不能区分，不能直接认定云端源文件损坏。'+
+            '原下载未改名、删除或覆盖；请检查下载器状态并恢复下载，必要时将重新下载另存新副本。云端模型先保留。'+
+            '[失败检查记录](../../results/'+EXPERIMENT+'/model-download-check.json)。监控继续每20分钟观察；相同文件签名不重复全量扫描，文件变化后重新校验。')
     add(f'''结果 ZIP：`reading-results-20261017-102118-cf7c00.zip`，{s['archive_bytes']:,}字节，287个成员。中央目录、全部 CRC、清单成员/大小和逐成员 SHA256 均通过；导入231个小型证据文件并再次核对摘要。原件未改名或覆盖，大型 tokenizer/权重没有为本报告全部解压。ZIP 的计算 SHA256：
 
 `{s['results_archive']['archive_sha256']}`

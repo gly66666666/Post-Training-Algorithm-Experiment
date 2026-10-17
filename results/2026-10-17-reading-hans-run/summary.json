@@ -1264,7 +1264,7 @@
     0,
     1.478385642587143
   ],
-  "model_archive_status": "pending; lightweight evidence cannot independently rehash model tensors",
+  "model_archive_status": "integrity_failed: full ZIP CRC did not pass; do not use as a complete checkpoint backup",
   "limitations": [
     "One random seed, custom character F1/EM, validation only; final test remains unused",
     "All 1280 generations reached max_new_tokens=64; raw generated token IDs/logits were not saved, exact stopping cause is not established",
@@ -1314,5 +1314,17 @@
         "mean_answer_tokens": 3.063973063973064
       }
     }
+  },
+  "model_download_check": {
+    "status": "integrity_failed",
+    "observed_utc": "2026-10-17T15:19:39.261323+00:00",
+    "archive_bytes": 14693887161,
+    "central_directory_members": 275,
+    "stable_seconds": 100.707423,
+    "reason": "BadZipFile: Bad CRC-32 for file 'outputs/reading-hans-session/training/dpo/checkpoint-384/optimizer.pt'",
+    "full_crc_and_member_sha256": false,
+    "model_headers_inspected": false,
+    "original_download_preserved": true,
+    "retry_when_signature_changes": true
   }
 }

@@ -271,6 +271,15 @@ def analyze(archive,import_root=None,render=True):
             summary['model_archive_status']='verified: full CRC/member SHA, evaluated merged hashes and final adapter/checkpoint matched; headers only, no inference'
             summary['model_verification']=model_evidence
             write_json(output/'model-verification.json',model_evidence)
+        elif watch.get('status')=='integrity_failed' and Path(watch['path']).is_file() and signature(watch['path'])==watch['signature']:
+            failure={'status':'integrity_failed','observed_utc':watch['observed_utc'],
+                'archive_bytes':watch['signature']['bytes'],'central_directory_members':watch.get('central_directory_members'),
+                'stable_seconds':watch.get('stable_seconds'),'reason':watch['reason'],
+                'full_crc_and_member_sha256':False,'model_headers_inspected':False,
+                'original_download_preserved':True,'retry_when_signature_changes':True}
+            summary['model_archive_status']='integrity_failed: full ZIP CRC did not pass; do not use as a complete checkpoint backup'
+            summary['model_download_check']=failure
+            write_json(output/'model-download-check.json',failure)
     write_json(output/'summary.json',summary)
     save_csv(output/'quality.csv',[{'model':label,**{k:v for k,v in r.items() if k not in ('finish_reasons',)}} for label,r in all_scores.items()])
     save_csv(output/'quality-by-source.csv',by_source);save_csv(output/'paired-comparisons.csv',comparisons)

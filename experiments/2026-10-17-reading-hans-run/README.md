@@ -22,7 +22,7 @@
 
 源码包记录提交：`be4f3ab353cee43a3323998460d31d9952b61dcc`；固定数据清单 SHA：`9b1128eb448376d6bccd03b3a93a484c4ed8cdff820190ad8d455ffd42572831`。服务端从源码包运行，不能凭本机 Git HEAD 推定云端另有 Git checkout。
 
-**完整模型备份：pending; lightweight evidence cannot independently rehash model tensors。** 当前轻量包提供配置和服务器导出检查日志，尚不能在本机独立复算每个完整权重文件。模型下载完成并通过完整验证后，定时任务会补充权重与checkpoint证据。安全张量头检查也不能替代真实推理或 GPU 连续/恢复等价性。
+**完整模型备份：integrity_failed: full ZIP CRC did not pass; do not use as a complete checkpoint backup。** **本地模型包完整性校验失败，不能当作可恢复备份。** 在两次间隔至少60秒的稳定观测、目录可读并成功取得Windows拒绝写共享的只读句柄后，读取成员触发：`BadZipFile: Bad CRC-32 for file 'outputs/reading-hans-session/training/dpo/checkpoint-384/optimizer.pt'`。这是本次检查遇到的首个失败成员，不意味着其他成员已全部通过；没有继续完整权重头检查或新的模型推理。可能是下载未完成/暂停或文件损坏，现有证据不能区分，不能直接认定云端源文件损坏。原下载未改名、删除或覆盖；请检查下载器状态并恢复下载，必要时将重新下载另存新副本。云端模型先保留。[失败检查记录](../../results/2026-10-17-reading-hans-run/model-download-check.json)。监控继续每20分钟观察；相同文件签名不重复全量扫描，文件变化后重新校验。安全张量头检查也不能替代真实推理或 GPU 连续/恢复等价性。
 
 ## 3. 数据构成、简体转换和许可
 
