@@ -10,7 +10,60 @@
 <p><code>66a0e4b553b433630a562105e6487c81527ebc3f0b31d65b9dd6c9951f34f969</code></p>
 <p>未取得独立下载的服务端 <code>.sha256</code> 文件，因此不声称已与该外部文件比较。内部清单校验可发现下载损坏，不等于独立来源的签名认证。训练 canonical JSON 行摘要与 JSONL 文件字节 SHA 是不同口径，分别核对，不能直接互比。</p>
 <p>源码包记录提交：<code>be4f3ab353cee43a3323998460d31d9952b61dcc</code>；固定数据清单 SHA：<code>9b1128eb448376d6bccd03b3a93a484c4ed8cdff820190ad8d455ffd42572831</code>。服务端从源码包运行，不能凭本机 Git HEAD 推定云端另有 Git checkout。</p>
-<p><strong>完整模型备份：integrity_failed: full ZIP CRC did not pass; do not use as a complete checkpoint backup。</strong> <strong>本地模型包完整性校验失败，不能当作可恢复备份。</strong> 在两次间隔至少60秒的稳定观测、目录可读并成功取得Windows拒绝写共享的只读句柄后，读取成员触发：<code>BadZipFile: Bad CRC-32 for file 'outputs/reading-hans-session/training/dpo/checkpoint-384/optimizer.pt'</code>。这是本次检查遇到的首个失败成员，不意味着其他成员已全部通过；没有继续完整权重头检查或新的模型推理。可能是下载未完成/暂停或文件损坏，现有证据不能区分，不能直接认定云端源文件损坏。原下载未改名、删除或覆盖；请检查下载器状态并恢复下载，必要时将重新下载另存新副本。云端模型先保留。<a href="../../results/2026-10-17-reading-hans-run/model-download-check.json">失败检查记录</a>。监控继续每20分钟观察；相同文件签名不重复全量扫描，文件变化后重新校验。安全张量头检查也不能替代真实推理或 GPU 连续/恢复等价性。</p>
+<p><strong>完整模型备份：verified: full CRC/member SHA, evaluated merged hashes and final adapter/checkpoint matched; headers only, no inference。</strong> 已独立核对完整模型ZIP的全部CRC/成员SHA及评测权重身份，四组最终adapter与对应checkpoint一致；详见汇总中的model_verification。未执行新的模型推理。安全张量头检查也不能替代真实推理或 GPU 连续/恢复等价性。</p>
+<h3>2026-10-18完整模型备份补充验收</h3>
+<p>正式ZIP包含275个成员、14,693,887,161字节，已通过完整CRC和逐成员SHA256，校验UTC时间为2026-10-18T02:00:42.685125+00:00。模型ZIP的SHA256：</p>
+<p><code>4e35ec4f62bd32a7365f2247d5ac6b9159e280636fbf5985e2cee9df114b5e2d</code></p>
+<p><a href="../../results/2026-10-17-reading-hans-run/model-verification.json">完整模型验收JSON</a>。四组merged的实际文件摘要均匹配生成评测记录，数据清单与冻结版本一致；每组merged、adapter、最终checkpoint三处tokenizer.json均匹配实际评测tokenizer。未找到可独立比对的服务端外部SHA文件，不把内部清单当外部签名。</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>merged参数元素 / dtype</th>
+<th>LoRA参数元素 / dtype</th>
+<th>merged GiB / 分片</th>
+<th>最终checkpoint</th>
+<th>adapter一致 / 恢复文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sft</td>
+<td>1,543,714,304 / BF16</td>
+<td>18,464,768 / F32</td>
+<td>2.875 / 1</td>
+<td>384</td>
+<td>True / True</td>
+</tr>
+<tr>
+<td>dpo</td>
+<td>1,543,714,304 / BF16</td>
+<td>18,464,768 / F32</td>
+<td>2.875 / 1</td>
+<td>384</td>
+<td>True / True</td>
+</tr>
+<tr>
+<td>dpo-lr1e5</td>
+<td>1,543,714,304 / BF16</td>
+<td>18,464,768 / F32</td>
+<td>2.875 / 1</td>
+<td>384</td>
+<td>True / True</td>
+</tr>
+<tr>
+<td>dpo-steps768</td>
+<td>1,543,714,304 / BF16</td>
+<td>18,464,768 / F32</td>
+<td>2.875 / 1</td>
+<td>768</td>
+<td>True / True</td>
+</tr>
+</tbody>
+</table>
+<p>每组merged保存338个张量，LoRA保存392个张量；r=16的矩阵维度与七类目标层一致，各类56个LoRA张量。模型28层、hidden=1536、中间维度8960、12个注意力头/2个KV头、词表151936，embedding与输出头声明共享。参数元素按安全张量存储计数，共享权重不重复计入；LoRA元素约为基座的1.20%。EOS=151645、PAD=151643均与轻量结果契约一致。</p>
+<p>optimizer.pt、scheduler.pt、rng_state.pth的字节完整性与清单SHA已随全包校验，最终checkpoint步数分别384/384/384/768。这里只检查文件和配置，不反序列化pickle、不执行恢复或adapter/merged推理等价性对照；权重值的有限性与新生成质量没有新增验证。</p>
+<p>历史事件：10月17日23:19尚为临时文件时，DPO checkpoint-384的optimizer.pt发生CRC失败。10月18日正式ZIP在文件状态变化后全量重验通过，说明现在的副本已通过这一项完整性验收；旧失败记录保留为历史，不能据它继续断言当前文件损坏，也不能据它推定当时云端源文件有问题。</p>
 <h2>3. 数据构成、简体转换和许可</h2>
 <table>
 <thead>
@@ -593,8 +646,8 @@
 <p>固定同一批16～32个生成验证prompt，分别用32/64/128 token、同权重和greedy解码，记录答案首次出现位置、重复起点、原始结束token及自然结束率。若答案直到64以后才完整出现，是长度不足；若前几token已有答案、后续一直重复，增大上限只会延长坏输出。保持本轮64-token主结果，不用此诊断选择性替换评分。</p>
 <h2>10. 租服务器与备份操作建议</h2>
 <p>本轮记录支持24GiB单卡在当前BF16+LoRA设置下完成任务，不需仅因EM=0换更贵显卡。提前准备固定源码、数据、wheel/模型缓存并复用环境；先做短诊断再串行完整实验，减少反复安装。预留权重、checkpoint、合并模型和备份的共存空间；本轮完整模型ZIP约13.7GiB，不能只看250MiB轻量结果包。</p>
-<p>先下载小结果及时分析，完整模型单独下载。云端数据是否能删，取决于离机完整模型已经通过CRC、逐成员SHA、评测权重身份和可恢复性检查；当前模型下载仍待完整校验时，不能仅因结果包成功就认定checkpoint已安全保全。停止/释放前核对平台当前保留和计费规则，不能把旧实例截图当本实例永久承诺；本报告不自动删除云数据或购买存储。</p>
-<p>每20分钟的本地监控已设置：临时文件不删除不改名；两次至少60秒稳定、中央目录与指定run身份、无写入者、全量CRC与成员SHA通过后才读取权重头。电脑关机/睡眠或Codex未运行会影响本地后续执行，应保持可运行环境；监控不代替外部备份。</p>
+<p>先下载小结果及时分析，完整模型单独下载。云端数据是否能删，取决于离机完整模型已经通过CRC、逐成员SHA、评测权重身份和可恢复性检查；若仅有结果包或模型校验失败，不能认定checkpoint已安全保全。本轮后续完整模型校验已通过时，以第2节的验收记录为准；这不等于又执行了实际恢复推理。停止/释放前核对平台当前保留和计费规则，不能把旧实例截图当本实例永久承诺；本报告不自动删除云数据或购买存储。</p>
+<p>每20分钟监控在模型验收、报告补充和GitHub推送全部完成后暂停，完成标记记录于本地忽略的outputs状态文件。监控执行时，临时文件不删除不改名；两次至少60秒稳定、中央目录与指定run身份、无写入者、全量CRC与成员SHA通过后才读取权重头。电脑关机/睡眠或Codex未运行会影响本地后续执行，应保持可运行环境；监控不代替外部备份。</p>
 <h2>11. 本地复现报告</h2>
 <p>独立分析环境依赖见 <code>requirements.analysis.txt</code>，另需数据转换用的固定OpenCC；使用现有Python即可，无需GPU或下载Base权重。Windows需Microsoft YaHei，Linux可安装Noto Sans CJK SC。命令从仓库根目录执行：</p>
 <pre><code class="language-powershell">python -m pip install -r requirements.analysis.txt opencc-python-reimplemented==0.1.7

@@ -8,5 +8,11 @@
   "full_crc_and_member_sha256": false,
   "model_headers_inspected": false,
   "original_download_preserved": true,
-  "retry_when_signature_changes": true
+  "retry_when_signature_changes": true,
+  "historical_record": true,
+  "resolution": {
+    "status": "verified",
+    "verified_utc": "2026-10-18T02:00:42.685125+00:00",
+    "archive_sha256": "4e35ec4f62bd32a7365f2247d5ac6b9159e280636fbf5985e2cee9df114b5e2d"
+  }
 }

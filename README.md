@@ -4,7 +4,7 @@
 
 基于 **Qwen2.5-1.5B Base + LoRA**，构建“监督微调 → 自建偏好数据 → DPO → 独立评测 → 消融分析”的实验流水线，研究小模型偏好优化的收益、数据质量影响与失败条件。
 
-**当前状态（2026-10-17）：扩容全简体数据上的单卡 GPU 训练、恢复和五模型生成对照已完成；生成质量未通过。** 本轮实际为 **RTX 3090 24GB**，3072条SFT、1536对规则偏好，SFT与主DPO各384步，另有学习率和768步对照。五模型共1280条预测全部用满64-token上限，EM均为0；SFT有较多正确答案前缀，但随后重复，DPO没有改善结束行为。不能把工程成功或99.22%的教师强制偏好排序分数当作可用回答。
+**当前状态（2026-10-18）：扩容全简体数据上的单卡 GPU 训练、恢复和五模型生成对照已完成；生成质量未通过。** 本轮实际为 **RTX 3090 24GB**，3072条SFT、1536对规则偏好，SFT与主DPO各384步，另有学习率和768步对照。五模型共1280条预测全部用满64-token上限，EM均为0；SFT有较多正确答案前缀，但随后重复，DPO没有改善结束行为。不能把工程成功或99.22%的教师强制偏好排序分数当作可用回答。
 
 本轮结果：[完整中文实验报告](experiments/2026-10-17-reading-hans-run/README.md) · [独立离线HTML](experiments/2026-10-17-reading-hans-run/report.html) · [汇总JSON](results/2026-10-17-reading-hans-run/summary.json) · [逐题CSV](results/2026-10-17-reading-hans-run/per-question.csv) · [后续实验计划](results/2026-10-17-reading-hans-run/next-experiments.json)。含8组PNG/SVG、同条件评分与配对置信区间重算、真实训练与设备曲线、可重建分析脚本。
 
@@ -18,7 +18,7 @@
 
 ![独立生成验证与配对差值](figures/2026-10-17-reading-hans-run/01-quality.png)
 
-**优先工作：定位答案结束/EOS、重复和adapter/merged一致性，建立SFT生成质量门，再做DPO。** 已用实际tokenizer核算：生成验证的全部297个参考答案最长含EOS仅17token，训练答案最长含EOS34token，均可放入64。当前大量答案前缀后持续重复，不能直接靠加长上限修复。512道最终测试尚未运行，保持冻结。轻量结果ZIP已完整校验；完整模型临时包在北京时间23:19校验时，`dpo/checkpoint-384/optimizer.pt` 的ZIP CRC失败，尚不能当作完整备份；见[失败记录](results/2026-10-17-reading-hans-run/model-download-check.json)。原件保留，检查下载器并恢复下载，云端模型先保留；每20分钟监控继续等待文件变化后重验。
+**优先工作：定位答案结束/EOS、重复和adapter/merged一致性，建立SFT生成质量门，再做DPO。** 已用实际tokenizer核算：生成验证的全部297个参考答案最长含EOS仅17token，训练答案最长含EOS34token，均可放入64。当前大量答案前缀后持续重复，不能直接靠加长上限修复。512道最终测试尚未运行，保持冻结。轻量结果ZIP已完整校验；完整模型正式ZIP已于10月18日通过275成员全CRC与逐文件SHA校验；四组评测权重、最终adapter/checkpoint、tokenizer和恢复文件已核对，见[完整模型验收](results/2026-10-17-reading-hans-run/model-verification.json)。10月17日临时文件的CRC失败保留为[已解决的历史事件](results/2026-10-17-reading-hans-run/model-download-check.json)。本轮没有新增推理或GPU恢复等价性实验；下载监控随本次交付完成后暂停。
 
 前轮128条SFT/64对规则偏好、每阶段16步的RTX 4090工程预实验保留为历史记录：[2026-10-16报告](experiments/2026-10-16-gpu-pilot/README.md)。它没有独立生成结果，不能与本轮分数直接当作算法提升比较；CPU连续/恢复参数差异为0也不证明本轮GPU等价性。
 

@@ -99,6 +99,7 @@ class ReadingEvidenceTests(unittest.TestCase):
             files[root+f'checkpoint-{step}/trainer_state.json']=json.dumps({'global_step':step}).encode()
             files[root+'merged/config.json']=json.dumps({'eos_token_id':151645,'pad_token_id':151643}).encode()
             files[root+'adapter/adapter_config.json']=b'{"r":16}'
+            for folder in ['merged/','adapter/',f'checkpoint-{step}/']:files[root+folder+'tokenizer.json']=b'{}'
         def write():
             records=[{'path':k,'bytes':len(v),'sha256':hashlib.sha256(v).hexdigest()} for k,v in files.items()]
             with zipfile.ZipFile(path,'w') as z:
@@ -106,10 +107,17 @@ class ReadingEvidenceTests(unittest.TestCase):
                 z.writestr('BACKUP_MANIFEST.json',json.dumps({'files':records}))
         identity={'run_id':'test','data_manifest_sha256':hashlib.sha256(b'{}').hexdigest(),
             'merged_weight_sha256':{n:hashlib.sha256(tensor).hexdigest() for n in STAGES}}
+        identity['tokenizer_sha256']=hashlib.sha256(b'{}').hexdigest()
         write();receipt=verify_archive(path,'models',progress=lambda _:None)
         result=inspect(path,receipt,identity)
         self.assertTrue(result['no_pickle_deserialized']);self.assertTrue(result['models']['sft']['final_adapter_equals_checkpoint'])
         self.assertFalse(result['models']['sft']['optimizer_scheduler_rng_files_present'])
+        self.assertEqual(len(result['models']['sft']['tokenizer_copies_sha256']),3)
+        self.assertEqual(result['models']['sft']['merged_weight_sha256'],identity['merged_weight_sha256']['sft'])
+        files[ROOT+'training/sft/adapter/tokenizer.json']=b'wrong-tokenizer'
+        write();receipt=verify_archive(path,'models',progress=lambda _:None)
+        with self.assertRaisesRegex(ValueError,'Tokenizer copy differs'):inspect(path,receipt,identity)
+        files[ROOT+'training/sft/adapter/tokenizer.json']=b'{}'
         files[ROOT+'training/sft/checkpoint-384/adapter_model.safetensors']=tensor+b'wrong-checkpoint'
         write();receipt=verify_archive(path,'models',progress=lambda _:None)
         with self.assertRaisesRegex(ValueError,'checkpoint differ'):inspect(path,receipt,identity)

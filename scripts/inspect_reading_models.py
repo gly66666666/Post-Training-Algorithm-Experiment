@@ -52,6 +52,8 @@ def inspect(archive,receipt,identity):
         receipt['full_crc_and_member_sha256'] and receipt['signature']==signature(archive),'Unverified or changed model archive')
     result={'run_id':identity['run_id'],'archive_sha256':receipt['archive_sha256'],
         'full_crc_and_member_sha256':True,'evaluation_model_hashes_match':True,
+        'verified_utc':receipt.get('verified_utc'),'archive_bytes':receipt['signature']['bytes'],
+        'archive_members':receipt.get('zip_members'),'uncompressed_bytes':receipt.get('uncompressed_bytes'),
         'no_model_inference_executed':True,'no_pickle_deserialized':True,'models':{}}
     with readonly_without_writer(archive) as handle,zipfile.ZipFile(handle) as z:
         _,records,_=inspect_entries(z);bind_identity(records,identity)
@@ -67,10 +69,26 @@ def inspect(archive,receipt,identity):
             restore_files=[n[len(checkpoint):] for n in records if n.startswith(checkpoint)]
             config=json.loads(z.read(root+'merged/config.json'));peft=json.loads(z.read(root+'adapter/adapter_config.json'))
             for key,expected in [('eos_token_id',151645),('pad_token_id',151643)]:require(config.get(key)==expected,'EOS/PAD config differs')
+            target_counts=Counter(k.split('.')[-3] for k in adapter['tensors'] if '.lora_' in k)
+            ranked=[v['shape'][0] if '.lora_A.' in k else v['shape'][1] for k,v in adapter['tensors'].items() if '.lora_A.' in k or '.lora_B.' in k]
+            if ranked:require(all(rank==peft['r'] for rank in ranked),'Adapter rank shapes differ')
+            tokenizer_checks={}
+            if identity.get('tokenizer_sha256'):
+                for folder in ['merged/','adapter/',f'checkpoint-{step}/']:
+                    record=records.get(root+folder+'tokenizer.json',{})
+                    require(record.get('sha256')==identity['tokenizer_sha256'],'Tokenizer copy differs from evaluated tokenizer')
+                    tokenizer_checks[folder.rstrip('/')]=record['sha256']
+            restore_artifacts={key:{k:records[checkpoint+key][k] for k in ['bytes','sha256']} for key in restore_files if key in ['optimizer.pt','scheduler.pt','rng_state.pth']}
             merged.pop('tensors');adapter.pop('tensors')
             result['models'][stage]={'merged':merged,'adapter':adapter,'final_adapter_equals_checkpoint':True,
+                'merged_weight_sha256':records[root+'merged/model.safetensors']['sha256'],
+                'adapter_weight_sha256':records[root+'adapter/adapter_model.safetensors']['sha256'],
+                'merged_weight_shards':1,'tokenizer_copies_sha256':tokenizer_checks,
+                'adapter_rank_shapes_verified':bool(ranked) and len(ranked)==adapter['tensor_count'],
+                'adapter_target_tensor_counts':dict(sorted(target_counts.items())),
+                'resume_artifacts':restore_artifacts,
                 'checkpoint_global_step':step,'optimizer_scheduler_rng_files_present':all(any(n.startswith(stem) for n in restore_files) for stem in ['optimizer.','scheduler.','rng_state']),
-                'config':{k:config.get(k) for k in ['model_type','tie_word_embeddings','eos_token_id','pad_token_id']},
+                'config':{k:config.get(k) for k in ['model_type','tie_word_embeddings','eos_token_id','pad_token_id','hidden_size','intermediate_size','num_hidden_layers','num_attention_heads','num_key_value_heads','vocab_size']},
                 'peft':{k:peft.get(k) for k in ['r','lora_alpha','target_modules','modules_to_save','trainable_token_indices']}}
         require(signature(archive)==receipt['signature'],'Source changed during header inspection')
     return result

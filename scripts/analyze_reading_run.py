@@ -271,6 +271,11 @@ def analyze(archive,import_root=None,render=True):
             summary['model_archive_status']='verified: full CRC/member SHA, evaluated merged hashes and final adapter/checkpoint matched; headers only, no inference'
             summary['model_verification']=model_evidence
             write_json(output/'model-verification.json',model_evidence)
+            failure_path=output/'model-download-check.json'
+            if failure_path.exists():
+                history=load(failure_path);history['historical_record']=True
+                history['resolution']={'status':'verified','verified_utc':model_evidence['verified_utc'],'archive_sha256':model_evidence['archive_sha256']}
+                write_json(failure_path,history);summary['model_download_history']=history
         elif watch.get('status')=='integrity_failed' and Path(watch['path']).is_file() and signature(watch['path'])==watch['signature']:
             failure={'status':'integrity_failed','observed_utc':watch['observed_utc'],
                 'archive_bytes':watch['signature']['bytes'],'central_directory_members':watch.get('central_directory_members'),

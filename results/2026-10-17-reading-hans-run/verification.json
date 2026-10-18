@@ -7,6 +7,6 @@
   "final_step_and_sample_accounting_match": true,
   "generation_data_template_seed_decoding_match": true,
   "all_scores_and_grouped_cis_recomputed_and_matched": true,
-  "model_archive_independent_verification": false,
+  "model_archive_independent_verification": true,
   "model_quality_acceptance": false
 }

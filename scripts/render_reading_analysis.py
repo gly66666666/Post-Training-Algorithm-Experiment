@@ -129,7 +129,7 @@ def render_report(s,curves,questions,data,gpu):
 
 ## 2. 证据、完整性与可验证边界''')
     model_boundary='已独立核对完整模型ZIP的全部CRC/成员SHA及评测权重身份，四组最终adapter与对应checkpoint一致；详见汇总中的model_verification。未执行新的模型推理。' if 'model_verification' in s else '当前轻量包提供配置和服务器导出检查日志，尚不能在本机独立复算每个完整权重文件。模型下载完成并通过完整验证后，定时任务会补充权重与checkpoint证据。'
-    if s.get('model_download_check',{}).get('status')=='integrity_failed':
+    if 'model_verification' not in s and s.get('model_download_check',{}).get('status')=='integrity_failed':
         failure=s['model_download_check']
         model_boundary=('**本地模型包完整性校验失败，不能当作可恢复备份。** '+
             '在两次间隔至少60秒的稳定观测、目录可读并成功取得Windows拒绝写共享的只读句柄后，读取成员触发：`'+failure['reason']+'`。'+
@@ -146,6 +146,14 @@ def render_report(s,curves,questions,data,gpu):
 源码包记录提交：`{s['source_bundle_commit']}`；固定数据清单 SHA：`{s['data_manifest_sha256']}`。服务端从源码包运行，不能凭本机 Git HEAD 推定云端另有 Git checkout。
 
 **完整模型备份：{s['model_archive_status']}。** {model_boundary}安全张量头检查也不能替代真实推理或 GPU 连续/恢复等价性。''')
+    if 'model_verification' in s:
+        model=s['model_verification']
+        add('### 2026-10-18完整模型备份补充验收\n\n'+
+            f"正式ZIP包含{model['archive_members']}个成员、{model['archive_bytes']:,}字节，已通过完整CRC和逐成员SHA256，校验UTC时间为{model['verified_utc']}。模型ZIP的SHA256：\n\n`{model['archive_sha256']}`\n\n"+
+            '[完整模型验收JSON](../../results/'+EXPERIMENT+'/model-verification.json)。四组merged的实际文件摘要均匹配生成评测记录，数据清单与冻结版本一致；每组merged、adapter、最终checkpoint三处tokenizer.json均匹配实际评测tokenizer。未找到可独立比对的服务端外部SHA文件，不把内部清单当外部签名。\n\n'+
+            table(['模型','merged参数元素 / dtype','LoRA参数元素 / dtype','merged GiB / 分片','最终checkpoint','adapter一致 / 恢复文件'],
+                [[name,f"{m['merged']['parameter_elements']:,} / BF16",f"{m['adapter']['parameter_elements']:,} / F32",f"{m['merged']['file_bytes']/2**30:.3f} / {m['merged_weight_shards']}",m['checkpoint_global_step'],str(m['final_adapter_equals_checkpoint'])+' / '+str(m['optimizer_scheduler_rng_files_present'])] for name,m in model['models'].items()])+
+            '\n\n每组merged保存338个张量，LoRA保存392个张量；r=16的矩阵维度与七类目标层一致，各类56个LoRA张量。模型28层、hidden=1536、中间维度8960、12个注意力头/2个KV头、词表151936，embedding与输出头声明共享。参数元素按安全张量存储计数，共享权重不重复计入；LoRA元素约为基座的1.20%。EOS=151645、PAD=151643均与轻量结果契约一致。\n\noptimizer.pt、scheduler.pt、rng_state.pth的字节完整性与清单SHA已随全包校验，最终checkpoint步数分别384/384/384/768。这里只检查文件和配置，不反序列化pickle、不执行恢复或adapter/merged推理等价性对照；权重值的有限性与新生成质量没有新增验证。\n\n历史事件：10月17日23:19尚为临时文件时，DPO checkpoint-384的optimizer.pt发生CRC失败。10月18日正式ZIP在文件状态变化后全量重验通过，说明现在的副本已通过这一项完整性验收；旧失败记录保留为历史，不能据它继续断言当前文件损坏，也不能据它推定当时云端源文件有问题。')
     add('## 3. 数据构成、简体转换和许可\n\n'+table(['集合','CMRC2018','DRCD→简体','总计'],[[k,s['data'][k]['by_source']['cmrc2018'],s['data'][k]['by_source']['drcd'],s['data'][k]['n']] for k in splits]))
     add('''数据版本 `reading_zh_hans_v2`。训练来自官方 train，生成验证与最终测试来自各自独立材料；六集合以简体材料归一化摘要全局隔离，全部官方 dev/test 材料及旧 mini 的296段均不进入训练。段落去重不能排除所有语义近重复、文章相关性或预训练污染。CMRC 最终测试使用公开 dev 子集，不能称官方隐藏测试成绩。
 
@@ -236,9 +244,9 @@ CUDA allocated峰值是活跃张量，reserved包含缓存，设备采样又包�
 
 本轮记录支持24GiB单卡在当前BF16+LoRA设置下完成任务，不需仅因EM=0换更贵显卡。提前准备固定源码、数据、wheel/模型缓存并复用环境；先做短诊断再串行完整实验，减少反复安装。预留权重、checkpoint、合并模型和备份的共存空间；本轮完整模型ZIP约13.7GiB，不能只看250MiB轻量结果包。
 
-先下载小结果及时分析，完整模型单独下载。云端数据是否能删，取决于离机完整模型已经通过CRC、逐成员SHA、评测权重身份和可恢复性检查；当前模型下载仍待完整校验时，不能仅因结果包成功就认定checkpoint已安全保全。停止/释放前核对平台当前保留和计费规则，不能把旧实例截图当本实例永久承诺；本报告不自动删除云数据或购买存储。
+先下载小结果及时分析，完整模型单独下载。云端数据是否能删，取决于离机完整模型已经通过CRC、逐成员SHA、评测权重身份和可恢复性检查；若仅有结果包或模型校验失败，不能认定checkpoint已安全保全。本轮后续完整模型校验已通过时，以第2节的验收记录为准；这不等于又执行了实际恢复推理。停止/释放前核对平台当前保留和计费规则，不能把旧实例截图当本实例永久承诺；本报告不自动删除云数据或购买存储。
 
-每20分钟的本地监控已设置：临时文件不删除不改名；两次至少60秒稳定、中央目录与指定run身份、无写入者、全量CRC与成员SHA通过后才读取权重头。电脑关机/睡眠或Codex未运行会影响本地后续执行，应保持可运行环境；监控不代替外部备份。
+每20分钟监控在模型验收、报告补充和GitHub推送全部完成后暂停，完成标记记录于本地忽略的outputs状态文件。监控执行时，临时文件不删除不改名；两次至少60秒稳定、中央目录与指定run身份、无写入者、全量CRC与成员SHA通过后才读取权重头。电脑关机/睡眠或Codex未运行会影响本地后续执行，应保持可运行环境；监控不代替外部备份。
 
 ## 11. 本地复现报告
 

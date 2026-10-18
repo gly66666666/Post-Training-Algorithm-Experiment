@@ -1,0 +1,342 @@
+{
+  "run_id": "20261017-102118-cf7c00",
+  "archive_sha256": "4e35ec4f62bd32a7365f2247d5ac6b9159e280636fbf5985e2cee9df114b5e2d",
+  "full_crc_and_member_sha256": true,
+  "evaluation_model_hashes_match": true,
+  "verified_utc": "2026-10-18T02:00:42.685125+00:00",
+  "archive_bytes": 14693887161,
+  "archive_members": 275,
+  "uncompressed_bytes": 14693819339,
+  "no_model_inference_executed": true,
+  "no_pickle_deserialized": true,
+  "models": {
+    "sft": {
+      "merged": {
+        "file_bytes": 3087467144,
+        "header_bytes": 38528,
+        "tensor_count": 338,
+        "parameter_elements": 1543714304,
+        "dtype_elements": {
+          "BF16": 1543714304
+        }
+      },
+      "adapter": {
+        "file_bytes": 73911112,
+        "header_bytes": 52032,
+        "tensor_count": 392,
+        "parameter_elements": 18464768,
+        "dtype_elements": {
+          "F32": 18464768
+        }
+      },
+      "final_adapter_equals_checkpoint": true,
+      "merged_weight_sha256": "6b4061dcae397ce4be2b592b17a13fcf811d1c21dc7aaf102dd588db58f7cc12",
+      "adapter_weight_sha256": "ee8c0213e334d25f010cda627ff9868ff590ea6f8875c8ceb7128d0c2f704493",
+      "merged_weight_shards": 1,
+      "tokenizer_copies_sha256": {
+        "merged": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "adapter": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "checkpoint-384": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "adapter_rank_shapes_verified": true,
+      "adapter_target_tensor_counts": {
+        "down_proj": 56,
+        "gate_proj": 56,
+        "k_proj": 56,
+        "o_proj": 56,
+        "q_proj": 56,
+        "up_proj": 56,
+        "v_proj": 56
+      },
+      "resume_artifacts": {
+        "optimizer.pt": {
+          "bytes": 148047722,
+          "sha256": "4561d80e069d263fc707c15980600411199c04ae4b6727f8b3457eec13801562"
+        },
+        "rng_state.pth": {
+          "bytes": 14244,
+          "sha256": "9e669d8a778774e715cff129df3291a2425374084b038f93beb17283387f4aca"
+        },
+        "scheduler.pt": {
+          "bytes": 1064,
+          "sha256": "b02e361e2673dd2155661654e56678c504bf4dc6e1db8ca478639daf925aa08b"
+        }
+      },
+      "checkpoint_global_step": 384,
+      "optimizer_scheduler_rng_files_present": true,
+      "config": {
+        "model_type": "qwen2",
+        "tie_word_embeddings": true,
+        "eos_token_id": 151645,
+        "pad_token_id": 151643,
+        "hidden_size": 1536,
+        "intermediate_size": 8960,
+        "num_hidden_layers": 28,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 2,
+        "vocab_size": 151936
+      },
+      "peft": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "v_proj",
+          "down_proj",
+          "q_proj",
+          "up_proj",
+          "o_proj"
+        ],
+        "modules_to_save": null,
+        "trainable_token_indices": null
+      }
+    },
+    "dpo": {
+      "merged": {
+        "file_bytes": 3087467144,
+        "header_bytes": 38528,
+        "tensor_count": 338,
+        "parameter_elements": 1543714304,
+        "dtype_elements": {
+          "BF16": 1543714304
+        }
+      },
+      "adapter": {
+        "file_bytes": 73911112,
+        "header_bytes": 52032,
+        "tensor_count": 392,
+        "parameter_elements": 18464768,
+        "dtype_elements": {
+          "F32": 18464768
+        }
+      },
+      "final_adapter_equals_checkpoint": true,
+      "merged_weight_sha256": "6d7758570d00724e9e08cc11d7cd0791110d2e562a56d59a84b4f4d3d9ba8240",
+      "adapter_weight_sha256": "1fc88059d298972c6e0d5c5739de05536e2bf860e715c47337bbcd336fb7dafb",
+      "merged_weight_shards": 1,
+      "tokenizer_copies_sha256": {
+        "merged": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "adapter": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "checkpoint-384": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "adapter_rank_shapes_verified": true,
+      "adapter_target_tensor_counts": {
+        "down_proj": 56,
+        "gate_proj": 56,
+        "k_proj": 56,
+        "o_proj": 56,
+        "q_proj": 56,
+        "up_proj": 56,
+        "v_proj": 56
+      },
+      "resume_artifacts": {
+        "optimizer.pt": {
+          "bytes": 148047722,
+          "sha256": "e251ee53e902dd2756fdf07dda9e4e0f66a5220ac50deaec57551b8f54e252bf"
+        },
+        "rng_state.pth": {
+          "bytes": 14244,
+          "sha256": "068fbd993087219c15b8c0baa13fc39644a4dcdfe92d8be3fa6434deece90371"
+        },
+        "scheduler.pt": {
+          "bytes": 1064,
+          "sha256": "fb7af121fc91812845d8b32f31e81625ecba44b8867994dcd56712ce4e083131"
+        }
+      },
+      "checkpoint_global_step": 384,
+      "optimizer_scheduler_rng_files_present": true,
+      "config": {
+        "model_type": "qwen2",
+        "tie_word_embeddings": true,
+        "eos_token_id": 151645,
+        "pad_token_id": 151643,
+        "hidden_size": 1536,
+        "intermediate_size": 8960,
+        "num_hidden_layers": 28,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 2,
+        "vocab_size": 151936
+      },
+      "peft": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "gate_proj",
+          "k_proj",
+          "o_proj",
+          "up_proj",
+          "q_proj",
+          "down_proj",
+          "v_proj"
+        ],
+        "modules_to_save": null,
+        "trainable_token_indices": null
+      }
+    },
+    "dpo-lr1e5": {
+      "merged": {
+        "file_bytes": 3087467144,
+        "header_bytes": 38528,
+        "tensor_count": 338,
+        "parameter_elements": 1543714304,
+        "dtype_elements": {
+          "BF16": 1543714304
+        }
+      },
+      "adapter": {
+        "file_bytes": 73911112,
+        "header_bytes": 52032,
+        "tensor_count": 392,
+        "parameter_elements": 18464768,
+        "dtype_elements": {
+          "F32": 18464768
+        }
+      },
+      "final_adapter_equals_checkpoint": true,
+      "merged_weight_sha256": "7d28a124f7d6419b6aded9f4ffd04dfb3f2065223bb33d462268e706f2d3adee",
+      "adapter_weight_sha256": "13a37b1cafd8c8c26654c97fbe888b9ab4a72964c83dba97c7d6a3b92e17ed70",
+      "merged_weight_shards": 1,
+      "tokenizer_copies_sha256": {
+        "merged": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "adapter": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "checkpoint-384": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "adapter_rank_shapes_verified": true,
+      "adapter_target_tensor_counts": {
+        "down_proj": 56,
+        "gate_proj": 56,
+        "k_proj": 56,
+        "o_proj": 56,
+        "q_proj": 56,
+        "up_proj": 56,
+        "v_proj": 56
+      },
+      "resume_artifacts": {
+        "optimizer.pt": {
+          "bytes": 148047722,
+          "sha256": "a3384bb935fbec37e5dc0846e4acfbb84d03ea7c4f211ffb9a276956fe51207b"
+        },
+        "rng_state.pth": {
+          "bytes": 14244,
+          "sha256": "068fbd993087219c15b8c0baa13fc39644a4dcdfe92d8be3fa6434deece90371"
+        },
+        "scheduler.pt": {
+          "bytes": 1064,
+          "sha256": "85924f177d018e42f1043a59fa41b3e6b35a0e2c445c5d09f61217571077d5bd"
+        }
+      },
+      "checkpoint_global_step": 384,
+      "optimizer_scheduler_rng_files_present": true,
+      "config": {
+        "model_type": "qwen2",
+        "tie_word_embeddings": true,
+        "eos_token_id": 151645,
+        "pad_token_id": 151643,
+        "hidden_size": 1536,
+        "intermediate_size": 8960,
+        "num_hidden_layers": 28,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 2,
+        "vocab_size": 151936
+      },
+      "peft": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "up_proj",
+          "o_proj",
+          "k_proj",
+          "v_proj",
+          "q_proj",
+          "gate_proj",
+          "down_proj"
+        ],
+        "modules_to_save": null,
+        "trainable_token_indices": null
+      }
+    },
+    "dpo-steps768": {
+      "merged": {
+        "file_bytes": 3087467144,
+        "header_bytes": 38528,
+        "tensor_count": 338,
+        "parameter_elements": 1543714304,
+        "dtype_elements": {
+          "BF16": 1543714304
+        }
+      },
+      "adapter": {
+        "file_bytes": 73911112,
+        "header_bytes": 52032,
+        "tensor_count": 392,
+        "parameter_elements": 18464768,
+        "dtype_elements": {
+          "F32": 18464768
+        }
+      },
+      "final_adapter_equals_checkpoint": true,
+      "merged_weight_sha256": "6f4e350e43948174930e4d84f16a4b815bec47f409b260e9b4c1309932087fb4",
+      "adapter_weight_sha256": "2b5e6a108c054708a4e3d96b99224e0d29329df5d6ee5f9d8c4289786926c44a",
+      "merged_weight_shards": 1,
+      "tokenizer_copies_sha256": {
+        "merged": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "adapter": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "checkpoint-768": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      },
+      "adapter_rank_shapes_verified": true,
+      "adapter_target_tensor_counts": {
+        "down_proj": 56,
+        "gate_proj": 56,
+        "k_proj": 56,
+        "o_proj": 56,
+        "q_proj": 56,
+        "up_proj": 56,
+        "v_proj": 56
+      },
+      "resume_artifacts": {
+        "optimizer.pt": {
+          "bytes": 148047722,
+          "sha256": "6626f9a663f74a05fa81deb89f03c5dbfa5c0b3282c59de828126691f66dd13e"
+        },
+        "rng_state.pth": {
+          "bytes": 14244,
+          "sha256": "d2b5691046896d865f067a1958689168fc2411c74d2f82d596bd6a636b2b141b"
+        },
+        "scheduler.pt": {
+          "bytes": 1064,
+          "sha256": "2ac7ac063d8a14d6a7762be2558e7b8972660c16034df73b578342162650cda8"
+        }
+      },
+      "checkpoint_global_step": 768,
+      "optimizer_scheduler_rng_files_present": true,
+      "config": {
+        "model_type": "qwen2",
+        "tie_word_embeddings": true,
+        "eos_token_id": 151645,
+        "pad_token_id": 151643,
+        "hidden_size": 1536,
+        "intermediate_size": 8960,
+        "num_hidden_layers": 28,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 2,
+        "vocab_size": 151936
+      },
+      "peft": {
+        "r": 16,
+        "lora_alpha": 32,
+        "target_modules": [
+          "v_proj",
+          "o_proj",
+          "up_proj",
+          "k_proj",
+          "q_proj",
+          "down_proj",
+          "gate_proj"
+        ],
+        "modules_to_save": null,
+        "trainable_token_indices": null
+      }
+    }
+  }
+}
