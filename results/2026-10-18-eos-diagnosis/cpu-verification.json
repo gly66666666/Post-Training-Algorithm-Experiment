@@ -1,0 +1,64 @@
+{
+  "scope": "Synthetic tiny CPU learning/serialization plus optional real-data collator audit",
+  "targeted_tokens": {
+    "linear_lora_only": {
+      "optimizer_steps": 120,
+      "teacher_eos_probability": 0.031185124069452286,
+      "final_loss": 3.469013214111328,
+      "trainable_parameters": 112
+    },
+    "eos_row_trainable": {
+      "optimizer_steps": 120,
+      "teacher_eos_probability": 0.9955677390098572,
+      "final_loss": 0.004474152810871601,
+      "trainable_parameters": 128,
+      "changed_embedding_rows": [
+        2
+      ],
+      "adapter_reload_max_abs": 0.0,
+      "merged_reload_max_abs": 9.5367431640625e-07,
+      "tied_output_head_verified": true
+    }
+  },
+  "production_entry": {
+    "selected_row_peft_in_production_entry": true,
+    "stop_resume_executed_steps": [
+      2,
+      2
+    ],
+    "final_adapter_and_merged_export_verification": true,
+    "completed_rerun_added_optimizer_steps": false,
+    "tiny_cpu_raw_token_eos_probe_and_parity": {
+      "passed": true,
+      "n": 2,
+      "identical_raw_sequence_rate": 1.0,
+      "maximum_first_step_eos_probability_delta": 0.0,
+      "policy": {
+        "minimum_matching_rate": 1.0,
+        "maximum_probability_delta": 1e-05
+      },
+      "scope": "Same prompt and greedy decoding; BF16 merge rounding may cause a conservative failure requiring review"
+    }
+  },
+  "real_gpu_generation_performed": false,
+  "actual_collator": {
+    "ok": true,
+    "checked_rows": 3200,
+    "supervised_tokens": 13913,
+    "splits": {
+      "train": {
+        "checked_rows": 3072,
+        "supervised_tokens": 13409,
+        "supervised_eos": 3072,
+        "raw_template_compared": true
+      },
+      "validation": {
+        "checked_rows": 128,
+        "supervised_tokens": 504,
+        "supervised_eos": 128,
+        "raw_template_compared": true
+      }
+    },
+    "scope": "Actual 3072/128 frozen rows and actual tokenizer/TRL collator; tiny model allocated, NO model forward"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "data_dir": "data/reading_zh_hans_v2",
+  "data_manifest_sha256": "9b1128eb448376d6bccd03b3a93a484c4ed8cdff820190ad8d455ffd42572831",
+  "base_model": "Qwen/Qwen2.5-1.5B",
+  "base_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "sample_count": 32,
+  "micro_steps": 128,
+  "micro_learning_rate": 0.001,
+  "repair_steps": 384,
+  "repair_learning_rate": 0.00005,
+  "dpo_steps": 384,
+  "dpo_learning_rates": [0.000001, 0.000003],
+  "micro_gate": {"min_nonempty_rate": 1.0, "min_natural_stop_rate": 0.95, "min_em_percent": 90.0, "max_mean_repetition": 0.2, "eos_token_id": 151645, "special_token_floor": 151643, "max_unexpected_control_rate": 0.0},
+  "validation_gate": {"min_nonempty_rate": 1.0, "min_natural_stop_rate": 0.95, "min_em_percent": 50.0, "max_mean_repetition": 0.2, "eos_token_id": 151645, "special_token_floor": 151643, "max_unexpected_control_rate": 0.0},
+  "scope": "Predeclared engineering gates; new EOS-row continuation from verified old SFT, not a fresh-Base comparison. No final test selection."
+}

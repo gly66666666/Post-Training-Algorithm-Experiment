@@ -63,14 +63,46 @@ def validate_tokenized_rows(tokenizer, rows, kind, max_length, assistant_only=Tr
             "truncated_rows": 0}
 
 
-def check_actual_sft_batch(trainer, assistant_only):
-    examples = [trainer.train_dataset[i] for i in range(min(2, len(trainer.train_dataset)))]
-    batch = trainer.data_collator(examples)
-    labels, ids, attention = batch["labels"], batch["input_ids"], batch["attention_mask"]
-    require(bool(((labels != -100) & (attention == 1)).any().item()), "Batch has no supervised tokens")
-    require(not bool(((attention == 0) & (labels != -100)).any().item()), "Padding is supervised")
-    if assistant_only:
-        require(bool(((attention == 1) & (labels == -100)).any().item()), "User/system tokens are not masked")
-    require(bool(((ids == trainer.processing_class.eos_token_id) & (labels != -100)).any().item()),
-            "Batch does not supervise any assistant stop token")
-    return {"ok": True, "checked_rows": len(examples), "supervised_tokens": int((labels != -100).sum().item())}
+def check_actual_sft_batch(trainer, assistant_only, raw_rows=None, raw_validation=None):
+    """Audit every real collated row, with optional independent raw-template comparison.
+
+    No model forward or large stacked dataset is needed. Packing is unsupported by
+    this strict row-preserving audit; production configurations already disable it.
+    """
+    import torch
+    tokenizer = trainer.processing_class
+    result = {"ok": True, "checked_rows": 0, "supervised_tokens": 0, "splits": {}}
+    for split, dataset, original in (("train", trainer.train_dataset, raw_rows),
+                                      ("validation", trainer.eval_dataset, raw_validation)):
+        if dataset is None:
+            continue
+        if original is not None:
+            require(len(dataset) == len(original), f"{split}: prepared row count differs")
+        count = supervised = eos_count = 0
+        for start in range(0, len(dataset), 8):
+            examples = [dataset[i] for i in range(start, min(start + 8, len(dataset)))]
+            batch = trainer.data_collator(examples)
+            labels, ids, attention = batch["labels"], batch["input_ids"], batch["attention_mask"]
+            require(not bool(((attention == 0) & (labels != -100)).any().item()), "Padding is supervised")
+            for j, example in enumerate(examples):
+                active = attention[j].bool(); row_ids, row_labels = ids[j][active], labels[j][active]
+                require(bool((row_labels != -100).any().item()), f"{split}:{start+j}: empty supervision")
+                mask = example.get("assistant_masks")
+                if original is not None:
+                    enc = tokenizer.apply_chat_template(original[start+j]["messages"], tokenize=True,
+                        return_dict=True, return_assistant_tokens_mask=True)
+                    require(row_ids.tolist() == enc["input_ids"], f"{split}:{start+j}: tokenization/truncation mismatch")
+                    mask = enc["assistant_masks"]
+                if assistant_only:
+                    require(mask is not None, "Actual assistant mask missing")
+                    expected = torch.tensor(mask, dtype=torch.bool, device=row_labels.device)
+                    require(len(expected) == len(row_labels) and torch.equal(row_labels != -100, expected),
+                            f"{split}:{start+j}: actual labels differ from assistant mask")
+                require(torch.equal(row_labels[row_labels != -100], row_ids[row_labels != -100]), "Label token mismatch")
+                stops = ((row_ids == tokenizer.eos_token_id) & (row_labels != -100)).sum().item()
+                require(stops > 0, f"{split}:{start+j}: no supervised assistant EOS")
+                count += 1; supervised += int((row_labels != -100).sum()); eos_count += int(stops)
+        result["splits"][split] = {"checked_rows": count, "supervised_tokens": supervised, "supervised_eos": eos_count,
+            "raw_template_compared": original is not None}
+        result["checked_rows"] += count; result["supervised_tokens"] += supervised
+    return result

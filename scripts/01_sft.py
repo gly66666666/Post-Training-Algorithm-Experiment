@@ -28,7 +28,7 @@ def main():
                          train_dataset=to_dataset(rows), eval_dataset=to_dataset(validation) if validation else None,
                          peft_config=build_lora_config(cfg.get("peft")), processing_class=tok,
                          callbacks=[runtime_callback(manifest, args.stop_after_steps)])
-    report = check_actual_sft_batch(trainer, effective.get("assistant_only_loss", False))
+    report = check_actual_sft_batch(trainer, effective.get("assistant_only_loss", False), rows, validation)
     write_json(output / "actual_batch_report.json", report)
     result = trainer.train(resume_from_checkpoint=resume)
     trainer.save_state()

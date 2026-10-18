@@ -48,6 +48,19 @@ def build_lora_config(peft_sec: dict | None):
         return None
     from peft import LoraConfig
 
+    supported = {"r", "lora_alpha", "lora_dropout", "bias", "target_modules",
+                 "trainable_token_indices", "modules_to_save"}
+    unknown = set(peft_sec) - supported
+    if unknown:
+        raise ValueError(f"Unsupported PEFT configuration fields: {sorted(unknown)}")
+    extra = {key: peft_sec[key] for key in ("trainable_token_indices", "modules_to_save") if key in peft_sec}
+    if "trainable_token_indices" in extra:
+        indices = extra["trainable_token_indices"]
+        if not isinstance(indices, list) or not indices or any(type(i) is not int or i < 0 for i in indices):
+            raise ValueError("trainable_token_indices must be a nonempty list of nonnegative token IDs")
+        if len(indices) != len(set(indices)):
+            raise ValueError("Duplicate trainable token IDs")
+
     return LoraConfig(
         r=peft_sec.get("r", 16),
         lora_alpha=peft_sec.get("lora_alpha", 32),
@@ -58,6 +71,7 @@ def build_lora_config(peft_sec: dict | None):
             "target_modules",
             ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
         ),
+        **extra,
     )
 
 

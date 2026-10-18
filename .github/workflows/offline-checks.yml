@@ -32,3 +32,5 @@ jobs:
           python scripts/prepare_reading_zh.py --audit --script-audit
           bash -n start_cloud_cn.sh
           bash start_cloud_cn.sh --plan-only
+          bash -n start_quality_cloud.sh
+          bash start_quality_cloud.sh --plan-only

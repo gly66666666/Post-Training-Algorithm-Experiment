@@ -11,6 +11,16 @@ from training_runtime import write_json
 from prepare_reading_zh import make_converter
 
 
+def training_context_note(plan):
+    if plan.get('experiment_context')=='eos_repair':
+        return ('本轮是 EOS 修复后的延续实验：微型两组和正式 sft-eos 均从旧 SFT merged 独立开始；'
+                '新 dpo-eos-1/2 从同一修复 sft-eos merged 开始。old-sft / old-dpo 是历史基线，'
+                'old-dpo 并非从本次修复 SFT 训练。不能将此结果当作同预算从 Base 重训的严格消融。'
+                '微型32条训练题上的门仅检查过拟合；本表分数来自256题生成验证。'
+                '恢复正式 SFT 仍需原模型 ZIP 中的旧 SFT 起点；本次模型 ZIP 不重复包含旧模型。')
+    return '每个 DPO 都从本轮同一 SFT merged 起点训练。训练步数对照同时改变热身及余弦日程，不能只归因为多训练了若干步。'
+
+
 def source_scores(data, predictions, seed=42, bootstrap=2000, convert=None):
     evaluation=scorer(); result={}
     for source in sorted({row['source_name'] for row in data}):
@@ -85,6 +95,7 @@ def build(output,evaluation,plots=True,bootstrap_override=None):
             'resume_nodes':sorted({c['restored_start_global_step'] for c in calls if c.get('restored_start_global_step')})}
     if training:safe_csv(report/'training-summary.csv',training)
     result={'scope':'Actual saved reading predictions and training evidence; custom metrics, not official CMRC/DRCD leaderboard scores',
+        'starting_weights_context':training_context_note(plan),
         'training_script':'Hans','data_version':plan.get('data_version','synthetic_fixture'),
         'output_script_compliance':compliance,'generation':quality,'by_source':by_source,'secondary_opencc_t2s':secondary,'source_comparisons':paired,'training':training,
         'limits':['Preference labels passed automatic provenance/span/risk checks, not human preference approval',
@@ -135,7 +146,7 @@ def build(output,evaluation,plots=True,bootstrap_override=None):
     for r in training:text+=f"| {r['model']} | {r['stage']} | {r['rows']} | {r['optimizer_steps']} | {r['planned_steps']} | {r['trainer_call_seconds']:.2f} |\n"
     if plots and histories:text+='\n![SFT 与 DPO 分别展示](reading-training.png)\n'
     text+='\n## 数据、资源及限制\n\nSFT 3072 条（CMRC 1024、DRCD 2048），偏好 1536 对（CMRC 512、DRCD 1024）。chosen 来自原人工 QA，负例经来源/跨度/别名/长度/问法等自动风险审核；没有逐条人工偏好批准。原始 CMRC 小集及其最终测试材料未混入本版本。\n\n'
-    text+='每个 DPO 都从本轮同一 SFT merged 起点训练。训练步数对照同时改变热身及余弦日程，不能只归因为多训练了若干步。单种子和多组比较用于探索，不承诺提升。训练、环境、下载、生成、导出和备份计时分开查看。GPU 采样在会话根目录 runs/*/device-wide-gpu.csv，进程峰值在 telemetry；费用以平台账单为准。\n\n'
+    text+=training_context_note(plan)+'单种子和多组比较用于探索，不承诺提升。训练、环境、下载、生成、导出和备份计时分开查看。GPU 采样在会话根目录 runs/*/device-wide-gpu.csv，进程峰值在 telemetry；费用以平台账单为准。\n\n'
     text+='结果轻量 ZIP 用于分析；模型 ZIP 用于恢复，包含必要 SFT 起点和优化器状态。确认离实例备份可读后再到平台关机，脚本不会自动关机。\n'
     if plan['split']=='synthetic_cpu_smoke':text='> 本文件来自微型随机 CPU 模型及合成测试数据，仅验收报告工程；下方正式数据方案不是本次微型测试的训练规模。\n\n'+text
     (report/'READING_REPORT.md').write_text(text,encoding='utf-8',newline='\n')
