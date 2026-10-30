@@ -45,10 +45,11 @@ def validate_plan(plan):
     return plan
 
 
-def description(plan):
-    return {'flow':['environment_once','original_base_sft_dpo_token_probes','old_sft_adapter_merge_parity',
+def description(plan,task='full'):
+    flow=['offline_source_data_disk_preflight','environment_once','original_base_sft_dpo_token_probes','old_sft_adapter_merge_parity',
         '32_train_rows_linear_lora_control_vs_eos_row_repair','micro_quality_gate',
-        '3072_row_sft_continuation','32_validation_rows_quality_gate','two_1536_pair_dpo_controls','six_model_256_question_validation','backup'],
+        '3072_row_sft_continuation','32_validation_rows_quality_gate','two_1536_pair_dpo_controls','six_model_256_question_validation','backup']
+    return {'task':task,'flow':flow if task=='full' else flow[:6]+['backup'],
         'failure_branches':{'micro':'skip full SFT, DPO and 256-question suite; save evidence/backups',
             'sft':'skip DPO and suite; save evidence/backups','parity_or_runtime':'stop child, preserve partial state/backups'},
         'plan':plan,'not_executed_by_plan_only':True,'final_512_questions_used':False,'automatic_shutdown':False,
@@ -146,11 +147,14 @@ def execute(plan,args,runner,python,output,state):
             '--output',str(output/'validation'),'--device','cuda'])
         runner.step('source-aware-quality-report',[str(python),'scripts/report_reading_session.py',
             '--output-root',str(output),'--evaluation',str(output/'validation')])
+    if getattr(args,'task','full')=='diagnose':
+        return 'diagnostics_passed' if micro()['passed'] else 'micro_quality_failed'
     return branch_flow(micro,repair,dpo,evaluate)
 
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--plan',type=Path,default=ROOT/'configs/quality_session.json')
+    ap.add_argument('--task',choices=['full','diagnose'],default='full')
     source=ap.add_mutually_exclusive_group();source.add_argument('--archive',type=Path);source.add_argument('--model-root',type=Path)
     ap.add_argument('--output-root',type=Path,default=ROOT/'outputs/quality-eos-session')
     ap.add_argument('--plan-only',action='store_true');ap.add_argument('--check-only',action='store_true')
@@ -163,7 +167,7 @@ def main():
     ap.add_argument('--max-session-minutes',type=nonnegative_finite,default=240)
     ap.add_argument('--backup-mode',choices=['full','results'],default='full')
     args=ap.parse_args();plan=validate_plan(json.loads(args.plan.read_text(encoding='utf8')))
-    if args.plan_only:print(json.dumps(description(plan),ensure_ascii=False,indent=2));return 0
+    if args.plan_only:print(json.dumps(description(plan,args.task),ensure_ascii=False,indent=2));return 0
     if not args.check_only and not (args.archive or args.model_root):ap.error('Supply --archive verified-model.zip OR --model-root existing/reading-hans-session')
     output=args.output_root.resolve();require(output.is_relative_to(ROOT/'outputs') and output!=ROOT/'outputs','Outputs must stay below project outputs/')
     if args.check_only:output=output/'offline-checks'
@@ -184,7 +188,7 @@ def main():
         if not args.check_only:immutable(output/'session-contract.json',contract)
         prepare_samples(output/'samples',plan['sample_count'])
         runner=BudgetRunner(ROOT,output/'runs'/stamp,environment,args.step_timeout_minutes*60,session_minutes=args.max_session_minutes)
-        state={'status':'running','plan_sha256':digest(plan),'gates':{},'final_test_used':False,'automatic_shutdown':False}
+        state={'status':'running','task':args.task,'plan_sha256':digest(plan),'gates':{},'final_test_used':False,'automatic_shutdown':False}
         code=0
         try:
             runner.step('repository',[sys.executable,'scripts/00_check_repo.py'])
@@ -192,6 +196,11 @@ def main():
             if args.check_only:
                 state['status']='offline_checks_passed';report(output,state);return 0
             require(os.name=='posix','Full GPU workflow targets Linux; Windows supports --check-only')
+            preflight_command=[sys.executable,'scripts/preflight_quality.py','--plan',str(args.plan),'--task',args.task,
+                '--backup-mode',args.backup_mode,'--min-free-gb',str(args.min_free_gb),'--output',str(output/'preflight.json'),
+                '--session-root',str(output)]
+            preflight_command += ['--archive',str(args.archive.resolve())] if args.archive else ['--model-root',str(args.model_root.resolve())]
+            runner.step('source-and-capacity-before-install',preflight_command)
             disk_check(ROOT,args.min_free_gb)
             python=setup_python(args,runner,environment,sources)
             checker=subprocess.run([str(python),'-c',"from importlib.metadata import version; assert version('opencc-python-reimplemented')=='0.1.7'"],
@@ -203,7 +212,7 @@ def main():
             runner.step('reading-data-audit',[str(python),'scripts/prepare_reading_zh.py','--audit','--script-audit'])
             with gpu_samples(runner.log_dir/'device-wide-gpu.csv'):
                 state['status']=execute(plan,args,runner,python,output,state)
-            if state['status']!='completed':code=2
+            if state['status'] not in ('completed','diagnostics_passed'):code=2
         except BaseException as exc:
             state.update(status='runtime_or_parity_failed',error=f'{type(exc).__name__}: {exc}');code=3
         finally:

@@ -77,7 +77,7 @@ def training_config(output,name,stage,model,plan,*,fixed=False,micro=False,learn
     cfg['data']=str(output/'samples/micro_train.jsonl') if micro else str(ROOT/plan['data_dir']/('sft_train.jsonl' if stage=='sft' else 'pref_train.jsonl'))
     cfg['eval_data']=str(ROOT/plan['data_dir']/('sft_validation.jsonl' if stage=='sft' else 'pref_validation.jsonl'))
     cfg['train'].update(learning_rate=learning_rate,logging_steps=8,eval_steps=96,save_steps=96,save_total_limit=2)
-    if fixed:cfg['peft']['trainable_token_indices']=[151645]
+    if fixed:cfg['peft']['trainable_token_indices']=[plan['micro_gate']['eos_token_id']]
     if micro:
         cfg.pop('eval_data');cfg['train'].update(eval_strategy='no',save_steps=32,learning_rate=plan['micro_learning_rate'],
             lr_scheduler_type='constant',warmup_ratio=0.,per_device_train_batch_size=2,gradient_accumulation_steps=2)

@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 TASK_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 cd "$TASK_ROOT"
-for TASK_FILE in scripts/run_quality_session.py scripts/quality_contracts.py scripts/diagnose_reading.py configs/quality_session.json; do
+for TASK_FILE in scripts/run_quality_session.py scripts/quality_contracts.py scripts/diagnose_reading.py scripts/preflight_quality.py configs/quality_session.json; do
   if [[ ! -f "$TASK_FILE" ]]; then printf '[failed] Missing %s; extract the complete quality source bundle.\n' "$TASK_FILE" >&2; exit 3; fi
 done
 TASK_BOOTSTRAP="${BOOTSTRAP_PYTHON:-python}"

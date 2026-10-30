@@ -1,0 +1,89 @@
+{
+  "scope": "Tiny RANDOM CPU fixtures; NOT real 1.5B repair or Chinese QA quality",
+  "source_identity_substituted_for_fixture": true,
+  "actual_production_orchestration": true,
+  "original_model_probe_jobs": 4,
+  "micro_gate_probe_jobs": 2,
+  "probe_token_limits": {
+    "baseline": [
+      32,
+      64,
+      128
+    ],
+    "micro": [
+      64
+    ]
+  },
+  "samples_per_probe": 2,
+  "deliberate_failure_reason": "80-token synthetic reference exceeds 64-token EM gate",
+  "actual_micro_training_stages": 2,
+  "optimizer_steps_per_stage": 4,
+  "gradient_checkpointing": true,
+  "eos_parameter_id_from_plan": 2,
+  "micro_failure_skipped_formal_sft_dpo_evaluation": true,
+  "cached_rerun_added_probe_inference": false,
+  "cached_rerun_added_training_updates": false,
+  "failure_result_backup_crc_passed": true,
+  "real_model_weights_loaded": false,
+  "gpu_used": false,
+  "gates": {
+    "micro-control-train": {
+      "passed": false,
+      "checks": {
+        "nonempty": false,
+        "natural_stop": false,
+        "em": false,
+        "repetition": true,
+        "no_unexpected_controls": true
+      },
+      "metrics": {
+        "n": 2,
+        "em_percent": 0.0,
+        "char_f1_percent": 0.0,
+        "nonempty_rate": 0.0,
+        "natural_stop_rate": 0.0,
+        "mean_repetition": 0.0,
+        "unexpected_control_rate": 0.0
+      },
+      "policy": {
+        "min_nonempty_rate": 1.0,
+        "min_natural_stop_rate": 0.95,
+        "min_em_percent": 90.0,
+        "max_mean_repetition": 0.2,
+        "eos_token_id": 2,
+        "special_token_floor": 260,
+        "max_unexpected_control_rate": 0.0
+      },
+      "scope": "Predeclared engineering gate, not a claim of generalization or official CMRC score"
+    },
+    "micro-eos-train": {
+      "passed": false,
+      "checks": {
+        "nonempty": false,
+        "natural_stop": false,
+        "em": false,
+        "repetition": true,
+        "no_unexpected_controls": true
+      },
+      "metrics": {
+        "n": 2,
+        "em_percent": 0.0,
+        "char_f1_percent": 0.0,
+        "nonempty_rate": 0.0,
+        "natural_stop_rate": 0.0,
+        "mean_repetition": 0.0,
+        "unexpected_control_rate": 0.0
+      },
+      "policy": {
+        "min_nonempty_rate": 1.0,
+        "min_natural_stop_rate": 0.95,
+        "min_em_percent": 90.0,
+        "max_mean_repetition": 0.2,
+        "eos_token_id": 2,
+        "special_token_floor": 260,
+        "max_unexpected_control_rate": 0.0
+      },
+      "scope": "Predeclared engineering gate, not a claim of generalization or official CMRC score"
+    }
+  }
+}

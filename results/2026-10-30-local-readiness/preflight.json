@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "source": {
+    "kind": "archive",
+    "merged_weight_bytes": 3087467144,
+    "adapter_weight_bytes": 73911112,
+    "restore_bytes": 6296490729,
+    "restore_remaining_bytes": 6296490729,
+    "full_crc_and_weight_sha_verified": false,
+    "scope": "ZIP central directory, declared manifest identity and sizes, or existing layout/tokenizer only; full CRC/weight SHA follows before inference"
+  },
+  "capacity": {
+    "task": "full",
+    "training_stages_at_most": 5,
+    "backup_mode": "full",
+    "components_bytes": {
+      "selective_restore": 6296490729,
+      "base_model_cache": 3087467144,
+      "new_training_exports_and_checkpoints": 18034710400,
+      "new_full_model_backup": 18034710400,
+      "environment_install_allowance": 8589934592,
+      "free_space_reserve": 12884901888
+    },
+    "existing_training_bytes_credited": 0,
+    "required_free_bytes": 66928215153,
+    "required_free_gib": 62.33,
+    "assumptions": [
+      "Conservative fresh-run peak estimate, not a measured usage or cloud bill",
+      "Counts five possible training exports for full, two for diagnose; early gates may use less",
+      "Original source ZIP already occupies disk and is NOT added again to currently free-space requirement",
+      "Base cache and environment allowance counted even when already cached; resumed runs may need less",
+      "No automatic deletion of checkpoints, original downloads or existing environments"
+    ]
+  },
+  "available_free_bytes": 174214385664,
+  "available_free_gib": 162.25,
+  "data_file_hashes_verified": 6,
+  "final_test_generated_or_scored": false,
+  "cuda_checked": false,
+  "environment_installed": false,
+  "remedy": null
+}

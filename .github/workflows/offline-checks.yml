@@ -34,3 +34,4 @@ jobs:
           bash start_cloud_cn.sh --plan-only
           bash -n start_quality_cloud.sh
           bash start_quality_cloud.sh --plan-only
+          bash start_quality_cloud.sh --task diagnose --plan-only

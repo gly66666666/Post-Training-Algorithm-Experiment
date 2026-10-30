@@ -1,0 +1,30 @@
+{
+  "as_of_date": "2026-10-30",
+  "last_actual_gpu_experiment": "2026-10-17",
+  "previous_published_commit": "d70dc6860f505752178b16c01b548bfd293ff446",
+  "new_real_gpu_results_found": false,
+  "data": {
+    "sft_train": 3072,
+    "rule_preference_pairs": 1536,
+    "generation_validation": 256,
+    "final_test": 512,
+    "script": "Hans"
+  },
+  "actual_quality_status": "failed_before_repair",
+  "real_1p5b_repair_status": "not_run",
+  "local_workflow_integration": "passed_expected_failure_and_cached_rerun",
+  "capacity_preflight": "passed_on_local_disk_only",
+  "fresh_full_plan_required_free_gib": 62.33,
+  "new_cloud_task_modes": [
+    "full",
+    "diagnose"
+  ],
+  "instance_rented": false,
+  "paid_api_used": false,
+  "original_model_archive_modified": false,
+  "next_required_evidence": "Real GPU EOS/raw-token/parity probes and micro quality gate; full SFT/DPO/evaluation only if gates pass",
+  "release_offline_tests": 141,
+  "windows_skipped_linux_process_test": 1,
+  "new_preflight_tests": 9,
+  "windows_preflight_launcher_verified": true
+}

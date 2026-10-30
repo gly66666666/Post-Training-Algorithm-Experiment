@@ -2,6 +2,8 @@
 
 ## 小语言模型 SFT → DPO 后训练对比实验
 
+**10月30日进展：暂无新的真实1.5B GPU修复成绩；本机继续完成了生产编排微型CPU整流程、失败后缓存续跑和备份验证，并新增安装前输入/容量预检。** [当前进展与验收边界](experiments/2026-10-30-local-readiness/README.md) · [最新上云操作说明](docs/16-project-progress-20261030.md)。本机先运行 `check_cloud_ready.cmd`；完整流程保守要求约62.33 GiB空闲空间，空间不足会在安装环境前退出。新增 `--task diagnose` 可先只做诊断与微型对照，再在同目录续接完整流程；默认仍一次完成正式训练、对照与评测。使用本次新包及独立输出目录，保留旧数据和旧结果。
+
 **10月18日新增诊断：已确认 EOS 输出行与另外9个保留 token 完全相同且被冻结，真实3200条SFT标签检查通过；微型CPU修复对照及生产入口暂停恢复通过。真实1.5B修复效果待GPU质量门验收。** [诊断报告和图](experiments/2026-10-18-eos-diagnosis/README.md) · [独立HTML](experiments/2026-10-18-eos-diagnosis/report.html) · [诊断/失败分支一键操作说明](docs/15-quality-diagnosis.md)。
 
 **下一次租机使用新入口** `bash start_quality_cloud.sh --archive /hy-tmp/reading-models-20261017-102118-cf7c00.zip`：复用国内源环境 → 原模型32/64/128 token探测 → adapter/merged一致性 → 32条微型双组修复对照 → 质量门 → 正式SFT → 质量门 → 两组低学习率DPO → 六模型各256题验证 → 结果/模型备份。关卡失败跳过依赖训练并保存证据，最终512题保持封存。建议100GB数据盘；不会自动关机。本机检查：`run_local_diagnostics.cmd`。后文 `start_reading_cloud.sh` 等入口用于复现旧流程，不带本次新质量门。
