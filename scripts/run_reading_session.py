@@ -136,9 +136,7 @@ def main():
                 print('[passed] Expanded CMRC/DRCD checks. No environment install, model download or training.');return 0
             require(os.name=='posix','Actual GPU session requires Linux; use --check-only locally')
             disk_check(ROOT,args.min_free_gb);python=setup_python(args,runner,environment,sources)
-            runner.step('reading-dependencies',[str(python),'-m','pip','install','--index-url',sources['pypi_index'],'--timeout','60','--retries','3','-r','requirements.reading.txt'])
             runner.step('full-simplified-text-audit',[str(python),'scripts/prepare_reading_zh.py','--audit','--script-audit'])
-            runner.step('reading-pip-check',[str(python),'-m','pip','check'])
             freeze=runner.step('environment-lock',[str(python),'-m','pip','freeze'],capture=True)
             (runner.log_dir/'environment.lock.txt').write_text(freeze,encoding='utf-8',newline='\n')
             contract={'plan_sha256':digest(plan),'data_manifest_sha256':plan['data_manifest_sha256'],'plan':plan}

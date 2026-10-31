@@ -2,6 +2,8 @@
 
 ## 小语言模型 SFT → DPO 后训练对比实验
 
+**10月31日环境更新：上云包包含Linux一键脚本；自动流程已改为先实测并优先复用现有环境，不因CUDA/PyTorch小版本标签不同而重建。** `bash check_cloud_environment.sh`只检查、零安装；`bash start_quality_cloud.sh`完整执行。缺小包时继承并锁住已有Torch/CUDA大依赖，只在独立子环境补齐；确有核心运行/恢复限制才使用备用环境。[直接运行与环境策略](docs/17-environment-reuse.md) · [本机验收范围](experiments/2026-10-31-environment-reuse/README.md)。
+
 **10月30日进展：暂无新的真实1.5B GPU修复成绩；本机继续完成了生产编排微型CPU整流程、失败后缓存续跑和备份验证，并新增安装前输入/容量预检。** [当前进展与验收边界](experiments/2026-10-30-local-readiness/README.md) · [最新上云操作说明](docs/16-project-progress-20261030.md)。本机先运行 `check_cloud_ready.cmd`；完整流程保守要求约62.33 GiB空闲空间，空间不足会在安装环境前退出。新增 `--task diagnose` 可先只做诊断与微型对照，再在同目录续接完整流程；默认仍一次完成正式训练、对照与评测。使用本次新包及独立输出目录，保留旧数据和旧结果。
 
 **10月18日新增诊断：已确认 EOS 输出行与另外9个保留 token 完全相同且被冻结，真实3200条SFT标签检查通过；微型CPU修复对照及生产入口暂停恢复通过。真实1.5B修复效果待GPU质量门验收。** [诊断报告和图](experiments/2026-10-18-eos-diagnosis/README.md) · [独立HTML](experiments/2026-10-18-eos-diagnosis/report.html) · [诊断/失败分支一键操作说明](docs/15-quality-diagnosis.md)。

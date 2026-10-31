@@ -1,0 +1,58 @@
+{
+  "as_of_date": "2026-10-31",
+  "scope": "Actual CPU-only runtime and reuse/overlay verification; GPU version-variation decisions tested with mocked reports",
+  "versions": {
+    "torch": "2.6.0+cpu",
+    "transformers": "4.56.2",
+    "trl": "0.22.2",
+    "peft": "0.17.1",
+    "datasets": "3.6.0",
+    "accelerate": "1.10.1",
+    "numpy": "2.2.6",
+    "pyyaml": "6.0.2",
+    "huggingface-hub": "0.35.3",
+    "tokenizers": "0.22.1",
+    "safetensors": "0.6.2",
+    "matplotlib": "3.10.7",
+    "Markdown": "3.7",
+    "opencc-python-reimplemented": "0.1.7"
+  },
+  "runtime_smoke": {
+    "passed": true,
+    "sft_optimizer_step": 2,
+    "resumed_from_step": 1,
+    "dpo_optimizer_step": 1,
+    "assistant_mask": true,
+    "dpo_tokens": {
+      "train": {
+        "ok": true,
+        "checked_rows": 2,
+        "max_tokens": 94,
+        "max_prompt_tokens": 91,
+        "extra_eos_tokens": 0,
+        "truncated_rows": 0
+      }
+    },
+    "eos_row_peft_and_merge": true,
+    "scope": "Tiny random CPU SFT/resume/DPO with actual interfaces; separate tiny BF16 CUDA check, no real model inference"
+  },
+  "selected_decision": "reuse_without_installation",
+  "torch_downloaded": false,
+  "package_installation_performed": false,
+  "model_download_performed": false,
+  "overlay": {
+    "torch": "2.6.0+cpu",
+    "python_torch": "2.6.0+cpu",
+    "cuda_runtime": null,
+    "scope": "Actual tiny overlay creation and parent torch inheritance, NO pip install/download",
+    "overlay_bytes": 556866,
+    "parent_unchanged": true
+  },
+  "gpu_cuda_checked_locally": false,
+  "real_model_training_performed": false,
+  "policy_unit_tests": 14,
+  "existing_cuda_and_triton_version_constraints_tested": true,
+  "release_offline_tests": 155,
+  "windows_skipped_linux_process_test": 1,
+  "cloud_shell_syntax_verified": true
+}

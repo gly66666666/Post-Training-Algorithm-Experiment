@@ -54,32 +54,9 @@ def gpu_samples(path):
     finally:stop.set();thread.join(timeout=6)
 
 
-def ready_python(python,environment):
-    code="from importlib.metadata import version; assert version('torch').split('+')[0]=='2.6.0'; assert version('transformers')=='4.56.2'; assert version('trl')=='0.22.2'; assert version('peft')=='0.17.1'"
-    return subprocess.run([str(python),'-c',code],env=environment,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
-
-
 def setup_python(args,runner,environment,sources):
-    env_dir=(ROOT/args.env_dir).absolute()
-    require(env_dir.is_relative_to(ROOT) and env_dir!=ROOT,'Environment must be a subdirectory of the project')
-    python=Path(args.python).absolute() if args.python else env_dir/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
-    ready=python.is_file() and ready_python(python,environment)
-    if args.python:
-        require(ready,'Selected Python does not match the pinned cu124 training profile')
-    elif args.setup=='always' or not ready:
-        require(args.setup!='never','Pinned environment missing; use --setup auto')
-        require(not python.exists() or args.setup=='always','Existing environment differs; choose --env-dir .venv-next-cu124 or explicitly --setup always')
-        validate_setup_bootstrap(env_dir)
-        for name,command in install_commands(sys.executable,python,env_dir,sources):runner.step(name,command)
-    require(python.is_file(),'Training Python missing')
-    try:
-        subprocess.run([str(python),'-c',"import matplotlib,markdown; assert matplotlib.__version__=='3.10.7'; assert markdown.__version__=='3.7'"],env=environment,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True)
-    except subprocess.CalledProcessError:
-        require(args.setup!='never','Analysis packages missing; allow --setup auto to install requirements.analysis.txt')
-        runner.step('install-analysis',[str(python),'-m','pip','install','--timeout','60','--retries','3','--index-url',sources['pypi_index'],'-r','requirements.analysis.txt'])
-    runner.step('dependencies',[str(python),'-m','pip','check'])
-    runner.step('cuda-profile',[str(python),'scripts/00_check_cu124.py','--require-cuda'])
-    return python
+    from environment_reuse import select_environment
+    return select_environment(args,runner,environment,sources)
 
 
 def verify_source_bundle(root):

@@ -203,12 +203,6 @@ def main():
             runner.step('source-and-capacity-before-install',preflight_command)
             disk_check(ROOT,args.min_free_gb)
             python=setup_python(args,runner,environment,sources)
-            checker=subprocess.run([str(python),'-c',"from importlib.metadata import version; assert version('opencc-python-reimplemented')=='0.1.7'"],
-                env=environment,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=30)
-            if checker.returncode:
-                require(args.setup!='never','Pinned OpenCC missing; allow --setup auto to install requirements.reading.txt')
-                runner.step('install-reading-checker',[str(python),'-m','pip','install','--timeout','60','--retries','3',
-                    '--index-url',sources['pypi_index'],'-r','requirements.reading.txt'])
             runner.step('reading-data-audit',[str(python),'scripts/prepare_reading_zh.py','--audit','--script-audit'])
             with gpu_samples(runner.log_dir/'device-wide-gpu.csv'):
                 state['status']=execute(plan,args,runner,python,output,state)
