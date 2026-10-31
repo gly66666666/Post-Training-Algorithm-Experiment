@@ -294,7 +294,12 @@ class CloudPipelineTest(unittest.TestCase):
         pid = int(child_pid.read_text())
         status = Path(f"/proc/{pid}/stat")
         for _ in range(20):
-            if not status.exists() or status.read_text().split()[2] == "Z":
+            try:
+                process_state = status.read_text().split()[2]
+            except (FileNotFoundError, ProcessLookupError):
+                # /proc can disappear between lookup/open/read after successful cleanup.
+                break
+            if process_state == "Z":
                 break
             time.sleep(0.05)
         else:
