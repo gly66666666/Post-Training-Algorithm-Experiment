@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "seed": 42,
+  "data_dir": "data/reading_zh_reviewed_v3",
+  "data_manifest_sha256": "1e5f270e97d8e88f62024ca4b3c599a5f7dd7a63aba254a656e268c09f4277e3",
+  "base_model": "Qwen/Qwen2.5-1.5B",
+  "base_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "sample_count": 32,
+  "micro_steps": 128,
+  "micro_learning_rate": 0.001,
+  "repair_steps": 384,
+  "repair_learning_rate": 5e-05,
+  "dpo_steps": 384,
+  "dpo_learning_rates": [
+    1e-06,
+    3e-06
+  ],
+  "micro_gate": {
+    "min_nonempty_rate": 1.0,
+    "min_natural_stop_rate": 0.95,
+    "min_em_percent": 90.0,
+    "max_mean_repetition": 0.2,
+    "eos_token_id": 151645,
+    "special_token_floor": 151643,
+    "max_unexpected_control_rate": 0.0
+  },
+  "validation_gate": {
+    "min_nonempty_rate": 1.0,
+    "min_natural_stop_rate": 0.95,
+    "min_em_percent": 50.0,
+    "max_mean_repetition": 0.2,
+    "eos_token_id": 151645,
+    "special_token_floor": 151643,
+    "max_unexpected_control_rate": 0.0
+  },
+  "scope": "Fresh fixed Base restart on reviewed v3; micro control/EOS sanity check, fresh SFT then two DPO controls; historical test was edited and is not an independent acceptance set.",
+  "max_input_tokens": 1536,
+  "max_new_tokens": 64
+}

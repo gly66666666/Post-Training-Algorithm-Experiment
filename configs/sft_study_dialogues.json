@@ -1,0 +1,26 @@
+[
+  {
+    "id": "dialogue-location",
+    "messages": [{"role": "user", "content": "请阅读下面的材料，直接回答问题，只输出最短答案。\n\n材料：青石镇图书馆去年搬到了梧桐街，旧馆现已改成展厅。\n\n问题：图书馆搬到了哪条街？"}],
+    "answers": ["梧桐街"]
+  },
+  {
+    "id": "dialogue-number",
+    "messages": [{"role": "user", "content": "请阅读下面的材料，直接回答问题，只输出最短答案。\n\n材料：小林种了七株月季和三株茉莉，两种花分开种植。\n\n问题：小林种了几株茉莉？"}],
+    "answers": ["三株", "3株", "三", "3"]
+  },
+  {
+    "id": "dialogue-second-turn",
+    "messages": [
+      {"role": "user", "content": "请根据材料回答，只输出最短答案。\n\n材料：旧码头的修复由何宁主持，旁边的步道由陈雨设计。\n\n问题：谁主持了旧码头修复？"},
+      {"role": "assistant", "content": "何宁"},
+      {"role": "user", "content": "谁设计了步道？只输出名字。"}
+    ],
+    "answers": ["陈雨"]
+  },
+  {
+    "id": "dialogue-near-names",
+    "messages": [{"role": "user", "content": "请阅读下面的材料，直接回答问题，只输出最短答案。\n\n材料：望山站今年增开两条线路。相邻的望水站保留原线路，新设了一处售票窗口。\n\n问题：哪个车站新设了售票窗口？"}],
+    "answers": ["望水站"]
+  }
+]

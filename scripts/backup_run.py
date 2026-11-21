@@ -14,7 +14,7 @@ from run_cloud_pipeline import workflow_lock
 TEXT_SUFFIXES={'.json','.jsonl','.csv','.md','.html','.png','.svg','.txt','.yaml','.yml','.log'}
 
 
-def pack(root,output,includes=None,result_root=None):
+def pack(root,output,includes=None,result_root=None,*,compact=False,restart_partial=False):
     root,output=Path(root).resolve(),Path(output)
     require(not output.exists(),'Backup already exists; choose a new path')
     if includes:
@@ -26,13 +26,19 @@ def pack(root,output,includes=None,result_root=None):
         folder=Path(result_root).resolve() if result_root else root/'outputs/next-session'
         require(folder.is_relative_to(root),'Results root is outside repository')
         files={p for p in folder.rglob('*') if p.is_file() and (p.suffix.lower() in TEXT_SUFFIXES or '.jsonl.interrupted-' in p.name) and p.stat().st_size<=16*2**20}
+        if compact:
+            files={p for p in files if p.name not in ('tokenizer.json','tokenizer_config.json','vocab.json','merges.txt',
+                'added_tokens.json','special_tokens_map.json','transfer-index.json','local-monitor.json','local-backup-receipt.json')
+                and not any(part.startswith('checkpoint-') for part in p.relative_to(folder).parts)}
         scope='Small next-session results only; not sufficient to resume training'
     require(bool(files),'No files selected for backup')
     require(all(not p.is_symlink() and p.resolve().is_relative_to(root) and p.resolve()!=output.resolve() for p in files),'Unsafe backup source')
     output.parent.mkdir(parents=True,exist_ok=True);partial=output.with_name(output.name+'.partial')
-    require(not partial.exists(),'Partial backup already exists; preserve and choose another filename')
+    require(not partial.is_symlink(),'Partial archive must be a regular file')
+    require(restart_partial or not partial.exists(),'Partial backup already exists; preserve and choose another filename')
     total=sum(p.stat().st_size for p in files);done=0;records=[]
-    with zipfile.ZipFile(partial,'x',compression=zipfile.ZIP_STORED,allowZip64=True) as archive:
+    with zipfile.ZipFile(partial,'w' if restart_partial else 'x',
+                         compression=zipfile.ZIP_DEFLATED if compact else zipfile.ZIP_STORED,allowZip64=True) as archive:
         for path in sorted(files):
             before=path.stat();sha=hashlib.sha256();name=path.relative_to(root).as_posix()
             with path.open('rb') as source,archive.open(name,'w',force_zip64=True) as target:

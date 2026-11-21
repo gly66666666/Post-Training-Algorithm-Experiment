@@ -1,0 +1,14 @@
+{
+  "n": 256,
+  "em_percent": 88.671875,
+  "char_f1_percent": 95.26976495726495,
+  "finish_reasons": {
+    "stop": 256
+  },
+  "categories": {
+    "correct": 227,
+    "other_mismatch": 8,
+    "shorter_answer_span": 12,
+    "extra_answer_text": 9
+  }
+}

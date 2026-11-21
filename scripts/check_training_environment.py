@@ -40,10 +40,9 @@ def tiny_training_resume(work):
     from datasets import Dataset
     from tokenizers import Tokenizer,decoders,models,pre_tokenizers
     from transformers import PreTrainedTokenizerFast,Qwen2Config,Qwen2ForCausalLM
-    from trl import DPOConfig,SFTConfig,SFTTrainer
+    from trl import SFTConfig,SFTTrainer
     from chat_contract import check_actual_sft_batch,configure_tokenizer
     from common import build_lora_config
-    from dpo_compat import ContractDPOTrainer,check_prepared_dpo
     torch.set_num_threads(1);torch.manual_seed(42)
     vocab={'<unk>':0,'<|im_start|>':1,'<|im_end|>':2,'<|endoftext|>':3}
     vocab.update({v:i+4 for i,v in enumerate(sorted(pre_tokenizers.ByteLevel.alphabet()))})
@@ -66,6 +65,11 @@ def tiny_training_resume(work):
     require(trainer.state.global_step==2,'Tiny checkpoint resume did not reach expected optimizer step')
     trainer.save_model(work/'adapter');merged=trainer.model.merge_and_unload();merged.config.use_cache=False
     require(merged.lm_head.weight.data_ptr()==merged.model.embed_tokens.weight.data_ptr(),'EOS row merge lost tied head')
+    if os.environ.get('POSTTRAIN_ENV_SFT_ONLY') == '1':
+        return {'passed':True,'sft_optimizer_step':2,'resumed_from_step':1,'assistant_mask':batch['ok'],
+                'eos_row_peft_and_merge':True,'scope':'Tiny CPU SFT, checkpoint resume and EOS merge'}
+    from trl import DPOConfig
+    from dpo_compat import ContractDPOTrainer,check_prepared_dpo
     preference=[{'prompt':[{'role':'user','content':'a'+str(i)}],
         'chosen':[{'role':'assistant','content':'b'}],'rejected':[{'role':'assistant','content':'c'}]} for i in range(2)]
     dpo=ContractDPOTrainer(model=merged,ref_model=None,processing_class=tok,train_dataset=Dataset.from_list(preference),

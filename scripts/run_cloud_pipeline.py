@@ -174,6 +174,15 @@ def inspect_stage(output):
     if (output / "trainer_state.json").is_file():
         recorded_step = read_json(output / "trainer_state.json").get("global_step")
         if type(recorded_step) is not int or recorded_step > step:
+            # A run that ends on a step which is not a save_steps multiple leaves the
+            # root state ahead of the newest checkpoint. Both exports already exist in
+            # that case, because merge happens only after training returns. Treat it as
+            # complete; anything else is genuine damage and must be inspected.
+            if (type(recorded_step) is int and type(total) is int
+                    and 0 < recorded_step <= total and has_exports(output)):
+                return {"status": "complete", "checkpoint": str(checkpoint),
+                        "global_step": recorded_step, "max_steps": total,
+                        "checkpoint_is_behind_final_step": True}
             raise ValueError(f"{output}: root trainer state is invalid or ahead of the latest checkpoint; "
                              "preserve the exports and inspect missing checkpoints before resuming")
     status = "paused" if step < total else "complete" if has_exports(output) else "trained_without_exports"

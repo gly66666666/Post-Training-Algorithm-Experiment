@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "repo": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "metadata_source": "https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B/revision/8faed761d45a263340a0528343f099c05c9a4323?blobs=true",
+  "files": [
+    {
+      "name": "config.json",
+      "bytes": 684,
+      "git_blob_sha1": "169d606d5cf502a5628a52381586679a6d0caaab",
+      "sha256": null
+    },
+    {
+      "name": "generation_config.json",
+      "bytes": 138,
+      "git_blob_sha1": "cbbb3133034e192527e5321b4c679154e4819ab8",
+      "sha256": null
+    },
+    {
+      "name": "merges.txt",
+      "bytes": 1671839,
+      "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+      "sha256": null
+    },
+    {
+      "name": "model.safetensors",
+      "bytes": 3087467144,
+      "git_blob_sha1": "de4b04359b427ed291b005f62b749531d45e3e5f",
+      "sha256": "a961db72e75d52b18e6b0c9d379e51a26973b233385e0e127fdda7d648aec796"
+    },
+    {
+      "name": "tokenizer.json",
+      "bytes": 7031645,
+      "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00",
+      "sha256": null
+    },
+    {
+      "name": "tokenizer_config.json",
+      "bytes": 7228,
+      "git_blob_sha1": "ba7e4c5637b9732dadcd66286ce48334e8b31e9e",
+      "sha256": null
+    },
+    {
+      "name": "vocab.json",
+      "bytes": 2776833,
+      "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "sha256": null
+    }
+  ]
+}

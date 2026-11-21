@@ -1,0 +1,34 @@
+{
+  "by_file": {
+    "eval_test.jsonl": 508,
+    "eval_validation.jsonl": 256,
+    "pref_train.jsonl": 1534,
+    "pref_validation.jsonl": 128,
+    "sft_train.jsonl": 3062,
+    "sft_validation.jsonl": 128
+  },
+  "checks": {
+    "answer_spans": true,
+    "count_conservation": true,
+    "no_excluded_payload_in_final_samples": true,
+    "split_isolation": true,
+    "sqlite_integrity": true
+  },
+  "complete": true,
+  "edited_records": 2443,
+  "final_records": 5616,
+  "gpt_repaired_and_verified": 709,
+  "human_records_preserved": 115,
+  "original_records": 5632,
+  "quarantined_ordinals": [
+    2115,
+    3766,
+    5516
+  ],
+  "quarantined_records": 3,
+  "removed_records": 13,
+  "user_excluded": [
+    1173,
+    1174
+  ]
+}

@@ -84,3 +84,16 @@ desktop.ini
 !data/reading_zh_hans_v2/*.md
 !data/reading_zh_hans_v2/*.txt
 !data/reading_zh_hans_v2/*.csv
+
+# Frozen reviewed restart data and attribution; audit caches stay under outputs/.
+!data/reading_zh_reviewed_v3/
+!data/reading_zh_reviewed_v3/*.jsonl
+!data/reading_zh_reviewed_v3/*.json
+!data/reading_zh_reviewed_v3/*.md
+!data/reading_zh_reviewed_v3/*.txt
+
+# Local downloader dependency cache and trusted server keys
+.download-cache/
+.cloud-companion/
+artifacts/
+.tools/

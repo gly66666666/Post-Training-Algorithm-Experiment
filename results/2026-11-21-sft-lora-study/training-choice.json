@@ -1,0 +1,5 @@
+{
+  "batch": 8,
+  "effective_batch": 8,
+  "offload": false
+}

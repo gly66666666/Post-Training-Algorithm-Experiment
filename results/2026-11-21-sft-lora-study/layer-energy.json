@@ -1,0 +1,142 @@
+{
+  "0": {
+    "update_energy": 0.28192671175619566,
+    "base_energy": 40085.875515279964,
+    "relative_frobenius": 0.002651993322802346
+  },
+  "1": {
+    "update_energy": 0.28148141658202036,
+    "base_energy": 41256.11419658003,
+    "relative_frobenius": 0.002612045295259311
+  },
+  "10": {
+    "update_energy": 0.4154434397727184,
+    "base_energy": 36717.79098189768,
+    "relative_frobenius": 0.0033637032908150418
+  },
+  "11": {
+    "update_energy": 0.44637724449803073,
+    "base_energy": 36608.54211356575,
+    "relative_frobenius": 0.0034918839871576454
+  },
+  "12": {
+    "update_energy": 0.44173708189565575,
+    "base_energy": 35777.66744033829,
+    "relative_frobenius": 0.0035137909302197234
+  },
+  "13": {
+    "update_energy": 0.42058825536232664,
+    "base_energy": 35367.00275132491,
+    "relative_frobenius": 0.0034484937440755863
+  },
+  "14": {
+    "update_energy": 0.41406940051549174,
+    "base_energy": 33611.414888442465,
+    "relative_frobenius": 0.0035098872971468637
+  },
+  "15": {
+    "update_energy": 0.4038258942831449,
+    "base_energy": 35117.245250282125,
+    "relative_frobenius": 0.0033910708328889665
+  },
+  "16": {
+    "update_energy": 0.4124847393150152,
+    "base_energy": 33849.42770921439,
+    "relative_frobenius": 0.0034908266075570726
+  },
+  "17": {
+    "update_energy": 0.43187867071243247,
+    "base_energy": 34861.96235795524,
+    "relative_frobenius": 0.003519694448568811
+  },
+  "18": {
+    "update_energy": 0.44999982468639105,
+    "base_energy": 35177.745822434576,
+    "relative_frobenius": 0.0035766147973553463
+  },
+  "19": {
+    "update_energy": 0.43637326427150525,
+    "base_energy": 36194.81252361765,
+    "relative_frobenius": 0.0034722093437854692
+  },
+  "2": {
+    "update_energy": 0.34435529100121787,
+    "base_energy": 39503.49894952121,
+    "relative_frobenius": 0.0029524707111883005
+  },
+  "20": {
+    "update_energy": 0.41854596526240423,
+    "base_energy": 37410.926931624635,
+    "relative_frobenius": 0.0033448168736299284
+  },
+  "21": {
+    "update_energy": 0.43850866688721934,
+    "base_energy": 37785.78316409651,
+    "relative_frobenius": 0.003406629294279301
+  },
+  "22": {
+    "update_energy": 0.48129265786734005,
+    "base_energy": 38621.14538917605,
+    "relative_frobenius": 0.003530140929271929
+  },
+  "23": {
+    "update_energy": 0.5325054509854464,
+    "base_energy": 39337.20747877927,
+    "relative_frobenius": 0.003679258193384266
+  },
+  "24": {
+    "update_energy": 0.6298481468184847,
+    "base_energy": 40303.08052659897,
+    "relative_frobenius": 0.003953200183030125
+  },
+  "25": {
+    "update_energy": 0.7689661931704281,
+    "base_energy": 40397.48717937282,
+    "relative_frobenius": 0.004362911941776743
+  },
+  "26": {
+    "update_energy": 0.9041158878853697,
+    "base_energy": 40933.506385415036,
+    "relative_frobenius": 0.004699726408307823
+  },
+  "27": {
+    "update_energy": 0.8548979645632989,
+    "base_energy": 35850.4725808566,
+    "relative_frobenius": 0.004883258324451138
+  },
+  "3": {
+    "update_energy": 0.3541209204844023,
+    "base_energy": 39330.38541371339,
+    "relative_frobenius": 0.00300062477736972
+  },
+  "4": {
+    "update_energy": 0.35398434826619785,
+    "base_energy": 38129.00313537728,
+    "relative_frobenius": 0.0030469428213331924
+  },
+  "5": {
+    "update_energy": 0.36217914075678503,
+    "base_energy": 38471.69276133615,
+    "relative_frobenius": 0.0030682523050062234
+  },
+  "6": {
+    "update_energy": 0.3740746016112364,
+    "base_energy": 37845.11328307421,
+    "relative_frobenius": 0.0031439396889719625
+  },
+  "7": {
+    "update_energy": 0.37757273152995807,
+    "base_energy": 38082.48038480966,
+    "relative_frobenius": 0.0031487464971889536
+  },
+  "8": {
+    "update_energy": 0.39144306263735806,
+    "base_energy": 37323.93606529111,
+    "relative_frobenius": 0.0032384752470909764
+  },
+  "9": {
+    "update_energy": 0.38852733354647706,
+    "base_energy": 36850.61239714181,
+    "relative_frobenius": 0.0032470459462941525
+  }
+}

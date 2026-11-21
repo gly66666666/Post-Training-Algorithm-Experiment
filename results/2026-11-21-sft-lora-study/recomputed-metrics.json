@@ -1,0 +1,84 @@
+{
+  "evaluation": {
+    "metric_version": "mini_zh_normalized_em_char_f1_v1",
+    "n": 256,
+    "bootstrap_unit": "paragraph_group",
+    "bootstrap_repetitions": 2000,
+    "seed": 42,
+    "em": 88.671875,
+    "char_f1": 95.26976495726495,
+    "em_ci95": [
+      84.375,
+      92.578125
+    ],
+    "char_f1_ci95": [
+      93.05061908577534,
+      97.19014709249085
+    ],
+    "mean_output_characters": 3.6875,
+    "finish_reasons": {
+      "stop": 256
+    }
+  },
+  "previous_run_models": {
+    "base": {
+      "em": 0.0,
+      "char_f1": 4.402799774979436,
+      "finish_reasons": {
+        "length": 256
+      },
+      "changed_text": 256,
+      "gained": 227,
+      "lost": 0,
+      "paired_intervals": {
+        "em": [
+          84.375,
+          92.578125
+        ],
+        "char_f1": [
+          88.53249763434731,
+          92.83991216110424
+        ]
+      }
+    },
+    "sft-eos": {
+      "em": 88.671875,
+      "char_f1": 94.93446657509158,
+      "finish_reasons": {
+        "stop": 256
+      },
+      "changed_text": 7,
+      "gained": 2,
+      "lost": 2,
+      "paired_intervals": {
+        "em": [
+          -1.5625,
+          1.5625
+        ],
+        "char_f1": [
+          -0.706845238095238,
+          1.6163003663003666
+        ]
+      }
+    }
+  },
+  "by_source": {
+    "cmrc2018": {
+      "n": 128,
+      "correct": 115.0
+    },
+    "drcd": {
+      "n": 128,
+      "correct": 112.0
+    }
+  },
+  "lora_parameter_elements": 18464768,
+  "stored_base_parameter_elements": 1543714304,
+  "rank_energy_retained": {
+    "1": 0.5430233587670372,
+    "2": 0.6513203534816047,
+    "4": 0.7681136370162004,
+    "8": 0.8903749314574607,
+    "16": 1.0
+  }
+}

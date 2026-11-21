@@ -1,0 +1,26 @@
+{
+  "source": "2026-11-17 session fa8ab9a2, five frozen historical regression cases",
+  "validation_sha256": "f5c9e630cc78a5939a9944bb24f5c20b1014d851d242f0909dd05041c3bfa4a0",
+  "cases": [
+    {
+      "id": "cmrc2018-DEV_152_QUERY_1",
+      "prompt_hash": "334136989aee3da8349c0add790e73243c9fadec012c984d54ee9344cbeb1371"
+    },
+    {
+      "id": "cmrc2018-DEV_187_QUERY_3",
+      "prompt_hash": "5689d08db69d6517df499b6be91b93eab35326e427098b17f58b35172b11522a"
+    },
+    {
+      "id": "cmrc2018-DEV_567_QUERY_3",
+      "prompt_hash": "a08d0499a40efb2bc086d0bc408305b2e7f8ccdaba274f324c35c62ef31d1153"
+    },
+    {
+      "id": "drcd-1172-5-1",
+      "prompt_hash": "8fa65e69d994c8ce67f1670c3df4a16ae0a72b210adf30b72dc3642f96511805"
+    },
+    {
+      "id": "drcd-4896-2-1",
+      "prompt_hash": "fd4ffbf041b11861a531682b319772e736e7d69b6a005534831b8467f586c030"
+    }
+  ]
+}

@@ -12,6 +12,7 @@ import uuid
 from data_contracts import ROOT,require
 from run_cloud_pipeline import install_commands,validate_setup_bootstrap
 from training_runtime import write_json
+from package_sources import install_step
 
 
 def action_for(report):
@@ -119,7 +120,7 @@ def select_environment(args,runner,environment,sources,*,allow_install=True,allo
         python,commands=overlay_commands(parent,folder,report,sources)
         for name,command in commands:
             if name=='create-reuse-overlay' and python.is_file():continue
-            runner.step(name,command)
+            install_step(args,runner,name,command,sources)
         # Verify torch is inherited before invoking the dependency resolver.
         check="from importlib.metadata import version; import torch; assert version('torch')=="+repr(report['versions']['torch'])+"; assert str(torch.__version__)=="+repr(report.get('torch_python_version',report['versions']['torch']))
         runner.step('verify-inherited-torch',[str(python),'-c',check])
@@ -127,9 +128,9 @@ def select_environment(args,runner,environment,sources,*,allow_install=True,allo
         require(all('\n' not in v and '\r' not in v for v in protected.values()),'Invalid package version metadata')
         constraint=runner.log_dir/'keep-existing-torch.txt'
         constraint.write_text(''.join(name+'=='+value+'\n' for name,value in sorted(protected.items())),encoding='utf8')
-        targets=light_requirements(report)
-        runner.step('install-missing-small-packages',[str(python),'-m','pip','install','--index-url',sources['pypi_index'],
-            '--timeout','60','--retries','3','--constraint',str(constraint),*targets])
+        targets=light_requirements({}) if getattr(args,'pin_small_training_stack',False) else light_requirements(report)
+        install_step(args,runner,'install-missing-small-packages',[str(python),'-m','pip','install','--index-url',sources['pypi_index'],
+            '--timeout','60','--retries','3','--constraint',str(constraint),*targets],sources)
         decision='reuse_torch_in_isolated_overlay';downloaded=False
     else:
         require(bool(core),'GPU/driver/BF16 checks failed; installing another environment is not a proven remedy. Inspect probe reports; no downloads started')
@@ -141,9 +142,9 @@ def select_environment(args,runner,environment,sources,*,allow_install=True,allo
         require(not folder.exists(),'Incomplete fallback environment preserved: '+str(folder))
         validate_setup_bootstrap(folder);python=folder/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
         print('[environment] Core installation needed: '+json.dumps(detail,ensure_ascii=False),flush=True)
-        for name,command in install_commands(sys.executable,python,folder,sources):runner.step(name,command)
-        runner.step('install-report-and-reading',[str(python),'-m','pip','install','--index-url',sources['pypi_index'],
-            '--timeout','60','--retries','3','-r','requirements.analysis.txt','-r','requirements.reading.txt'])
+        for name,command in install_commands(sys.executable,python,folder,sources):install_step(args,runner,name,command,sources)
+        install_step(args,runner,'install-report-and-reading',[str(python),'-m','pip','install','--index-url',sources['pypi_index'],
+            '--timeout','60','--retries','3','-r','requirements.analysis.txt','-r','requirements.reading.txt'],sources)
         decision='isolated_fallback_for_actual_core_failure';downloaded=True
     final=inspect_python(python,probes/'final',environment,'runtime',allow_cpu)
     selection={'decision':decision,'python':str(python),'torch_downloaded':downloaded,'observed':observed,'final':final}

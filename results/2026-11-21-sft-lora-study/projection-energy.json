@@ -1,0 +1,37 @@
+{
+  "down_proj": {
+    "update_energy": 1.2302525525298469,
+    "base_energy": 285318.40581761004,
+    "relative_frobenius": 0.002076501470502112
+  },
+  "gate_proj": {
+    "update_energy": 4.678698076782193,
+    "base_energy": 333338.2287264132,
+    "relative_frobenius": 0.0037464500659662075
+  },
+  "up_proj": {
+    "update_energy": 5.109929801078598,
+    "base_energy": 305182.5224660972,
+    "relative_frobenius": 0.004091924743563121
+  },
+  "k_proj": {
+    "update_energy": 0.11662234274245363,
+    "base_energy": 10300.722718923793,
+    "relative_frobenius": 0.003364782776785157
+  },
+  "o_proj": {
+    "update_energy": 0.8429514746748136,
+    "base_energy": 48036.055611969234,
+    "relative_frobenius": 0.004189070003466102
+  },
+  "q_proj": {
+    "update_energy": 0.7003955736854328,
+    "base_energy": 58978.541203064524,
+    "relative_frobenius": 0.0034460746672893444
+  },
+  "v_proj": {
+    "update_energy": 0.13227448543121403,
+    "base_energy": 9647.457033039864,
+    "relative_frobenius": 0.003702811585127137
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "seed": 42,
+  "model": "/hy-tmp/Post-Training-SFT-Study/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B/snapshots/8faed761d45a263340a0528343f099c05c9a4323",
+  "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "dtype": "bfloat16",
+  "attn_implementation": "sdpa",
+  "data": "/hy-tmp/Post-Training-SFT-Study/data/reading_zh_reviewed_v3/sft_train.jsonl",
+  "eval_data": "/hy-tmp/Post-Training-SFT-Study/data/reading_zh_reviewed_v3/sft_validation.jsonl",
+  "peft": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "trainable_token_indices": [
+      151645
+    ]
+  },
+  "sft": {
+    "max_length": 1536,
+    "packing": false,
+    "assistant_only_loss": true
+  },
+  "train": {
+    "bf16": true,
+    "num_train_epochs": 1,
+    "learning_rate": 5e-05,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.03,
+    "gradient_checkpointing": true,
+    "logging_steps": 8,
+    "eval_strategy": "steps",
+    "eval_steps": 96,
+    "per_device_eval_batch_size": 1,
+    "save_strategy": "steps",
+    "save_steps": 32,
+    "save_total_limit": 3,
+    "report_to": [],
+    "per_device_train_batch_size": 8,
+    "gradient_accumulation_steps": 1
+  }
+}

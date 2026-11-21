@@ -1,0 +1,620 @@
+{
+  "n": 4,
+  "exact_and_natural_stop": 3,
+  "cases": [
+    {
+      "id": "dialogue-location",
+      "group_id": "dialogue-location",
+      "prompt_hash": "9c9964dc8e62478d131a18cfc92e0500248ddf7c14697c4f6037a4133aebc4ea",
+      "question": "图书馆搬到了哪条街？",
+      "answers": [
+        "梧桐街"
+      ],
+      "output": "梧桐街",
+      "generated_tokens": [
+        119208,
+        106553,
+        99913,
+        151645
+      ],
+      "finish_reason": "stop",
+      "em": 1.0,
+      "char_f1": 1.0,
+      "category": "correct",
+      "first_eos": {
+        "id": 151645,
+        "logit": 0.1923828125,
+        "probability": 2.3223409306716292e-10,
+        "rank": 21640,
+        "ties": 12
+      },
+      "gold_eos": {
+        "id": 151645,
+        "logit": 20.625,
+        "probability": 0.9973028302192688,
+        "rank": 1,
+        "ties": 1
+      },
+      "teacher_forced": [
+        {
+          "id": 119208,
+          "logit": 22.375,
+          "probability": 0.9993422031402588,
+          "rank": 1,
+          "ties": 1
+        },
+        {
+          "id": 106553,
+          "logit": 27.5,
+          "probability": 0.9999923706054688,
+          "rank": 1,
+          "ties": 1
+        },
+        {
+          "id": 99913,
+          "logit": 20.625,
+          "probability": 0.9987210035324097,
+          "rank": 1,
+          "ties": 1
+        },
+        {
+          "id": 151645,
+          "logit": 20.625,
+          "probability": 0.9973028302192688,
+          "rank": 1,
+          "ties": 1
+        }
+      ],
+      "generation": [
+        {
+          "eos": {
+            "id": 151645,
+            "logit": 0.1923828125,
+            "probability": 2.3223409306716292e-10,
+            "rank": 21640,
+            "ties": 12
+          },
+          "selected": {
+            "id": 119208,
+            "logit": 22.375,
+            "probability": 0.9993422031402588,
+            "rank": 1,
+            "ties": 1
+          },
+          "top5": [
+            119208,
+            106553,
+            100052,
+            99467,
+            16628
+          ]
+        },
+        {
+          "eos": {
+            "id": 151645,
+            "logit": 1.8828125,
+            "probability": 8.489465207206504e-12,
+            "rank": 7075,
+            "ties": 32
+          },
+          "selected": {
+            "id": 106553,
+            "logit": 27.375,
+            "probability": 0.9999923706054688,
+            "rank": 1,
+            "ties": 1
+          },
+          "top5": [
+            106553,
+            119208,
+            100180,
+            102162,
+            101269
+          ]
+        },
+        {
+          "eos": {
+            "id": 151645,
+            "logit": 9.625,
+            "probability": 1.6680149201420136e-05,
+            "rank": 8,
+            "ties": 1
+          },
+          "selected": {
+            "id": 99913,
+            "logit": 20.625,
+            "probability": 0.9987095594406128,
+            "rank": 1,
+            "ties": 1
+          },
+          "top5": [
+            99913,
+            104079,
+            110297,
+            8592,
+            45995
+          ]
+        },
+        {
+          "eos": {
+            "id": 151645,
+            "logit": 20.5,
+            "probability": 0.9968996047973633,
+            "rank": 1,
+            "ties": 1
+          },
+          "selected": {
+            "id": 151645,
+            "logit": 20.5,
+            "probability": 0.9968996047973633,
+            "rank": 1,
+            "ties": 1
+          },
+          "top5": [
+            151645,
+            1773,
+            220,
+            3837,
+            5373
+          ]
+        }
+      ],
+      "direction_features_at_gold_end": {},
+      "identity": "55e49019e1084468ec086510c28a8d5db7612a03d8d661d7e5ae1df82a31a728",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请阅读下面的材料，直接回答问题，只输出最短答案。\n\n材料：青石镇图书馆去年搬到了梧桐街，旧馆现已改成展厅。\n\n问题：图书馆搬到了哪条街？"
+        }
+      ]
+    },
+    {
+      "id": "dialogue-number",
+      "group_id": "dialogue-number",
+      "prompt_hash": "4dbfe339c0618691debfbd7389aedef6a7fafbdf41c77c7d1bf5332410c12af1",
+      "question": "小林种了几株茉莉？",
+      "answers": [
+        "三株",
+        "3株",
+        "三",
+        "3"
+      ],
+      "output": "三株",
+      "generated_tokens": [
+        44991,
+        102868,
+        151645
+      ],
+      "finish_reason": "stop",
+      "em": 1.0,
+      "char_f1": 1.0,
+      "category": "correct",
+      "first_eos": {
+        "id": 151645,
+        "logit": 0.83203125,
+        "probability": 1.173715680202747e-09,
+        "rank": 18409,
+        "ties": 32
+      },
+      "gold_eos": {
+        "id": 151645,
+        "logit": 20.375,
+        "probability": 0.994844377040863,
+        "rank": 1,
+        "ties": 1
+      },
+      "teacher_forced": [
+        {
+          "id": 44991,
+          "logit": 21.375,
+          "probability": 0.9800785779953003,
+          "rank": 1,
+          "ties": 1
+        },
+        {
+          "id": 102868,
+          "logit": 17.625,
+          "probability": 0.6674179434776306,
+          "rank": 1,
+          "ties": 1
+        },
+        {
+          "id": 151645,
+          "logit": 20.375,
+          "probability": 0.994844377040863,
+          "rank": 1,
+          "ties": 1
+        }
+      ],
+      "generation": [
+        {
+          "eos": {
+            "id": 151645,
+            "logit": 0.83203125,
+            "probability": 1.173715680202747e-09,
+            "rank": 18409,
+            "ties": 32
+          },
+          "selected": {
+            "id": 44991,
+            "logit": 21.375,
+            "probability": 0.9800785779953003,
+            "rank": 1,
+            "ties": 1
+          },
+          "top5": [
+            44991,
+            18,
+            102723,
+            14777,
+            77540
+          ]
+        },
+        {
+          "eos": {
+            "id": 151645,
+            "logit": 16.875,
+            "probability": 0.3043452799320221,
+            "rank": 2,
+            "ties": 1
+          },
+          "selected": {
+            "id": 102868,
+            "logit": 17.625,
+            "probability": 0.6442990303039551,
+            "rank": 1,
+            "ties": 1
+          },
+          "top5": [
+            102868,
+            151645,
+            101828,
+            45356,
+            101324
+          ]
+        },
+        {
+          "eos": {
+            "id": 151645,
+            "logit": 20.375,
+            "probability": 0.9948842525482178,
+            "rank": 1,
+            "ties": 1
+          },
+          "selected": {
+            "id": 151645,
+            "logit": 20.375,
+            "probability": 0.9948842525482178,
+            "rank": 1,
+            "ties": 1
+          },
+          "top5": [
+            151645,
+            1773,
+            119327,
+            42911,
+            103084
+          ]
+        }
+      ],
+      "direction_features_at_gold_end": {},
+      "identity": "55e49019e1084468ec086510c28a8d5db7612a03d8d661d7e5ae1df82a31a728",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请阅读下面的材料，直接回答问题，只输出最短答案。\n\n材料：小林种了七株月季和三株茉莉，两种花分开种植。\n\n问题：小林种了几株茉莉？"
+        }
+      ]
+    },
+    {
+      "id": "dialogue-second-turn",
+      "group_id": "dialogue-second-turn",
+      "prompt_hash": "3a29b7138b8d021cf0fd4399b82f5bc8f987ca5c05f3bb64a852d1e3b435e09f",
+      "question": "谁设计了步道？只输出名字。",
+      "answers": [
+        "陈雨"
+      ],
+      "output": "陈雨",
+      "generated_tokens": [
+        100348,
+        100029,
+        151645
+      ],
+      "finish_reason": "stop",
+      "em": 1.0,
+      "char_f1": 1.0,
+      "category": "correct",
+      "first_eos": {
+        "id": 151645,
+        "logit": -0.81640625,
+        "probability": 9.590096078371246e-11,
+        "rank": 39075,
+        "ties": 66
+      },
+      "gold_eos": {
+        "id": 151645,
+        "logit": 20.75,
+        "probability": 0.9975634217262268,
+        "rank": 1,
+        "ties": 1
+      },
+      "teacher_forced": [
+        {
+          "id": 100348,
+          "logit": 22.25,
+          "probability": 0.9987019300460815,
+          "rank": 1,
+          "ties": 1
+        },
+        {
+          "id": 100029,
+          "logit": 20.75,
+          "probability": 0.9994146227836609,
+          "rank": 1,
+          "ties": 1
+        },
+        {
+          "id": 151645,
+          "logit": 20.75,
+          "probability": 0.9975634217262268,
+          "rank": 1,
+          "ties": 1
+        }
+      ],
+      "generation": [
+        {
+          "eos": {
+            "id": 151645,
+            "logit": -0.81640625,
+            "probability": 9.590096078371246e-11,
+            "rank": 39075,
+            "ties": 66
+          },
+          "selected": {
+            "id": 100348,
+            "logit": 22.25,
+            "probability": 0.9987019300460815,
+            "rank": 1,
+            "ties": 1
+          },
+          "top5": [
+            100348,
+            98749,
+            45,
+            106894,
+            64682
+          ]
+        },
+        {
+          "eos": {
+            "id": 151645,
+            "logit": 5.71875,
+            "probability": 2.9631712550326483e-07,
+            "rank": 234,
+            "ties": 6
+          },
+          "selected": {
+            "id": 100029,
+            "logit": 20.75,
+            "probability": 0.9994146227836609,
+            "rank": 1,
+            "ties": 1
+          },
+          "top5": [
+            100029,
+            116772,
+            110375,
+            11174,
+            111926
+          ]
+        },
+        {
+          "eos": {
+            "id": 151645,
+            "logit": 20.75,
+            "probability": 0.9975539445877075,
+            "rank": 1,
+            "ties": 1
+          },
+          "selected": {
+            "id": 151645,
+            "logit": 20.75,
+            "probability": 0.9975539445877075,
+            "rank": 1,
+            "ties": 1
+          },
+          "top5": [
+            151645,
+            14991,
+            83893,
+            75171,
+            1773
+          ]
+        }
+      ],
+      "direction_features_at_gold_end": {},
+      "identity": "55e49019e1084468ec086510c28a8d5db7612a03d8d661d7e5ae1df82a31a728",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请根据材料回答，只输出最短答案。\n\n材料：旧码头的修复由何宁主持，旁边的步道由陈雨设计。\n\n问题：谁主持了旧码头修复？"
+        },
+        {
+          "role": "assistant",
+          "content": "何宁"
+        },
+        {
+          "role": "user",
+          "content": "谁设计了步道？只输出名字。"
+        }
+      ]
+    },
+    {
+      "id": "dialogue-near-names",
+      "group_id": "dialogue-near-names",
+      "prompt_hash": "43e344dca703025d8ddeb54addac909d14559f025dde5c47c80258e4b8e09ac2",
+      "question": "哪个车站新设了售票窗口？",
+      "answers": [
+        "望水站"
+      ],
+      "output": "望山站",
+      "generated_tokens": [
+        99317,
+        57811,
+        70790,
+        151645
+      ],
+      "finish_reason": "stop",
+      "em": 0.0,
+      "char_f1": 0.6666666666666666,
+      "category": "other_mismatch",
+      "first_eos": {
+        "id": 151645,
+        "logit": -0.71875,
+        "probability": 9.338631257183039e-11,
+        "rank": 34963,
+        "ties": 56
+      },
+      "gold_eos": {
+        "id": 151645,
+        "logit": 20.625,
+        "probability": 0.9980259537696838,
+        "rank": 1,
+        "ties": 1
+      },
+      "teacher_forced": [
+        {
+          "id": 99317,
+          "logit": 22.375,
+          "probability": 0.9994737505912781,
+          "rank": 1,
+          "ties": 1
+        },
+        {
+          "id": 52510,
+          "logit": 19.875,
+          "probability": 0.26834771037101746,
+          "rank": 2,
+          "ties": 1
+        },
+        {
+          "id": 70790,
+          "logit": 20.25,
+          "probability": 0.9948368072509766,
+          "rank": 1,
+          "ties": 1
+        },
+        {
+          "id": 151645,
+          "logit": 20.625,
+          "probability": 0.9980259537696838,
+          "rank": 1,
+          "ties": 1
+        }
+      ],
+      "generation": [
+        {
+          "eos": {
+            "id": 151645,
+            "logit": -0.71875,
+            "probability": 9.338631257183039e-11,
+            "rank": 34963,
+            "ties": 56
+          },
+          "selected": {
+            "id": 99317,
+            "logit": 22.375,
+            "probability": 0.9994737505912781,
+            "rank": 1,
+            "ties": 1
+          },
+          "top5": [
+            99317,
+            16628,
+            99237,
+            99880,
+            52510
+          ]
+        },
+        {
+          "eos": {
+            "id": 151645,
+            "logit": -0.93359375,
+            "probability": 2.4638624473993787e-10,
+            "rank": 24755,
+            "ties": 53
+          },
+          "selected": {
+            "id": 57811,
+            "logit": 20.875,
+            "probability": 0.7294043898582458,
+            "rank": 1,
+            "ties": 1
+          },
+          "top5": [
+            57811,
+            52510,
+            107139,
+            99469,
+            55135
+          ]
+        },
+        {
+          "eos": {
+            "id": 151645,
+            "logit": 14.9375,
+            "probability": 0.0038130118045955896,
+            "rank": 2,
+            "ties": 1
+          },
+          "selected": {
+            "id": 70790,
+            "logit": 20.5,
+            "probability": 0.9931873679161072,
+            "rank": 1,
+            "ties": 1
+          },
+          "top5": [
+            70790,
+            151645,
+            8056,
+            107846,
+            44798
+          ]
+        },
+        {
+          "eos": {
+            "id": 151645,
+            "logit": 20.5,
+            "probability": 0.9976757168769836,
+            "rank": 1,
+            "ties": 1
+          },
+          "selected": {
+            "id": 151645,
+            "logit": 20.5,
+            "probability": 0.9976757168769836,
+            "rank": 1,
+            "ties": 1
+          },
+          "top5": [
+            151645,
+            33452,
+            1773,
+            5373,
+            33108
+          ]
+        }
+      ],
+      "direction_features_at_gold_end": {},
+      "identity": "55e49019e1084468ec086510c28a8d5db7612a03d8d661d7e5ae1df82a31a728",
+      "messages": [
+        {
+          "role": "user",
+          "content": "请阅读下面的材料，直接回答问题，只输出最短答案。\n\n材料：望山站今年增开两条线路。相邻的望水站保留原线路，新设了一处售票窗口。\n\n问题：哪个车站新设了售票窗口？"
+        }
+      ]
+    }
+  ],
+  "scope": "Hand-authored formatting and short-answer dialogue examples"
+}

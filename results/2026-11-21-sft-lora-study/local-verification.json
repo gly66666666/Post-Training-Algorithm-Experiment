@@ -1,0 +1,32 @@
+{
+  "run_id": "sft-20261120-01",
+  "receipts": {
+    "adapter": {
+      "members": 20,
+      "oss_archive": "adapter-886078908ec35b3a.zip",
+      "oss_archive_sha256": "886078908ec35b3a84e40d1cbcc5e560d34de8a6ff71555264be35d0a039bb0b"
+    },
+    "merged": {
+      "members": 11,
+      "oss_archive": "merged-cc3b2a60cb969caa.zip",
+      "oss_archive_sha256": "cc3b2a60cb969caa92882ea7f2b8b1b23d0e0fa41033d98e81244584e3c3aea0"
+    },
+    "evaluation": {
+      "members": 263,
+      "oss_archive": "evaluation-45f2028e2b42446e.zip",
+      "oss_archive_sha256": "45f2028e2b42446ea3e72c2a50cbb8856452a9aebac90a3dff286d4ae17a027c"
+    },
+    "inventory": {
+      "members": 3,
+      "oss_archive": "inventory-062c53172eb8fcf8.zip",
+      "oss_archive_sha256": "062c53172eb8fcf8fd3c677a37853609cd11da6dffa7f688136e89b3fafa0094"
+    },
+    "results": {
+      "members": 1398,
+      "oss_archive": "results-5491ec22c74fc09b.zip",
+      "oss_archive_sha256": "5491ec22c74fc09b0707da2d4466dcd957a7e31651e5463291011d45a7800b9a"
+    }
+  },
+  "checkpoint_sha256": "47937ad1e626480a2477ab3ffa7ad31a6fd2ab1fabc2c250d8b05c610fab795d",
+  "global_step": 384
+}

@@ -8,6 +8,7 @@ from chat_contract import check_actual_sft_batch, configure_tokenizer
 from common import build_lora_config, env_snapshot, from_pretrained_dtype_kwargs
 from training_runtime import runtime_callback, write_json
 from training_setup import arguments, prepare
+from memory_runtime import activation_memory
 
 
 def main():
@@ -30,7 +31,8 @@ def main():
                          callbacks=[runtime_callback(manifest, args.stop_after_steps)])
     report = check_actual_sft_batch(trainer, effective.get("assistant_only_loss", False), rows, validation)
     write_json(output / "actual_batch_report.json", report)
-    result = trainer.train(resume_from_checkpoint=resume)
+    with activation_memory(output):
+        result = trainer.train(resume_from_checkpoint=resume)
     trainer.save_state()
     write_json(output / "train_metrics.json", result.metrics)
     write_json(output / "trainer_log_history.json", trainer.state.log_history)

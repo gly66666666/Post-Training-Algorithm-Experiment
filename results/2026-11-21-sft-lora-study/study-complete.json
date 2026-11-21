@@ -1,0 +1,16 @@
+{
+  "screen_conditions": 55,
+  "confirmed_conditions": [
+    "all-lora-off",
+    "base-adapter-off",
+    "layer-23",
+    "family-up_proj",
+    "module-model.layers.27.mlp.up_proj",
+    "svd-model.layers.27.mlp.up_proj-0"
+  ],
+  "discovery_n": 12,
+  "confirmation_n": 48,
+  "historical_n": 5,
+  "scope": "Paired inference interventions on this adapter and selected inputs. Confirmation is a paragraph-disjoint subset of prior validation, stratified on model outcome, and not an independent external test. Intervals are descriptive and unadjusted.",
+  "interpretation": "Read each category's deterioration, improvement, unchanged counts and counterexamples. Large singular values and input coordinates alone do not assign a semantic function."
+}

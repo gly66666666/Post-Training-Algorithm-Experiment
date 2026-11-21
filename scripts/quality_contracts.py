@@ -25,10 +25,11 @@ def balanced(rows,count,seed=42):
     return result
 
 
-def prepare_samples(output,count=32):
+def prepare_samples(output,count=32,data_dir=DATA):
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
-    selected=balanced(read_jsonl(DATA/'sft_train.jsonl'),count)
-    validation=balanced(read_jsonl(DATA/'eval_validation.jsonl'),count)
+    data_dir=Path(data_dir)
+    selected=balanced(read_jsonl(data_dir/'sft_train.jsonl'),count)
+    validation=balanced(read_jsonl(data_dir/'eval_validation.jsonl'),count)
     micro_eval=[{**r,'messages':r['messages'][:-1],'answers':[r['messages'][-1]['content']]} for r in selected]
     groups={r['group_id'] for r in selected}
     require(not groups&{r['group_id'] for r in validation},'Diagnostic training/validation overlap')
