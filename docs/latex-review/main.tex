@@ -1,0 +1,46 @@
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
+
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath}
+\usepackage{lmodern}
+\usepackage{array,booktabs,longtable}
+\PassOptionsToPackage{obeyspaces,hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+
+\newlength{\reviewtablewidth}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\contentsname}{审阅目录}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+
+\makeatletter
+\def\verbatim@font{\normalfont\ttfamily\small}
+\makeatother
+
+\title{中文阅读问答 SFT 实验\\LaTeX 审阅稿}
+\author{}
+\date{2026 年 11 月 21 日}
+
+% 只编译一篇时，取消下一行的注释并换成对应文件名，省略 .tex
+% \includeonly{reports/01-final-report}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\raggedright
+
+\include{reports/01-final-report}
+\include{reports/02-raw-analysis}
+\include{reports/03-data-audit}
+\include{reports/04-results-index}
+\include{reports/05-cloud-guide}
+\include{reports/06-release-guide}
+\include{reports/07-project-overview}
+
+\appendix
+\include{reports/08-early-eos-diagnosis}
+\include{reports/09-early-eos-validation}
+
+\end{document}

@@ -1,0 +1,46 @@
+% !TeX root = ../main.tex
+% 原稿 = README.md
+
+\section{中文阅读问答后训练实验}
+
+\label{07-project-overview}
+
+在 Qwen2.5-1.5B Base 上使用 LoRA 完成中文阅读问答 SFT，并对最终模型做逐层和奇异方向的屏蔽实验。任务是从给定材料提取简短、完整的答案，并自然停止。
+
+\textbf{最终 SFT 在 256 道验证题中答对 227 道，EM 88.67\%，字符 F1 95.27\%，全部自然结束。} 屏蔽最终模型的全部 LoRA 后，48 道复核题的自然停止从 48 道降到 0 道。
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\setlength{\reviewtablewidth}{\dimexpr\linewidth-2\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.32\reviewtablewidth}>{\raggedright\arraybackslash}p{0.68\reviewtablewidth}@{}}
+\toprule
+\textbf{阅读入口} & \textbf{内容} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{阅读入口} & \textbf{内容} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\hyperref[01-final-report]{最终实验报告} & 数据、SFT、EOS 修复、错题及 LoRA 因果干预 \\
+\hyperref[04-results-index]{最终 SFT 数据与结果} & 逐题预测、LoRA 奇异谱、指标复算和训练记录 \\
+\hyperref[08-early-eos-diagnosis]{早期 EOS 故障诊断} & 旧配置的停止异常与权重结构检查 \\
+\hyperref[05-cloud-guide]{运行说明} · \hyperref[06-release-guide]{发布附件与复现} & 上云、环境、模型分卷恢复、评分复算 \\
+\end{longtable}
+\endgroup
+
+\subsection*{源码目录}
+
+\begin{itemize}
+\item \code{data/reading_zh_reviewed_v3/} 保存冻结的训练、验证与历史测试数据、许可及来源。
+\item \code{scripts/01_sft.py} 是训练入口。
+\item \code{start_sft_study.sh} 串联最后一次 SFT、模型导出、逐题分析和 OSS 交付。
+\item \code{scripts/sft_lora_study.py} 计算 LoRA 更新的奇异谱并执行屏蔽。
+\item \code{receive_sft_study.cmd} 接收和校验已上传 OSS 的结果。
+\end{itemize}
+
+\textbf{归档范围。} 最终 adapter、merged 权重、完整第 384 步 checkpoint，以及原始运行证据作为 \href{https://github.com/gly66666666/Post-Training-Algorithm-Experiment/releases/tag/sft-study-2026-11-21}{GitHub Release 附件} 保存。生成验证用于项目开发及比较，历史 508 题参与过数据修订。本项目未以这两组数据报告独立测试成绩。

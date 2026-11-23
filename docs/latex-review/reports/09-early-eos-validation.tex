@@ -1,0 +1,52 @@
+% !TeX root = ../main.tex
+% 原稿 = experiments/2026-10-18-eos-diagnosis/VALIDATION.md
+
+\section{EOS 诊断与质量门验收（2026-10-18）（SFT 摘录）}
+
+\label{09-early-eos-validation}
+
+本节记录 2026 年 10 月 18 日的历史诊断与验收。后续正式 SFT 的成绩见\hyperref[01-final-report]{最终实验报告}。
+本次交付将真实模型结构证据、真实数据检查、微型 CPU 回归与尚待运行的 GPU 实验分别记录。
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\setlength{\reviewtablewidth}{\dimexpr\linewidth-2\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.32\reviewtablewidth}>{\raggedright\arraybackslash}p{0.68\reviewtablewidth}@{}}
+\toprule
+\textbf{检查} & \textbf{实际范围与结果} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{检查} & \textbf{实际范围与结果} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+真实权重身份 & 使用既有 275 成员全 CRC、逐成员 SHA 验证缓存 \\
+EOS 结构 & 旧 SFT 中有 10 个完全相等的输出行，P(EOS) 上界 0.1。此检查未分配真实大模型 \\
+真实标签 & 3072训练＋128验证，真实tokenizer/TRL collator逐行通过；3200个assistant EOS正确监督 \\
+微型学习对照 & 16维、40词、单层Qwen，120更新；线性LoRA EOS概率0.0311851，对照开放EOS行0.995568 \\
+微型权重导出 & 仅EOS embedding行改变；adapter重载logits最大差0；merge重载最大差9.53674e-7；绑定输出头保持 \\
+生产入口 & 实际01\_sft.py第2步暂停，恢复至第4步；最终adapter/checkpoint一致性与merged格式/EOS检查通过；完成后重跑不增加更新 \\
+诊断探针 & 两条微型CPU样本，2/4-token原始序列与EOS概率实际生成；adapter/merged原始序列100\%相同，首步EOS概率差0 \\
+失败分支 & 单元验证 micro 失败时跳过正式 SFT。错误停止标记、空答案、重复前缀和隐藏保留 token 均未通过检查 \\
+实际失败备份 & 在Windows触发禁止运行云端GPU流程的分支，退出3；保存错误报告和轻量结果ZIP，ZIP CRC通过，无环境安装/真实训练 \\
+离线发布检查 & 干净Git暂存导出中运行全套132项标准库测试；Windows跳过1项Linux /proc/进程组专属检查；新增15项质量门测试通过 \\
+\end{longtable}
+\endgroup
+
+当时待做的检查包括真实 1.5B 的 EOS 概率、32/64/128 长度对照、真实 GPU 的 adapter 与 merged 推理一致性、正式 SFT 修复及 256 题生成评测。最终 512 题在该阶段没有生成或评分。
+
+CPU训练环境为既有Torch 2.6.0+cpu、Transformers 4.56.2、TRL 0.22.2、PEFT 0.17.1；不安装真实GPU模型环境。详细机器可读证据见本目录对应results下的 \code{cpu-verification.json}、\code{eos-row-audit.json}。
+
+复验：
+
+\begin{verbatim}
+python scripts/00_check_repo.py
+python -m unittest discover -s tests -p 'test_*.py' -v
+\end{verbatim}
+
+微型 CPU 集成检查用固定训练依赖环境运行 \code{tests/check_quality_cpu.py}。真实数据 collator 复查需要已验证的模型备份和本机同签名验证缓存。

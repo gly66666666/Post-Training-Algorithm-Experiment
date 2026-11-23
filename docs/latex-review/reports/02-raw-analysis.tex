@@ -1,0 +1,60 @@
+% !TeX root = ../main.tex
+% 原稿 = results/analysis/REPORT.md
+
+\section{SFT 样例与 LoRA 干预}
+
+\label{02-raw-analysis}
+
+验证集 256 题，EM 88.67\%，字符 F1 95.27\%。
+自然停止 256 题。典型错误和原始生成轨迹见 example-errors.json。
+
+筛选 12 题，复核 48 题，旧实验差异回归 5 题。
+复核按段落与筛选隔离，来源仍是已使用的验证集。下表区间仅作描述，未校正多组比较。
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\setlength{\reviewtablewidth}{\dimexpr\linewidth-12\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\reviewtablewidth}>{\raggedright\arraybackslash}p{0.22\reviewtablewidth}>{\raggedleft\arraybackslash}p{0.07\reviewtablewidth}>{\raggedleft\arraybackslash}p{0.07\reviewtablewidth}>{\raggedleft\arraybackslash}p{0.07\reviewtablewidth}>{\raggedleft\arraybackslash}p{0.09\reviewtablewidth}>{\raggedleft\arraybackslash}p{0.23\reviewtablewidth}@{}}
+\toprule
+\textbf{屏蔽项} & \textbf{基线题型} & \textbf{题数} & \textbf{变差} & \textbf{改善} & \textbf{EM 不变} & \textbf{EOS 概率变化均值} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{屏蔽项} & \textbf{基线题型} & \textbf{题数} & \textbf{变差} & \textbf{改善} & \textbf{EM 不变} & \textbf{EOS 概率变化均值} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\code{all-lora-off} & \code{correct} & 35 & 35 & 0 & 0 & -0.9199 \\
+\code{all-lora-off} & \code{extra_answer_text} & 5 & 0 & 0 & 5 & -0.4023 \\
+\code{all-lora-off} & \code{other_mismatch} & 4 & 0 & 0 & 4 & -0.9386 \\
+\code{all-lora-off} & \code{shorter_answer_span} & 4 & 0 & 0 & 4 & -0.7072 \\
+\code{base-adapter-off} & \code{correct} & 35 & 35 & 0 & 0 & -0.9648 \\
+\code{base-adapter-off} & \code{extra_answer_text} & 5 & 0 & 0 & 5 & -0.4029 \\
+\code{base-adapter-off} & \code{other_mismatch} & 4 & 0 & 0 & 4 & -0.9461 \\
+\code{base-adapter-off} & \code{shorter_answer_span} & 4 & 0 & 0 & 4 & -0.7218 \\
+\code{layer-23} & \code{correct} & 35 & 0 & 0 & 35 & -0.0025 \\
+\code{layer-23} & \code{extra_answer_text} & 5 & 0 & 0 & 5 & -0.0351 \\
+\code{layer-23} & \code{other_mismatch} & 4 & 0 & 0 & 4 & -0.0014 \\
+\code{layer-23} & \code{shorter_answer_span} & 4 & 0 & 0 & 4 & -0.0126 \\
+\code{family-up_proj} & \code{correct} & 35 & 0 & 0 & 35 & -0.0211 \\
+\code{family-up_proj} & \code{extra_answer_text} & 5 & 0 & 1 & 4 & -0.0462 \\
+\code{family-up_proj} & \code{other_mismatch} & 4 & 0 & 0 & 4 & -0.0041 \\
+\code{family-up_proj} & \code{shorter_answer_span} & 4 & 0 & 0 & 4 & -0.0524 \\
+\code{module-model.layers.27.mlp.up_proj} & \code{correct} & 35 & 0 & 0 & 35 & -0.0027 \\
+\code{module-model.layers.27.mlp.up_proj} & \code{extra_answer_text} & 5 & 0 & 0 & 5 & -0.0477 \\
+\code{module-model.layers.27.mlp.up_proj} & \code{other_mismatch} & 4 & 0 & 0 & 4 & -0.0114 \\
+\code{module-model.layers.27.mlp.up_proj} & \code{shorter_answer_span} & 4 & 0 & 0 & 4 & -0.0177 \\
+\code{svd-model.layers.27.mlp.up_proj-0} & \code{correct} & 35 & 0 & 0 & 35 & -0.0027 \\
+\code{svd-model.layers.27.mlp.up_proj-0} & \code{extra_answer_text} & 5 & 0 & 0 & 5 & -0.0478 \\
+\code{svd-model.layers.27.mlp.up_proj-0} & \code{other_mismatch} & 4 & 0 & 0 & 4 & -0.0137 \\
+\code{svd-model.layers.27.mlp.up_proj-0} & \code{shorter_answer_span} & 4 & 0 & 0 & 4 & -0.0177 \\
+\end{longtable}
+\endgroup
+
+逐题变化及改善、不变的反例见 intervention-summary.json。features 记录选定方向在标准答案末尾的投影，方向坐标是对应模块的维度。
+
+权重变化最大的模块及其全部奇异值见 lora-inventory.json。哪些题受影响以配对屏蔽后的生成记录为准。

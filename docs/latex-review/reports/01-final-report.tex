@@ -1,0 +1,170 @@
+% !TeX root = ../main.tex
+% 原稿 = docs/25-final-report.md
+
+\section{中文阅读问答监督微调与 LoRA 干预实验报告}
+
+\label{01-final-report}
+
+\textbf{实验周期：2026 年 10–11 月}
+
+\textbf{基座：Qwen2.5-1.5B Base，固定版本 \code{8faed761d45a263340a0528343f099c05c9a4323}}
+
+\textbf{任务：给定一段中文材料和一个问题，输出材料支持的最短完整答案，并在答完后停止。}
+
+\subsection*{摘要}
+
+本项目使用 LoRA 在 Qwen2.5-1.5B Base 上进行中文阅读问答的监督微调（SFT）。早期模型能生成部分正确答案前缀，但常重复并一直生成到长度上限。检查发现，基座聊天 EOS 的共享输出行与另外 9 行完全相同，早期 LoRA 配置冻结了这些行。修订数据并开放该 EOS 行之后，两次正式 SFT 均在同一批 256 道验证题中答对 227 道，且全部自然停止。最后一次 SFT 的字符 F1 为 95.27\%。关掉所有 LoRA 更新后，48 道复核题的自然停止从 48 道降到 0 道。
+
+\subsection*{1. 研究的问题}
+
+项目考察三个行为：找到与问题对应的材料信息、以尽可能短的形式输出完整答案、在答案结束时生成 EOS。通俗地说，我希望模型找得准、回答对，且不拖泥带水。
+
+早期 SFT 的一些预测包含正确前缀，但整段输出反复追加文字。该模型在 256 道验证题上每题均达到 64 token 上限，整段完全匹配率为 0。这一结果促使实验从整体分数追溯到输出结构。
+
+按早期权重审计，聊天 EOS \code{<|im_end|>}（ID 151645）在基座模型中的输出行，与另外 9 个词元的输出行逐元素相同。LM Head 无偏置时，这些行产生相同 logit，其余参数如何改变隐藏状态都无法打破该组内的精确相等。微型实验检验了开放目标 EOS 行能解除该结构约束。在真实模型上，数据修订与训练配置也有变化，因此跨轮表现差异需要结合后续干预解释。 \hyperref[08-early-eos-diagnosis]{早期逐题与权重诊断}
+
+\subsection*{2. 数据来源}
+
+数据来自 CMRC2018 和 DRCD，统一为简体中文阅读问答。初版数据经过 GPT 与 DeepSeek 双审，部分评分不一致的样本随后由人工复核。审核流程为评分一致的样本设置了随机抽查规则。修订主要处理繁简转换、标点、答案边界和材料支持。最终冻结版本为 \code{reading_zh_reviewed_v3}，保留了许可、文本来源、答案跨度和数据划分记录。 \hyperref[03-data-audit]{数据与来源说明}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\setlength{\reviewtablewidth}{\dimexpr\linewidth-4\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.32\reviewtablewidth}>{\raggedleft\arraybackslash}p{0.15\reviewtablewidth}>{\raggedright\arraybackslash}p{0.53\reviewtablewidth}@{}}
+\toprule
+\textbf{数据划分} & \textbf{数量} & \textbf{用途} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{数据划分} & \textbf{数量} & \textbf{用途} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+SFT 训练、SFT 验证 & 3,062 / 128 & 监督训练与教师强制 loss \\
+生成验证 & 256 & CMRC 和 DRCD 各 128 题，比较实际生成 \\
+\end{longtable}
+\endgroup
+
+正式 SFT 使用 assistant-only loss、BF16、SDPA 和学习率 0.00005。LoRA 取 \(r=16\)、\(\alpha=32\)，作用于 28 层的 \code{q/k/v/o_proj} 与 \code{gate/up/down_proj}，并额外训练 EOS 行。11 月 17 日的 EOS 微型预实验用 32 条训练样本和学习率 0.0001，作过拟合和停止行为检查。两次正式 SFT 均从同一固定版 Base 起步，数据相同，完成 384 个优化器步。SFT2 使用 RTX 4090 48G，micro-batch 8、梯度累积 1，Torch 2.6.0+cu124，Transformers 4.56.2，TRL 0.22.2，PEFT 0.17.1。
+
+生成评测使用统一聊天模板、贪心解码、最多 64 个新 token。EM 对预测与参考答案做统一归一化后计算完全匹配。字符 F1 按字符多重集合取重叠，多个参考答案中取最佳匹配。EM 和字符 F1 使用本项目的计分规则。生成 EOS 的回答计为自然停止。配对差值按材料段落 bootstrap，重采样 2,000 次。
+
+\subsection*{3. 两轮 SFT 的生成成绩}
+
+下表中，SFT1 和 SFT2 分别指 11 月 17 日和 11 月 21 日完成的正式训练。
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\setlength{\reviewtablewidth}{\dimexpr\linewidth-8\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.4\reviewtablewidth}>{\raggedleft\arraybackslash}p{0.19\reviewtablewidth}>{\raggedleft\arraybackslash}p{0.11\reviewtablewidth}>{\raggedleft\arraybackslash}p{0.13\reviewtablewidth}>{\raggedleft\arraybackslash}p{0.17\reviewtablewidth}@{}}
+\toprule
+\textbf{模型} & \textbf{完全匹配题数} & \textbf{EM} & \textbf{字符 F1} & \textbf{自然停止} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{模型} & \textbf{完全匹配题数} & \textbf{EM} & \textbf{字符 F1} & \textbf{自然停止} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Base & 0 / 256 & 0.00\% & 4.40\% & 0 / 256 \\
+SFT1 & 227 / 256 & 88.67\% & 94.93\% & 256 / 256 \\
+SFT2 & \textbf{227 / 256} & \textbf{88.67\%} & \textbf{95.27\%} & \textbf{256 / 256} \\
+\end{longtable}
+\endgroup
+
+SFT2 的两段训练命令合计约 6 分 35 秒，逐题验证约 65 秒，屏蔽分析约 16 分钟。训练期间设备显存抽样峰值约 15.5 GiB。第 96、192、288、384 步的 SFT 验证 loss 分别为 0.2078、0.1612、0.1230、0.1224。验证 loss 与生成 EM 分别反映给定答案的拟合和自由生成效果。
+
+11 月 21 日 SFT2 与前一轮 SFT1 对比，7 题文字不同，2 题改对、2 题改错。EM 差为 0，95\% 区间为 \ensuremath{-}1.56 到 +1.56 个百分点。字符 F1 差为 +0.34 个百分点，区间为 \ensuremath{-}0.71 到 +1.62。平均输出 3.69 个字符。按来源计，CMRC 答对 115/128，DRCD 答对 112/128。4 条手写对话答对 3 条，全部自然停止。 \href{https://github.com/gly66666666/Post-Training-Algorithm-Experiment/blob/sft-study-2026-11-21/results/2026-11-21-sft-lora-study/recomputed-metrics.json}{机器可读指标及对比}
+
+\subsection*{4. 典型错误}
+
+29 条 EM 错题按词面规则分为 12 条答案较短、9 条多答、8 条其他不匹配，其中 21 条字符 F1 至少为 0.5。参考答案顺序固定的 teacher-forced 记录显示，12 条较短答案中有 5 条沿首个参考答案生成到一半，随后 EOS 排在正确续接词元前面。
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\setlength{\reviewtablewidth}{\dimexpr\linewidth-6\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\reviewtablewidth}>{\raggedright\arraybackslash}p{0.18\reviewtablewidth}>{\raggedright\arraybackslash}p{0.24\reviewtablewidth}>{\raggedright\arraybackslash}p{0.41\reviewtablewidth}@{}}
+\toprule
+\textbf{类型} & \textbf{预测} & \textbf{参考} & \textbf{分析} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{类型} & \textbf{预测} & \textbf{参考} & \textbf{分析} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+提前结束 & 31 & 31倍 & 生成 31 后选择 EOS，参考答案的下一个 token 排名第 2 \\
+多取材料 & 暗黄成簇 & 暗黄 & 颜色正确，带上相邻的形态描述 \\
+答错实体 & 无线电视 & 潘嘉德 & 材料中的机构抢占了问题要求的人名 \\
+等价表述 & 28家、意大利、元朝 & 28间、义大利、元代 & 语义合理，严格完全匹配记为错 \\
+\end{longtable}
+\endgroup
+
+\href{https://github.com/gly66666666/Post-Training-Algorithm-Experiment/blob/sft-study-2026-11-21/results/2026-11-21-sft-lora-study/example-errors.json}{错题、材料和逐步生成轨迹}
+
+\subsection*{5. LoRA 更新的规模}
+
+196 个投影共训练 18,464,768 个 LoRA 参数，另有 1,536 个 EOS 行坐标。LoRA 参数约为基座 15.44 亿参数的 1.20\%。按 PyTorch 权重方向，更新为 \(\Delta W = \frac{\alpha}{r}BA\)。对 A、B 做薄 QR 后，仅分解 rank 尺寸的核心矩阵，再映射回输入和输出坐标。
+
+按更新平方 Frobenius 范数统计，MLP 合计约占 86.0\%，其中 \code{up_proj} 占 39.9\%，\code{gate_proj} 占 36.5\%。层索引 24–27 合计占 24.6\%。以各类投影的基座范数归一化后，\code{o_proj} 的相对范数约 0.419\%，\code{up_proj} 约 0.409\%。绝对量与相对量回答的是不同问题。
+
+
+
+\subsection*{6. 屏蔽干预与解释}
+
+对未合并 adapter 进行屏蔽。模块级屏蔽将其 LoRA 分支输出置零。奇异方向级屏蔽从 LoRA 分支输出中减去沿相应左奇异向量的正交投影，保持基座权重和其余分支。先在 12 题上筛选 55 种条件，再选 6 种在不同段落的 48 道题上复核。另有 5 道先前固定的历史回归题，单独归档。自由生成和给定标准答案的 EOS 概率各自记录。
+
+单方向筛选从相对权重更新最大的 6 个投影开始，每个投影检查前两个奇异方向。按 12 道筛选题的逐题字符 F1 变化绝对值之和排序，层索引 27 的 \code{up_proj} 首方向在 12 个候选方向中位列第一，因而进入复核。 \href{https://github.com/gly66666666/Post-Training-Algorithm-Experiment/blob/sft-study-2026-11-21/results/2026-11-21-sft-lora-study/confirmation-plan.json}{复核方案}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\setlength{\reviewtablewidth}{\dimexpr\linewidth-8\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.36\reviewtablewidth}>{\raggedleft\arraybackslash}p{0.12\reviewtablewidth}>{\raggedleft\arraybackslash}p{0.12\reviewtablewidth}>{\raggedleft\arraybackslash}p{0.18\reviewtablewidth}>{\raggedleft\arraybackslash}p{0.22\reviewtablewidth}@{}}
+\toprule
+\textbf{条件} & \textbf{EM 正确数} & \textbf{自然停止} & \textbf{首个参考 token 排第 1} & \textbf{标准答案末尾 EOS 平均概率} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{条件} & \textbf{EM 正确数} & \textbf{自然停止} & \textbf{首个参考 token 排第 1} & \textbf{标准答案末尾 EOS 平均概率} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+完整 adapter & 35/48 & 48/48 & 38/48 & 88.44\% \\
+关闭所有 LoRA，保持已训练 EOS & 0/48 & 0/48 & 0/48 & 3.46\% \\
+关闭 adapter，包括 EOS 更新 & 0/48 & 0/48 & 0/48 & 0.00014\% \\
+屏蔽第 27 层（零起始）\code{up_proj} 首奇异方向 & 35/48 & 48/48 & 38/48 & 87.49\% \\
+\end{longtable}
+\endgroup
+
+整套 LoRA 对这批题的答案起始和停止都有因果贡献。无 LoRA 时，单独保留训练后的 EOS 行提高了给定标准答案后的 EOS 概率，但没有使任何一题自然停止。
+
+层索引 27 的 \code{up_proj} 首奇异方向占本模块更新平方范数的 87.0\%。屏蔽后，48 题的标准答案末尾 EOS 概率均下降，平均下降 0.96 个百分点，中位数下降 0.087 个百分点。最大降幅出现在“单星的定义”一题，概率从 52.90\% 降至 40.53\%，EOS 排名从第 1 降到第 2。自由生成使用了不同的答案前缀，该题实际输出未变。48 道复核题的生成 token 均保持一致。屏蔽所有层的 \code{up_proj} LoRA 分支会改变 4 道复核题的生成，其中 1 题 EM 由错转对，整体字符 F1 略降。
+
+合并前后抽查 65 题，63 题生成 token 完全一致，2 题在 adapter 侧更短且匹配参考。正式部署成绩按 merged 权重报告，因果对照在同一未合并模型上比较。 \href{https://github.com/gly66666666/Post-Training-Algorithm-Experiment/blob/sft-study-2026-11-21/results/2026-11-21-sft-lora-study/intervention-summary.json}{干预逐题结果}
+
+\subsection*{7. 总结}
+
+本项目完成了单种子、冻结数据下的 SFT 工程复现和 LoRA 干预。用于筛选方向和复核结果的题目来自同一验证集，按材料段落隔离，并根据主模型答对或答错分层。本报告的成绩来自该验证集。 \hyperref[06-release-guide]{发布附件说明}
+
+\subsection*{参考资料}
+
+\begin{itemize}
+\item Edward J. Hu et al. \emph{LoRA: Low-Rank Adaptation of Large Language Models}. ICLR 2022. \href{https://arxiv.org/abs/2106.09685}{论文}
+\item Qwen Team. \href{https://huggingface.co/Qwen/Qwen2.5-1.5B}{Qwen2.5-1.5B 模型卡}。
+\end{itemize}

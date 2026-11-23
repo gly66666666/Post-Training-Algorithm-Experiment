@@ -6,7 +6,7 @@
 
 | 阅读入口 | 内容 |
 | --- | --- |
-| [最终实验报告](docs/25-final-report.md) | 数据、SFT、EOS 修复、错题及 LoRA 因果干预 |
+| [最终实验报告](docs/25-final-report.md) · [PDF](docs/latex-review/main.pdf) · [LaTeX 源码](docs/latex-review/README.md) | 数据、SFT、EOS 修复、错题及 LoRA 屏蔽干预 |
 | [最终 SFT 数据与结果](results/2026-11-21-sft-lora-study/README.md) | 逐题预测、LoRA 奇异谱、指标复算和训练记录 |
 | [早期 EOS 故障诊断](experiments/2026-10-18-eos-diagnosis/README.md) | 旧配置的停止异常与权重结构检查 |
 | [运行说明](docs/24-sft-study.md) · [发布附件与复现](docs/25-final-release.md) | 上云、环境、模型分卷恢复、评分复算 |
