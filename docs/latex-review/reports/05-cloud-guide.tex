@@ -5,13 +5,13 @@
 
 \label{05-cloud-guide}
 
-使用上一轮已审核的 v3 数据和固定 Qwen2.5-1.5B Base，完成 384 步正式 SFT。训练样本 3062 条，SFT 验证样本 128 条，样例评测 256 条。LoRA rank 为 16，继续训练 Qwen 的 EOS 行。另保留 5 道固定题目的 ID，用于历史回归检查。
+用本指南可在恒源云复现 384 步 SFT，并把权重和分析结果接收到 Windows。训练使用固定版本的 Qwen2.5-1.5B Base 和已审核的 v3 数据，包含 3062 条训练样本、128 条 SFT 验证样本及 256 道生成评测题。LoRA rank 为 16，训练同时开放 Qwen 的 EOS 行。另用 5 道固定题做历史回归检查。
 
 \subsection*{恒源云启动}
 
-使用单卡 Linux 实例。建议至少 16 GiB 显存、40 GiB 可用数据盘，优先使用已经可以运行 BF16 的 PyTorch GPU 镜像。程序在启动后检查实际可用内存、磁盘和训练环境。
+选用单卡 Linux 实例，建议至少 16 GiB 显存和 40 GiB 可用数据盘。优先选支持 BF16 的 PyTorch GPU 镜像。启动后，程序会检查可用内存、磁盘和训练环境。
 
-把云端 ZIP 放到 \code{/hy-tmp} 后执行：
+把云端 ZIP 放到 \code{/hy-tmp}，然后执行以下命令。
 
 \begin{verbatim}
 cd /hy-tmp
@@ -20,33 +20,33 @@ cd Post-Training-SFT-Study
 bash start_sft_study.sh
 \end{verbatim}
 
-按提示在恒源云终端登录 OSS。程序会先上传并回读一个小 ZIP，检查个人数据空间可写。默认任务为 \code{sft-20261120-01}，归档到 \code{oss://posttrain/sft-study/sft-20261120-01/}。如果另开一次实验，为云端和本机接收命令设置相同的新 \code{--run-id}，并使用同一 \code{--oss-prefix}。同一次任务恢复时复用原目录和原 ID。
+按终端提示登录 OSS。程序用一个小 ZIP 测试上传和回读。默认任务 ID 为 \code{sft-20261120-01}，归档目录为 \code{oss://posttrain/sft-study/sft-20261120-01/}。新实验使用新的任务 ID，云端和本机接收命令的 \code{--run-id} 与 \code{--oss-prefix} 要对应。恢复原任务时，继续使用原目录和任务 ID。
 
-启动后终端显示进度，SSH 退出不影响后台任务。可用 \code{bash start_sft_study.sh --status} 查看状态，或执行 \code{tail -F outputs/sft-study/sft-20261120-01/console.log} 查看实时日志。再次运行相同启动命令会接上已保存的阶段。等待状态为 \code{complete} 和本机接收确认后再关机。
+任务在后台运行，退出 SSH 后会继续。用 \code{bash start_sft_study.sh --status} 查看状态，用 \code{tail -F outputs/sft-study/sft-20261120-01/console.log} 查看实时日志。任务状态变为 \code{complete} 且本机接收并核验权重后，即可关机。
 
 \subsection*{恢复方式}
 
 \begin{itemize}
-\item 基座从配置镜像、HF-Mirror、Hugging Face 和 ModelScope 探测可用线路，下载块可续传。每个文件都核对固定版本的哈希。
-\item 环境优先复用镜像已有 PyTorch，通过运行时验证后再开始训练。需要补依赖时允许切换 pip 源。
-\item 从实测空闲显存选 micro-batch 8、4、2 或 1，累积步数始终使有效 batch 为 8。前两步用于真实试跑，也属于正式训练。两步前 OOM 时降配，形成有效 checkpoint 后保持批次并允许一次 CPU 激活卸载恢复。
-\item adapter 与 merged 都提前进入交付队列，后续研究并行继续。每份先上传 OSS、完整回读校验，再发布小回执供本机领取。传输失败保留本地 ZIP、上传记录并重试。分析按题保存，可从已记录的预测继续。
-\item 日志显示 \code{resume_needed} 时在同一目录执行原命令。SIGKILL、整机清盘、持续断网或到期时，仍需要恢复实例与网络。关闭前先在本机确认有权重。失败时尽力从完整 checkpoint 留一份恢复包，OSS 中名称以 \code{checkpoint-} 或 \code{partial-} 开头。
+\item 基座下载会探测配置镜像、HF-Mirror、Hugging Face 和 ModelScope 的可用线路。下载支持分块续传，每个文件都按固定版本核对哈希。
+\item 程序优先复用镜像已有的 PyTorch，环境验证通过后启动训练。安装剩余依赖时可切换 pip 源。
+\item 程序按空闲显存选择 micro-batch 8、4、2 或 1，并通过梯度累积把有效 batch 固定为 8。前两步计入正式训练。若两步前出现显存不足，程序会降低配置。形成有效 checkpoint 后保持原批次，可尝试一次 CPU 激活卸载来恢复。
+\item adapter 和 merged 导出后立即排队上传，分析并行运行。程序把每份产物上传 OSS、完整回读并校验，随后发布接收回执。传输出错时保留 ZIP 和上传记录供重试。分析按题保存，可从已有预测继续。
+\item 日志显示 \code{resume_needed} 时，在原目录重跑启动命令，从已保存的阶段继续。遇到 SIGKILL、整机清盘、持续断网或实例到期时，先恢复可用实例和网络，再检查保留的 checkpoint 或 OSS 备份。程序在失败时尝试从完整 checkpoint 打包恢复文件，OSS 对象名以 \code{checkpoint-} 或 \code{partial-} 开头。
 \end{itemize}
 
 \subsection*{Windows 接收}
 
-在 Windows 解压本机接收 ZIP，双击 \code{receive_sft_study.cmd}。也可以用云端 ZIP 里的同名入口。按提示在本机登录恒源云，程序会等待已经校验的产物上线，并自动下载、核对 SHA256、解包和核对逐文件 SHA256。默认保存到 \texttt{D:\textbackslash{}\allowbreak{}download\textbackslash{}\allowbreak{}sft-study\textbackslash{}\allowbreak{}sft-20261120-01}，保留原始 adapter、完整 merged、阶段结果、最终报告和收据。解包成功后自动清理该次临时 ZIP。如果只想保留 ZIP，用 \code{--keep-zips}。本机建议至少预留 8 GiB。
+本机建议预留至少 8 GiB。解压 Windows 接收包后，双击 \code{receive_sft_study.cmd}，云端 ZIP 中也有同名入口。登录后，程序等待各产物的回执，下载 ZIP 并核对 SHA256，解包后再核对逐文件哈希。默认目录是 \texttt{D:\textbackslash{}\allowbreak{}download\textbackslash{}\allowbreak{}sft-study\textbackslash{}\allowbreak{}sft-20261120-01}，其中保存原始 adapter、完整 merged、阶段结果、最终报告和回执。解包成功后清理临时 ZIP。要同时保留 ZIP，使用 \code{--keep-zips}。
 
-只下载已经发布的文件可在本机终端运行 \code{receive_sft_study.cmd --once}。中断后再次运行相同命令可从本机缓存继续。自定义 run ID 时传入 \texttt{--run-id 你的任务ID}。
+只下载已发布的文件时，在本机运行 \code{receive_sft_study.cmd --once}。下载中断后，重跑同一命令可续用本机缓存。自定义任务 ID 时传入 \texttt{--run-id 你的任务ID}。
 
 \subsection*{本轮研究产物}
 
 \begin{itemize}
-\item \code{adapter/} 保存可做干预的 LoRA 权重、EOS 行、训练配置和最终步数记录。 \code{merged/} 保存完整推理权重与 tokenizer。
-\item \code{evaluation/} 保存 256 题和 4 道手写对话样例的文本、原始生成 token、逐步 EOS 概率和 rank。错误按空白、达到长度上限、答案截短、多余文字和其他不匹配分类，类别用于定位样例。
-\item \code{inventory/} 保存每一层七种投影的 LoRA 更新量、相对原权重范数、奇异值、方向的主要输入输出坐标。
-\item \code{results/analysis/REPORT.md} 汇总实际干预。脚本逐层屏蔽 LoRA，筛选模块和主方向，再在不同段落的题目复核。典型错误、首个分歧 token、正反例与 EOS 变化保留在 JSON 中。复核仍来自已有验证集，结论限于该模型与实验题目。
+\item \code{adapter/} 保存用于干预实验的 LoRA 权重和 EOS 行，以及训练配置和最终步数。\code{merged/} 保存完整推理权重与 tokenizer。
+\item \code{evaluation/} 保存 256 道验证题和 4 条手写对话的文本、生成 token、逐步 EOS 概率和排名。按空答案、长度到顶、回答过短、多答和其他不匹配定位错题。
+\item \code{inventory/} 保存每层七种投影的 LoRA 更新范数、相对基座权重的范数、奇异值及方向的主要输入输出坐标。
+\item \code{results/analysis/REPORT.md} 汇总屏蔽实验。程序筛选层、模块和主方向，再从同一验证集选取不同段落的题目复核。逐题 JSON 记录典型错误、首个分歧 token、改善或退化的例子，以及 EOS 概率的变化。结果描述本模型在实验题目上的表现。
 \end{itemize}
 
 OSS 安装及账号操作见\href{https://www.gpushare.com/docs/best_practices/oss/}{恒源云官方说明}。

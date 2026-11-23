@@ -1,6 +1,6 @@
 # 11 月 21 日 SFT 验证与 LoRA 干预
 
-正式 SFT 完成 384 步。256 道生成验证题答对 227 道，EM 88.67%，字符 F1 95.27%，全部自然停止。完整方法、与前一轮的对比及解释见[最终实验报告](../../docs/25-final-report.md)。
+11 月 21 日的 SFT 完成 384 步。在 256 道生成验证题上，227 道答案完全匹配，EM 为 88.67%，字符 F1 为 95.27%，每题均自然停止。训练方法和两轮成绩对比见[最终实验报告](../../docs/25-final-report.md)。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -14,4 +14,4 @@
 | [executed-sft-config.json](executed-sft-config.json) · [trainer-log-history.json](trainer-log-history.json) | 原始训练配置与实际训练记录 |
 | [local-verification.json](local-verification.json) | 权重、结果下载回执和 checkpoint 校验 |
 
-所有复核记录、原始运行日志和权重见[发布附件与复现](../../docs/25-final-release.md)。
+下载完整复核记录、运行日志和权重见[发布附件与复现](../../docs/25-final-release.md)。

@@ -5,14 +5,13 @@
 
 \label{08-early-eos-diagnosis}
 
-本节记录 2026 年 10 月 18 日的历史诊断与验收。后续正式 SFT 的成绩见\hyperref[01-final-report]{最终实验报告}。
-\textbf{已经定位到一个可复现的结构约束：旧 LoRA 冻结了聊天 EOS 的输出权重，而它与另外 9 个保留 token 的输出行完全相同。} 真实数据的 EOS 监督逐条检查通过。微型 CPU 实验证明开放 EOS 单行能解除这一约束；真实 1.5B GPU 修复效果尚未测试，不能宣布全部问题已经解决。
+\textbf{10 月 18 日的权重检查发现，旧 LoRA 冻结了聊天 EOS 的输出行，这一行与另外 9 个保留 token 的输出行完全相同。} 逐条检查确认真实数据正确监督了 EOS。微型 CPU 实验验证了开放 EOS 行可以解除这个约束。正式 GPU 训练和生成成绩见\hyperref[01-final-report]{最终实验报告}。
 
-\subsection*{1．问题与证据边界}
+\subsection*{1．重复生成与检查范围}
 
 10 月 17 日的早期 SFT 在 256 道题上的整段 EM 为 0，输出用满 64 token。部分预测以相关或正确答案开头，随后持续重复。实际 tokenizer 的训练答案最长含 EOS 34 token、生成验证参考别名最长含 EOS 17 token。因此 64 token 足以容纳全部标准答案。
 
-本次未运行真实 1.5B 推理、未租机、未训练真实模型，最终512题未生成/评分。真实权重证据来自275成员完整CRC及逐成员SHA校验过的模型ZIP；只随机读取安全张量头与少量 BF16 行，不加载整个模型、不反序列化 optimizer.pt。
+本阶段在本机检查 1.5B 权重并运行微型 CPU 实验。模型 ZIP 的 275 个成员均通过 CRC 和逐文件 SHA 校验。权重审计的读取范围限于安全张量文件头和少量 BF16 行。真实模型的训练和推理留到 GPU 阶段，最终 512 题在本阶段也未生成或评分。
 
 \subsection*{2．真实模型的结构检查}
 
@@ -33,25 +32,25 @@
 \endfoot
 \bottomrule
 \endlastfoot
-架构 & Qwen2.5-1.5B Base；输入 embedding 与无偏置输出头共享权重 \\
+架构 & Qwen2.5-1.5B Base 的输入 embedding 与无偏置输出头共享权重 \\
 聊天结束符 & \code{<|im_end|>}，ID 151645，权重行非零 \\
-与 EOS 完全相同的输出行 & 共10行，包含 EOS 自身 \\
+与 EOS 完全相同的输出行 & 共 10 行，包含 EOS 自身 \\
 EOS 行是否变化 & 旧 SFT 冻结了 EOS 行 \\
-EOS 与 im\_start 的行 L2 距离 & 0.0000170665075，几乎重合，但并非逐字节相同 \\
-旧 adapter 能否训练 token 行 & trainable\_token\_indices=null，modules\_to\_save=null，仅线性 LoRA \\
-特殊/保留区间 & 检查151643至151935，共293行、20种不同BF16行；不把近似相等当作精确相等 \\
+EOS 与 im\_start 的行 L2 距离 & 0.0000170665075，两行存在逐字节差异 \\
+旧 adapter 的训练范围 & trainable\_token\_indices=null，modules\_to\_save=null，仅训练线性 LoRA \\
+特殊与保留 token & 检查 151643 至 151935，共 293 行，按 BF16 字节精确匹配后有 20 种取值 \\
 \end{longtable}
 \endgroup
 
-10个完全相同行的ID：151645、151663、151691、151807、151886、151893、151905、151911、151914、151928。
+完全相同的 10 行对应 ID 151645、151663、151691、151807、151886、151893、151905、151911、151914、151928。
 
-输出 logit 等于隐藏状态与输出行的内积。无偏置时，10个完全相同的行对任何隐藏状态都产生相等 logits，所以 \textbf{P(EOS)\ensuremath{\leq}1/10，单个 EOS 监督位置的负对数似然\ensuremath{\geq}ln(10)=2.302585}。这只是由精确重复行推导的上界/下界，不是实测概率，不是“1/293”的近似推导。
+无偏置输出头用隐藏状态与各输出行的内积计算 logit，所以 10 个完全相同的行总会得到相同分数。由此得到理论界限 \textbf{P(EOS)\ensuremath{\leq}1/10，单个 EOS 监督位置的负对数似然\ensuremath{\geq}ln(10)=2.302585}。计算依据是相同的 10 行。293 是接受检查的行数。
 
-\textbf{这个限制并不在数学上禁止 greedy 解码选到 EOS}：并列最大值的处理、其他 token 的 logit、BF16 舍入都可能影响结果。所以本次证据足以证明原训练参数化存在停止类别区分障碍，尚不足以证明它是所有重复、EM=0的唯一原因。真实 EOS 概率、原始生成 token、adapter/merged 推理一致性和修复后的生成质量，已列入上云流程。
+贪心解码在 EOS 并列最高分时仍可能选中它，结果取决于其他 token 的分数、并列处理规则和 BF16 舍入。本次权重检查定位了 EOS 与这 9 个词元之间的区分障碍。重复生成和 EM 为 0 的原因还需结合生成实验分析。当时的上云计划包括记录 EOS 概率和原始生成 token，核对 adapter 与 merged 的推理一致性，并评估修复后的生成质量。
 
-\subsection*{3．实际标签检查：排除一个常见解释}
+\subsection*{3．检查实际训练标签}
 
-使用导出的真实 tokenizer、现用模板、TRL 0.22.2 SFTTrainer 的实际 dataset/collator；只分配微型模型，没有模型 forward。对3072条训练和128条验证逐行比较原始模板 token 与实际 input\_ids，并核对全部 assistant mask、labels、padding 和 EOS。
+用导出的 tokenizer、聊天模板及 TRL 0.22.2 SFTTrainer 的 dataset 和 collator 准备数据。核对只涉及数据管线，微型模型未执行前向计算。逐行比较 3072 条训练记录和 128 条验证记录的模板 token 与实际 input\_ids，同时检查 assistant mask、labels、padding 和 EOS。
 
 \begingroup
 \small
@@ -75,11 +74,11 @@ EOS 与 im\_start 的行 L2 距离 & 0.0000170665075，几乎重合，但并非�
 \end{longtable}
 \endgroup
 
-未发现本次固定数据/版本链路漏掉 EOS、把用户内容当答案监督或静默截断。旧脚本只检查前两条，现在生产入口会检查全部 train/validation 行；这不排除其他版本、运行环境或未来数据发生问题。
+在检查的数据和环境版本中，每条记录都保留了 EOS，监督范围限于回答，且没有静默截断。生产入口把原来的前两条检查扩展到训练集和验证集的全部记录。
 
 \subsection*{4．微型 CPU 因果对照与保存恢复}
 
-构造相同初始化的微型 Qwen：40词、16维、单层、共享输出权重，故意让 EOS 与另9行相同。同一合成停止任务、同种子、120个优化器更新；两组唯一处理差异为是否开放 EOS 行。它仅验证停止机制和实现，不能当作中文阅读成绩。
+微型 Qwen 使用 40 词的词表、16 维隐藏表示、单层结构和共享输出权重。初始化时令 EOS 与另 9 行相同。两组在同一合成停止任务上使用相同种子和初始化，各执行 120 个优化器更新，唯一变量是 EOS 行是否可训练。这个对照用于检查停止机制和实现。
 
 \begingroup
 \small
@@ -103,20 +102,20 @@ LoRA＋EOS 行 & 128 & 99.556774\% & 0.004474 \\
 \end{longtable}
 \endgroup
 
-仅 EOS 行发生变化，其余 embedding 行不变；共享输出头已核对。adapter 重载 logits 最大绝对差 \code{0.0}；合并并重载差 \code{9.5367431640625e-07}。另经真实 \code{01_sft.py} / \code{train_job} 跑到第2步暂停、恢复到第4步、最终导出检查；已完成目录再次执行不增加训练更新。\textbf{这些是微型 CPU 验证，不是本次GPU连续/恢复等价性实验。}
+embedding 中只有 EOS 行发生变化，输出头保持与输入共享权重。adapter 重载后，logits 最大绝对差为 \code{0.0}。合并后重载，最大绝对差为 \code{9.5367431640625e-07}。微型 CPU 集成还通过 \code{01_sft.py} 和 \code{train_job} 验证了第 2 步暂停、恢复至第 4 步及最终导出。再次运行已完成的目录，训练步数保持不变。
 
-\subsection*{5．已实现的修复与质量门}
+\subsection*{5．修复与验收指标}
 
 \begin{itemize}
-\item \code{common.build_lora_config} 显式传递并校验 \code{trainable_token_indices} / \code{modules_to_save}，未知配置立即报错。新配置只开放151645；原 LoRA 默认行为保持。
-\item \code{chat_contract.check_actual_sft_batch} 从两条粗略检查升级到全量逐行 token、mask、labels、EOS 与 padding 核对。
-\item \code{diagnose_reading.py} 提供 ZIP 权重行审计和\ensuremath{\leq}32题 GPU探针，保留32/64/128同题 raw token、逐步EOS概率、gold后EOS概率/排名及重复度。CPU探针只允许微型配置，避免误加载1.5B。
-\item 微型修复门：训练题整段EM\ensuremath{\geq}90\%、自然停止\ensuremath{\geq}95\%、非空100\%、重复度\ensuremath{\leq}0.2。正式SFT门：32题验证整段EM\ensuremath{\geq}50\%，其余相同。它们是预先声明的目标，尚不是1.5B实际结果。
+\item \code{common.build_lora_config} 传递并校验 \code{trainable_token_indices} 和 \code{modules_to_save}，遇到未知配置时报错。新配置只开放 token 151645 的权重行，默认 LoRA 配置沿用原有行为。
+\item \code{chat_contract.check_actual_sft_batch} 对全部记录逐行核对 token、mask、labels、EOS 和 padding。
+\item \code{diagnose_reading.py} 可审计 ZIP 中的权重行，并运行最多 32 题的 GPU 探针。同题用 32、64 和 128 三种生成上限，记录原始 token、逐步 EOS 概率、标准答案之后的 EOS 概率和排名，以及重复度。CPU 探针限定为微型配置。
+\item 微型修复的预设验收线为训练题整段 EM\ensuremath{\geq}90\%、自然停止\ensuremath{\geq}95\%、非空回答 100\%、重复度\ensuremath{\leq}0.2。正式 SFT 的预设验收线使用 32 道验证题，整段 EM\ensuremath{\geq}50\%，其余指标沿用同一标准。
 \end{itemize}
 
-\subsection*{6．下一步与复现}
+\subsection*{6．当时的 GPU 验证计划与复现命令}
 
-当时计划先做真实 GPU 小样本验证，观察 EOS 行是否更新、结束概率是否提升，以及完整答案是否自然终止。若样本能停止但验证答案仍错，后续检查问答学习率、轮数、答案标注与数据分布。若小样本未达到预期，先检查 EOS 更新、模板和优化器。
+当时计划在 GPU 上先用小样本检查 EOS 行更新、结束概率和完整答案的自然停止。小样本停不下来时，先查 EOS 更新、模板和优化器。验证题能停止但答案有误时，继续检查学习率、训练轮数、答案标注和数据分布。
 
 \begin{verbatim}
 python scripts/diagnose_reading.py weights \
@@ -128,6 +127,6 @@ python tests/check_quality_cpu.py \
 python scripts/render_eos_diagnosis.py
 \end{verbatim}
 
-权重审计和 CPU 检查都没有运行 GPU 生成。真实数据 collator 复查需给 CPU 检查追加备份路径，并已有同签名完整验证缓存。
+前两条命令用于权重审计和 CPU 检查。复查真实数据 collator 时，给 CPU 检查命令传入已验证的备份路径，并准备同签名的完整验证缓存。
 
-技术依据：\href{https://huggingface.co/docs/trl/v0.22.2/en/sft_trainer}{TRL 0.22.2 SFT}、\href{https://huggingface.co/docs/peft/v0.17.0/en/package_reference/trainable_tokens}{PEFT Trainable Tokens}。证据文件：\code{results/2026-10-18-eos-diagnosis/eos-row-audit.json}、\code{cpu-verification.json}、\code{eos-row-summary.csv}。
+标签整理和 EOS 行训练的接口见 \href{https://huggingface.co/docs/trl/v0.22.2/en/sft_trainer}{TRL 0.22.2 SFT} 和 \href{https://huggingface.co/docs/peft/v0.17.0/en/package_reference/trainable_tokens}{PEFT Trainable Tokens}。审计结果见 \code{results/2026-10-18-eos-diagnosis/eos-row-audit.json}、\code{cpu-verification.json} 和 \code{eos-row-summary.csv}。

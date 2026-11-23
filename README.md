@@ -1,8 +1,6 @@
 # 中文阅读问答后训练实验
 
-在 Qwen2.5-1.5B Base 上使用 LoRA 完成中文阅读问答 SFT，并对最终模型做逐层和奇异方向的屏蔽实验。任务是从给定材料提取简短、完整的答案，并自然停止。
-
-**最终 SFT 在 256 道验证题中答对 227 道，EM 88.67%，字符 F1 95.27%，全部自然结束。** 屏蔽最终模型的全部 LoRA 后，48 道复核题的自然停止从 48 道降到 0 道。
+**最终 SFT 在 256 道验证题中有 227 道答案完全匹配，EM 为 88.67%，字符 F1 为 95.27%，每题均自然停止。** 项目在 Qwen2.5-1.5B Base 上用 LoRA 做监督微调，让模型从给定材料提取简短、完整的答案。随后逐层或逐方向屏蔽 LoRA。关闭全部 LoRA 分支后，48 道复核题的自然停止数由 48 降到 0。
 
 | 阅读入口 | 内容 |
 | --- | --- |
@@ -15,8 +13,8 @@
 
 - `data/reading_zh_reviewed_v3/` 保存冻结的训练、验证与历史测试数据、许可及来源。
 - `scripts/01_sft.py` 是训练入口。
-- `start_sft_study.sh` 串联最后一次 SFT、模型导出、逐题分析和 OSS 交付。
+- `start_sft_study.sh` 启动最后一轮 SFT，负责模型导出、逐题分析和 OSS 备份。
 - `scripts/sft_lora_study.py` 计算 LoRA 更新的奇异谱并执行屏蔽。
 - `receive_sft_study.cmd` 接收和校验已上传 OSS 的结果。
 
-**归档范围。** 最终 adapter、merged 权重、完整第 384 步 checkpoint，以及原始运行证据作为 [GitHub Release 附件](https://github.com/gly66666666/Post-Training-Algorithm-Experiment/releases/tag/sft-study-2026-11-21) 保存。生成验证用于项目开发及比较，历史 508 题参与过数据修订。本项目未以这两组数据报告独立测试成绩。
+最终 adapter、完整推理权重、第 384 步 checkpoint 和原始运行记录见 [GitHub Release 附件](https://github.com/gly66666666/Post-Training-Algorithm-Experiment/releases/tag/sft-study-2026-11-21)。报告中的成绩来自开发过程中使用的生成验证集。另有 508 道历史测试题曾用于数据修订。

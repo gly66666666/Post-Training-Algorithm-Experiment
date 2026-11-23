@@ -5,8 +5,7 @@
 
 \label{09-early-eos-validation}
 
-本节记录 2026 年 10 月 18 日的历史诊断与验收。后续正式 SFT 的成绩见\hyperref[01-final-report]{最终实验报告}。
-本次交付将真实模型结构证据、真实数据检查、微型 CPU 回归与尚待运行的 GPU 实验分别记录。
+10 月 18 日完成了旧模型权重核对、真实数据标签检查和微型 CPU 验收。真实 1.5B 模型的训练与生成检查留到 GPU 阶段。后续成绩见\hyperref[01-final-report]{最终实验报告}。
 
 \begingroup
 \small
@@ -25,28 +24,28 @@
 \endfoot
 \bottomrule
 \endlastfoot
-真实权重身份 & 使用既有 275 成员全 CRC、逐成员 SHA 验证缓存 \\
-EOS 结构 & 旧 SFT 中有 10 个完全相等的输出行，P(EOS) 上界 0.1。此检查未分配真实大模型 \\
-真实标签 & 3072训练＋128验证，真实tokenizer/TRL collator逐行通过；3200个assistant EOS正确监督 \\
-微型学习对照 & 16维、40词、单层Qwen，120更新；线性LoRA EOS概率0.0311851，对照开放EOS行0.995568 \\
-微型权重导出 & 仅EOS embedding行改变；adapter重载logits最大差0；merge重载最大差9.53674e-7；绑定输出头保持 \\
-生产入口 & 实际01\_sft.py第2步暂停，恢复至第4步；最终adapter/checkpoint一致性与merged格式/EOS检查通过；完成后重跑不增加更新 \\
-诊断探针 & 两条微型CPU样本，2/4-token原始序列与EOS概率实际生成；adapter/merged原始序列100\%相同，首步EOS概率差0 \\
-失败分支 & 单元验证 micro 失败时跳过正式 SFT。错误停止标记、空答案、重复前缀和隐藏保留 token 均未通过检查 \\
-实际失败备份 & 在Windows触发禁止运行云端GPU流程的分支，退出3；保存错误报告和轻量结果ZIP，ZIP CRC通过，无环境安装/真实训练 \\
-离线发布检查 & 干净Git暂存导出中运行全套132项标准库测试；Windows跳过1项Linux /proc/进程组专属检查；新增15项质量门测试通过 \\
+真实权重身份 & 复用 275 个 ZIP 成员的 CRC 和逐文件 SHA 校验记录 \\
+EOS 结构 & 旧 SFT 有 10 个完全相同的输出行，P(EOS) 理论上界为 0.1。检查基于归档权重行 \\
+真实标签 & 用 tokenizer 和 TRL collator 逐条检查 3072 条训练、128 条验证记录。3200 个 assistant EOS 均受到正确监督 \\
+微型学习对照 & 16 维、40 词、单层 Qwen，训练 120 次更新。线性 LoRA 组的 EOS 概率为 0.0311851，开放 EOS 行后为 0.995568 \\
+微型权重导出 & embedding 中只有 EOS 行变化，输出头继续共享权重。adapter 重载的 logits 最大差为 0，合并并重载的最大差为 9.53674e-7 \\
+生产入口 & \code{01_sft.py} 在第 2 步暂停，恢复至第 4 步。最终 adapter 与 checkpoint 一致，merged 格式和 EOS 检查通过。完成后重跑时，步数保持不变 \\
+诊断探针 & 在两条微型 CPU 样本上记录 2/4-token 原始序列和 EOS 概率。adapter 与 merged 的 token 序列 100\% 一致，首步 EOS 概率差为 0 \\
+失败分支 & 微型验收失败时跳过正式 SFT。检查拦截错误停止标记、空答案、重复前缀和隐藏保留 token \\
+实际失败备份 & Windows 上的云端 GPU 入口在环境安装或训练前以状态码 3 退出，保留错误报告和轻量结果 ZIP，ZIP 通过 CRC 检查 \\
+离线发布检查 & 对干净的 Git 暂存导出版本运行 132 项标准库测试。Windows 跳过 1 项仅适用 Linux /proc 进程组的检查。新增 15 项验收测试通过 \\
 \end{longtable}
 \endgroup
 
-当时待做的检查包括真实 1.5B 的 EOS 概率、32/64/128 长度对照、真实 GPU 的 adapter 与 merged 推理一致性、正式 SFT 修复及 256 题生成评测。最终 512 题在该阶段没有生成或评分。
+当时的后续计划包括检查真实 1.5B 的 EOS 概率、对照 32/64/128 三种长度上限，以及核对 GPU 上 adapter 与 merged 的推理一致性。正式 SFT 修复后安排 256 题生成评测，另有 512 道题在当时留存，未生成或评分。
 
-CPU训练环境为既有Torch 2.6.0+cpu、Transformers 4.56.2、TRL 0.22.2、PEFT 0.17.1；不安装真实GPU模型环境。详细机器可读证据见本目录对应results下的 \code{cpu-verification.json}、\code{eos-row-audit.json}。
+微型实验复用 CPU 环境，版本为 Torch 2.6.0+cpu、Transformers 4.56.2、TRL 0.22.2、PEFT 0.17.1。机器可读结果见 \code{cpu-verification.json} 和 \code{eos-row-audit.json}。
 
-复验：
+在仓库根目录运行以下命令可复验离线检查。
 
 \begin{verbatim}
 python scripts/00_check_repo.py
 python -m unittest discover -s tests -p 'test_*.py' -v
 \end{verbatim}
 
-微型 CPU 集成检查用固定训练依赖环境运行 \code{tests/check_quality_cpu.py}。真实数据 collator 复查需要已验证的模型备份和本机同签名验证缓存。
+在固定训练依赖环境中运行 \code{tests/check_quality_cpu.py} 可复验微型 CPU 集成流程。复查真实数据 collator 时，请准备已验证的模型备份和本机同签名验证缓存。

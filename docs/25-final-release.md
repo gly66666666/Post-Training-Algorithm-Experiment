@@ -1,6 +1,6 @@
 # 最终发布附件与复现
 
-GitHub Release 使用标签 `sft-study-2026-11-21`。附件来自本机接收并逐文件校验的实验产物。仓库正文保存报告、数据、代码、逐题验证记录和主要统计，Release 保存大文件以及完整原始结果。
+从 GitHub Release 的 `sft-study-2026-11-21` 下载模型权重、续训 checkpoint 和原始实验结果。附件在本机接收后逐文件校验。报告、数据、代码、逐题验证记录和主要统计可直接在仓库查看。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -11,16 +11,17 @@ GitHub Release 使用标签 `sft-study-2026-11-21`。附件来自本机接收并
 | `posttrain-sft-study-20261120.zip`、`receive-sft-study-windows-20261120.zip` | 此次实际使用的云端运行包与 Windows 接收包 |
 | `SHA256SUMS.txt` | 附件的 SHA256 清单 |
 
-GitHub 每个 Release 附件需小于 2 GiB，因此把约 3.1 GB 的 merged ZIP 拆成两卷。下载两卷和 `MERGED-PARTS.json` 到同一目录，在仓库根目录运行：
+完整 merged ZIP 约 3.1 GB，按 GitHub Release 单个附件小于 2 GiB 的限制拆成两卷。把两卷和 `MERGED-PARTS.json` 放在同一目录，再从仓库根目录运行以下命令。
 
 ```bash
 python scripts/restore_merged_release.py /path/to/downloaded/assets
-python -m zipfile -e /path/to/downloaded/assets/sft-reader-merged.zip /path/to/models
+python -m zipfile -e \
+  /path/to/downloaded/assets/sft-reader-merged.zip /path/to/models
 ```
 
-重组程序校验每卷和全包 SHA256，再检查 ZIP CRC。解压后用 Transformers 的 `AutoModelForCausalLM.from_pretrained` 和 `AutoTokenizer.from_pretrained` 加载 `merged/`。对 adapter 做研究时，使用固定 revision 的 Qwen2.5-1.5B Base 和此包内的 tokenizer。原训练的 384 步已经完成。另开训练阶段需要指定新的数据、步数和调度策略；如需保留优化器状态，使用 checkpoint 附件及其原始运行配置。
+重组程序先校验每卷及整包的 SHA256，再检查 ZIP 的 CRC。解压后，用 Transformers 的 `AutoModelForCausalLM.from_pretrained` 和 `AutoTokenizer.from_pretrained` 加载 `merged/`。研究 adapter 时，加载固定版本的 Qwen2.5-1.5B Base，并使用 adapter 包内的 tokenizer。归档的 checkpoint 对应已完成的第 384 步。另开训练阶段时，指定该阶段的数据、步数和调度策略。需要保留优化器状态时，使用 checkpoint 附件及其原始运行配置。
 
-SFT 从零复现见 [恒源云运行说明](24-sft-study.md)。报告中的生成指标可以用仓库内的 `scripts/06_eval_mini.py score` 和 `results/2026-11-21-sft-lora-study/validation-predictions.jsonl` 复算。
+从基座重跑 SFT 的步骤见 [恒源云运行说明](24-sft-study.md)。用 `scripts/06_eval_mini.py score` 对发布的逐题预测重新计分，即可复算报告中的生成指标。
 
 ```bash
 python scripts/06_eval_mini.py score \
@@ -29,4 +30,4 @@ python scripts/06_eval_mini.py score \
   --output outputs/final-score-recomputed.json
 ```
 
-发布的模型基于 [Qwen2.5-1.5B Base](https://huggingface.co/Qwen/Qwen2.5-1.5B)，模型包附带上游 Apache 2.0 许可证和修改说明。CMRC2018 与 DRCD 数据的原许可证和来源见 [数据目录](../data/reading_zh_reviewed_v3/README.md)。
+模型包附带上游 Apache 2.0 许可证和修改说明。基座模型见 [Qwen2.5-1.5B Base](https://huggingface.co/Qwen/Qwen2.5-1.5B)。CMRC2018 与 DRCD 的许可证和来源见 [数据目录](../data/reading_zh_reviewed_v3/README.md)。
