@@ -33,6 +33,6 @@ chosen 来自人工 QA；rejected 是同材料另一问题的原答案。每对�
 
 分别发布 CMRC/DRCD 和整体指标。主指标是原生文本上的项目自定义 EM/字符 F1；辅助指标预先声明对预测与答案同用 OpenCC t2s，再调用原评分器。主指标保留，辅助分数不是官方修正或官方榜单成绩。当前未产生本扩容版真实 GPU 分数。
 
-操作说明：[一次上云完整流程](../../docs/14-reading-cloud.md)。
+操作说明：[一次上云完整流程](../../legacy-docs/14-reading-cloud.md)。
 
 全量原始来源校验、独立重建回执、真实 tokenizer 报告及 AI 材料抽查记录见 [准备结果](../../results/reading-preparation/data-audit.json)、[抽查说明](../../results/reading-preparation/assistant-spot-review.md)。候选规则命中计数允许同一组合命中多项，不作为原数据总体错误率。

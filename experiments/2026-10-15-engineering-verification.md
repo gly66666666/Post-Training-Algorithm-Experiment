@@ -27,4 +27,4 @@ Qwen2.5-1.5B tokenizer 固定 revision 为 `8faed761d45a263340a0528343f099c05c9a
 
 Windows 缺少 TRL 1.15 的 Triton 融合实现，因此只在测试子进程用可微 torch LM-head 参考实现替换融合投影/log-softmax；实际 Trainer、LoRA、optimizer、scheduler、RNG、保存/恢复和生产入口控制仍执行。该结果不证明 Linux CUDA 融合内核、BF16、显存或 1.5B 训练已经通过。
 
-生成 CLI 验收也使用随机小模型及两条测试 fixture，其分数仅用于检查评分程序，不写入主研究结果表。下一步按 [验收手册](../docs/10-中文小数据与恢复验收.md) 在 Linux 单卡环境运行真实中文 pilot，保存质量评测、耗时及费用。
+生成 CLI 验收也使用随机小模型及两条测试 fixture，其分数仅用于检查评分程序，不写入主研究结果表。下一步按 [验收手册](../legacy-docs/10-中文小数据与恢复验收.md) 在 Linux 单卡环境运行真实中文 pilot，保存质量评测、耗时及费用。

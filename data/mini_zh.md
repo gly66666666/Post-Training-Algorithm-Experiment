@@ -45,4 +45,4 @@ python scripts/00_validate_data.py --mini_dir data/mini_zh_rebuilt
 
 准备脚本默认优先调用系统 curl；没有 curl 时使用 urllib。失效的本地代理可通过 `--no_proxy` 显式忽略。已有源缓存时可用 `--offline`；为避免覆盖，不允许在非空输出目录重建，可通过 `--out_dir` 指定新目录，再比较输出 SHA256。
 
-评测使用自定义 normalized EM / character F1，详见 [运行与验收手册](../docs/10-中文小数据与恢复验收.md)。
+评测使用自定义 normalized EM / character F1，详见 [运行与验收手册](../legacy-docs/10-中文小数据与恢复验收.md)。

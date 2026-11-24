@@ -5,7 +5,7 @@
 # Official fallback: https://download.pytorch.org/whl/cu124
 # Then: python -m pip install -r requirements.train.cu124.txt
 # Do not combine this profile with requirements.train.txt / requirements.gen.txt.
-# See docs/11-CUDA12.4镜像适配.md for verification scope and startup steps.
+# Run start_sft_study.sh from the current SFT study bundle for startup checks.
 
 torch==2.6.0
 transformers==4.56.2

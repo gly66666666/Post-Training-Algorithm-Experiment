@@ -32,4 +32,4 @@ bash start_quality_cloud.sh --plan-only
 python scripts/run_quality_session.py --check-only
 ```
 
-微型CPU集成另用固定训练依赖环境运行 `tests/check_quality_cpu.py`；其真实数据collator复查需要已验证模型备份和本机同签名验证缓存。真实GPU验证需Linux CUDA服务器，详见[操作说明](../../docs/15-quality-diagnosis.md)。
+微型CPU集成另用固定训练依赖环境运行 `tests/check_quality_cpu.py`；其真实数据collator复查需要已验证模型备份和本机同签名验证缓存。真实GPU验证需Linux CUDA服务器，详见[操作说明](../../legacy-docs/15-quality-diagnosis.md)。

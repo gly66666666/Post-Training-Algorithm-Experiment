@@ -24,6 +24,6 @@
 
 训练API探针构造微型随机Qwen和合成文本；全程启用Hugging Face离线模式。没有租机、收费API、真实大模型推理或训练，也没有改写已有父环境。
 
-机器可读证据：[validation.json](../../results/2026-10-31-environment-reuse/validation.json)。云端命令和例外处理见[最新说明](../../docs/17-environment-reuse.md)。
+机器可读证据：[validation.json](../../results/2026-10-31-environment-reuse/validation.json)。云端命令和例外处理见[最新说明](../../legacy-docs/17-environment-reuse.md)。
 
 发布检查：精确暂存版本155项离线测试通过；Windows跳过1项Linux进程组检查。14项环境策略测试通过；两个云端shell入口语法/帮助入口通过。云端真实BF16/SDPA仍需现场执行，本机未做GPU实测。

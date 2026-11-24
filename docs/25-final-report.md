@@ -91,5 +91,5 @@ SFT2 的两段训练命令合计约 6 分 35 秒，逐题验证约 65 秒，屏�
 
 ## 参考资料
 
-- Edward J. Hu et al. *LoRA: Low-Rank Adaptation of Large Language Models*. ICLR 2022. [论文](https://arxiv.org/abs/2106.09685)
-- Qwen Team. [Qwen2.5-1.5B 模型卡](https://huggingface.co/Qwen/Qwen2.5-1.5B)。
+* Edward J. Hu et al. *LoRA: Low-Rank Adaptation of Large Language Models*. ICLR 2022. [论文](https://arxiv.org/abs/2106.09685)
+* Qwen Team. [Qwen2.5-1.5B 模型卡](https://huggingface.co/Qwen/Qwen2.5-1.5B)。

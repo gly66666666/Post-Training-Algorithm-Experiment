@@ -1,8 +1,10 @@
 # 脚本使用说明
 
+当前实验的运行、结果和复现见 [项目文档](../docs/README.md)。
+
 所有命令在仓库根运行。CPU 标准库检查、真实 tokenizer 检查、训练执行与模型质量评测分别验收，不能互相替代。
 
-从零安装并正式执行使用仓库根的 `bash start_cloud_cn.sh`，支持国内源和 CUDA 12.4 独立虚拟环境。已有环境时，云端可执行 `bash scripts/run_cloud.sh` 自动完成检查和 SFT 保存/恢复，`--with-dpo` 继续 DPO，`--check-only` 只检查。完整用法与日志位置见 [自动批处理手册](../docs/12-自动检查与云端批处理.md)。
+从零安装并正式执行使用仓库根的 `bash start_cloud_cn.sh`，支持国内源和 CUDA 12.4 独立虚拟环境。已有环境时，云端可执行 `bash scripts/run_cloud.sh` 自动完成检查和 SFT 保存/恢复，`--with-dpo` 继续 DPO，`--check-only` 只检查。完整用法与日志位置见 [自动批处理手册](../legacy-docs/12-自动检查与云端批处理.md)。
 
 批处理默认使用清华 PyPI、上海交大 PyTorch cu124、HF-Mirror；分别通过 `--pypi-index`、`--torch-index`、`--hf-endpoint` 覆盖。包含子进程超时/中断清理、空间门槛和已有结果校验；能检测并停止的异常不一定能自动修复，具体边界见手册。
 
@@ -28,7 +30,7 @@ python scripts/00_validate_data.py --data data/mini_zh/pref_train.jsonl --kind p
 
 ## 2. 安装依赖后的接口与模板检查
 
-CUDA 12.4 / 驱动 550 的实例可保留平台 PyTorch 2.5.1 镜像，另建虚拟环境并安装 `requirements.train.cu124.txt`；不要与默认训练依赖混装。按 [适配手册](../docs/11-CUDA12.4镜像适配.md) 安装后，先运行 `python scripts/00_check_cu124.py --require-cuda`。
+CUDA 12.4 / 驱动 550 的实例可保留平台 PyTorch 2.5.1 镜像，另建虚拟环境并安装 `requirements.train.cu124.txt`；不要与默认训练依赖混装。按 [适配手册](../legacy-docs/11-CUDA12.4镜像适配.md) 安装后，先运行 `python scripts/00_check_cu124.py --require-cuda`。
 
 ```bash
 python -m pip check
@@ -62,7 +64,7 @@ python scripts/05_dpo.py --config configs/mini_zh_dpo.yaml --resume_from_checkpo
 
 也可给明确的 checkpoint 路径。必须有权重、optimizer、scheduler、RNG、Trainer 状态与 manifest；数据、模板、模型、依赖和最终训练参数应一致。latest 按步数选择，遇到不完整保存会报错。不能用 adapter 代替完整 checkpoint。
 
---stop_after_steps 可在绝对优化器步数处保存后停止，用于与 --max_steps 配合验证恢复。总步数保持不变，示例见 [验收手册](../docs/10-中文小数据与恢复验收.md)。可选的 tests/run_cpu_integration.py 用真实 Trainer、微型随机模型和 CPU 参考 LM-head 比较连续/恢复参数，不测试 GPU 融合内核。
+--stop_after_steps 可在绝对优化器步数处保存后停止，用于与 --max_steps 配合验证恢复。总步数保持不变，示例见 [验收手册](../legacy-docs/10-中文小数据与恢复验收.md)。可选的 tests/run_cpu_integration.py 用真实 Trainer、微型随机模型和 CPU 参考 LM-head 比较连续/恢复参数，不测试 GPU 融合内核。
 
 ## 5. 独立生成评测
 
@@ -116,7 +118,7 @@ python scripts/analyze_gpu_pilot.py
 
 ## 9. 下一次完整服务器会话
 
-先阅读 [明早操作手册](../docs/13-next-session.md)。`bash start_next_session.sh --check-only` 只做离线检查，`bash start_next_session.sh --plan-only` 打印计划；默认实际入口 `bash start_next_session.sh` 一次运行评测、四组 DPO 训练、七模型对照、训练集候选采样和快速备份。旧模型/环境/缓存可显式复用，或通过 `--archive` 精确恢复原 merged 文件。最终测试默认不执行。
+先阅读 [明早操作手册](../legacy-docs/13-next-session.md)。`bash start_next_session.sh --check-only` 只做离线检查，`bash start_next_session.sh --plan-only` 打印计划；默认实际入口 `bash start_next_session.sh` 一次运行评测、四组 DPO 训练、七模型对照、训练集候选采样和快速备份。旧模型/环境/缓存可显式复用，或通过 `--archive` 精确恢复原 merged 文件。最终测试默认不执行。
 
 | 新文件 | 职责 |
 |---|---|

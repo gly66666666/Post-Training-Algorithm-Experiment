@@ -1,17 +1,17 @@
 # 最终发布附件与复现
 
-从 GitHub Release 的 `sft-study-2026-11-21` 下载模型权重、续训 checkpoint 和原始实验结果。附件在本机接收后逐文件校验。报告、数据、代码、逐题验证记录和主要统计可直接在仓库查看。
+模型权重、续训 checkpoint 和原始实验结果均已归档，附件在本机接收后逐文件校验。 [下载 GitHub Release 附件](https://github.com/gly66666666/Post-Training-Algorithm-Experiment/releases/tag/sft-study-2026-11-21)
 
 | 文件 | 内容 |
 | --- | --- |
 | `sft-reader-adapter.zip` | 196 组 LoRA A/B、训练后的 EOS 行、配套 tokenizer 和第 384 步导出记录 |
-| `sft-reader-merged.zip.part01`、`part02`、`MERGED-PARTS.json` | 完整推理权重、配置和 tokenizer 的分卷及校验文件 |
+| `sft-reader-merged.zip.part01`、`sft-reader-merged.zip.part02`、`MERGED-PARTS.json` | 完整推理权重、配置和 tokenizer 的分卷及校验文件 |
 | `checkpoint-384-sft-20261120-01.zip` | 完整第 384 步 checkpoint，含优化器、调度器、随机数状态和训练配置 |
 | `sft-study-raw-evidence.zip` | 所有基线、筛选、复核和历史对照的逐题记录，源配置、运行日志和接收回执 |
 | `posttrain-sft-study-20261120.zip`、`receive-sft-study-windows-20261120.zip` | 此次实际使用的云端运行包与 Windows 接收包 |
 | `SHA256SUMS.txt` | 附件的 SHA256 清单 |
 
-完整 merged ZIP 约 3.1 GB，按 GitHub Release 单个附件小于 2 GiB 的限制拆成两卷。把两卷和 `MERGED-PARTS.json` 放在同一目录，再从仓库根目录运行以下命令。
+完整 merged ZIP 约 3.1 GB，由于 GitHub Release 单个附件要小于 2 GiB，所以拆成两卷。把两卷和 `MERGED-PARTS.json` 放在同一目录，再从仓库根目录运行以下命令。
 
 ```bash
 python scripts/restore_merged_release.py /path/to/downloaded/assets

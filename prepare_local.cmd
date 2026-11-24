@@ -22,7 +22,7 @@ goto checked
 :checked
 set TASK_EXIT=%ERRORLEVEL%
 if not "%TASK_EXIT%"=="0" echo [failed] See the output above. No GPU training was started.
-if "%TASK_EXIT%"=="0" echo [passed] Local checks complete. Read docs/14-reading-cloud.md before renting.
+if "%TASK_EXIT%"=="0" echo [passed] Legacy local checks complete. See docs/README.md for the current SFT workflow.
 pause
 exit /b %TASK_EXIT%
 :no_python

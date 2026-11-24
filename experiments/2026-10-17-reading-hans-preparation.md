@@ -33,4 +33,4 @@ chosen 来自人工 QA，rejected 来自同材料另一题。1664 对训练/验�
 
 使用新版 `outputs/packages/posttrain-reading-hans-ready.zip`，解压到全新 `/hy-tmp/reading-hans-session`，执行 `bash start_reading_cloud.sh`。国内镜像源、环境复用、一次完成 SFT/三组 DPO/五模型生成/分来源报告/完整备份的流程保持可用。
 
-默认输出为 `outputs/reading-hans-session`。旧 mixed-script 检查点和预测不可直接续接；只能复用环境与基础模型下载缓存。先保存旧结果，新版从固定 Base 重训。完整命令见 [上云说明](../docs/14-reading-cloud.md)，机器可读证据见 [验收 JSON](2026-10-17-reading-hans-preparation.json)。
+默认输出为 `outputs/reading-hans-session`。旧 mixed-script 检查点和预测不可直接续接；只能复用环境与基础模型下载缓存。先保存旧结果，新版从固定 Base 重训。完整命令见 [上云说明](../legacy-docs/14-reading-cloud.md)，机器可读证据见 [验收 JSON](2026-10-17-reading-hans-preparation.json)。

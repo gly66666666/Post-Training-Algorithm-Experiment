@@ -110,7 +110,7 @@ def build(evidence,cpu):
 
 优先完成真实GPU小样本验证，观察 EOS 行是否更新、结束概率是否提升，以及完整答案是否自然终止。若小样本能停止但验证答案仍错，应单独优化问答学习率/轮数、答案标注与数据分布；若 micro失败，先检查EOS更新/模板/优化器，不扩充训练规模。若SFT合格而DPO降分，保留SFT并审查规则负例，不依据偏好排序分数宣称提升。
 
-完整命令、失败码、备份和磁盘建议见[一键操作说明](../../docs/15-quality-diagnosis.md)。源码包从Git提交构建，排除本地未提交文件。结果轻量ZIP不能独立恢复训练，必须保留模型、checkpoint和原SFT起点。建议100GB数据盘；脚本不会自动关机或停止平台计费。
+完整命令、失败码、备份和磁盘建议见[一键操作说明](../../legacy-docs/15-quality-diagnosis.md)。源码包从Git提交构建，排除本地未提交文件。结果轻量ZIP不能独立恢复训练，必须保留模型、checkpoint和原SFT起点。建议100GB数据盘；脚本不会自动关机或停止平台计费。
 
 ```bash
 python scripts/diagnose_reading.py weights --archive /path/reading-models-20261017-102118-cf7c00.zip --output outputs/eos-diagnosis
